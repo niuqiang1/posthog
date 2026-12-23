@@ -826,12 +826,8 @@ export const emailTemplaterLogic = kea<emailTemplaterLogicType>([
                 emailSwitched: () => null,
             },
         ],
-        // pinned: stored in people's browsers, renaming sends everyone who chose the old editor back to the new one
-        prefersOldEmailEditor: [
-            false,
-            { persist: true, storageKey: 'workflows-email-prefers-old-editor' },
-            { setPrefersOldEmailEditor: (_, { prefersOld }) => prefersOld },
-        ],
+        // The old Unlayer editor is disabled: it loads an external script from editor.unlayer.com.
+        prefersOldEmailEditor: [false, { setPrefersOldEmailEditor: () => false }],
         emailEditorRef: [
             null as EditorRef | null,
             {

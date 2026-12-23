@@ -3,20 +3,19 @@ import { useEffect, useState } from 'react'
 
 import { FeatureFlagKey } from 'lib/constants'
 
-const DEFAULT_API_KEY = 'sTMFPsFhdP1Ssg'
-
 const runningOnPosthog = !!window.POSTHOG_APP_CONTEXT
+const pagePosthogConfig = (window as any).posthog?.config
 const apiKey = runningOnPosthog
     ? window.JS_POSTHOG_API_KEY || 'phc_self_hosted_disabled'
-    : DEFAULT_API_KEY
+    : pagePosthogConfig?.token || 'phc_self_hosted_disabled'
 const apiHost = runningOnPosthog
     ? window.JS_POSTHOG_HOST || window.location.origin
-    : 'https://internal-cf.posthog.com'
+    : pagePosthogConfig?.api_host || window.location.origin
 // Manifest V3 forbids remote code in an extension, and the browser stores reject it.
 const runningInBrowserExtension = !!(globalThis as { chrome?: { runtime?: { id?: string } } }).chrome?.runtime?.id
 
 const initResult = posthog.init(
-    apiKey || DEFAULT_API_KEY,
+    apiKey,
     {
         api_host: apiHost,
         opt_out_capturing_by_default: true, // must call .opt_in_capturing() before any events are sent

@@ -474,14 +474,19 @@ geoip_db_complete() {
 # ./share by rename, so ./share never holds a partial file. The retries follow bin/download-mmdb,
 # except --retry-all-errors: it needs curl 7.71, and Ubuntu 20.04 ships curl 7.68.
 download_geoip_db() {
-    local tmp
+    local tmp url
+    url="${POSTHOG_GEOIP_DB_URL:-}"
+    if [ -z "$url" ]; then
+        echo "GeoLite2-City.mmdb is missing and POSTHOG_GEOIP_DB_URL is not set. Copy the database to ./share/GeoLite2-City.mmdb or set POSTHOG_GEOIP_DB_URL." >&2
+        return 1
+    fi
     if ! command -v curl > /dev/null || ! command -v brotli > /dev/null; then
         apt-get update || return 1
         apt-get install -y --no-install-recommends curl ca-certificates brotli || return 1
     fi
     mkdir -p ./share || return 1
     tmp=$(mktemp -d) || return 1
-    if curl -L 'https://mmdbcdn.posthog.net/' --http1.1 --fail --retry 10 --retry-max-time 300 \
+    if curl -L "$url" --http1.1 --fail --retry 10 --retry-max-time 300 \
         --retry-connrefused --connect-timeout 10 --speed-limit 10240 --speed-time 30 \
         --output "$tmp/GeoLite2-City.mmdb.br" &&
         brotli --decompress --output="$tmp/GeoLite2-City.mmdb" "$tmp/GeoLite2-City.mmdb.br" &&
@@ -502,7 +507,7 @@ download_geoip_db() {
 # restore the data after it. Exiting here would skip that restore.
 echo "Downloading GeoIP database file"
 if ! geoip_db_complete ./share/GeoLite2-City.mmdb && ! download_geoip_db; then
-    echo "⚠️  Could not download the GeoIP database from https://mmdbcdn.posthog.net/"
+    echo "⚠️  Could not install the GeoIP database; provide ./share/GeoLite2-City.mmdb or set POSTHOG_GEOIP_DB_URL"
     echo "   PostHog's feature-flags service cannot start without it. Run this script again once this machine can reach that address."
 fi
 

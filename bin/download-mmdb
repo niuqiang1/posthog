@@ -13,8 +13,14 @@ if [ ! -f "$DIR/../share/GeoLite2-City.mmdb" ] || [ ! -f "$DIR/../share/GeoLite2
     TMPFILE=$(mktemp)
     trap 'rm -f "$TMPFILE"' EXIT
 
+    GEOIP_DB_URL="${POSTHOG_GEOIP_DB_URL:-}"
+    if [ -z "$GEOIP_DB_URL" ]; then
+        echo "GeoLite2-City.mmdb is missing and POSTHOG_GEOIP_DB_URL is not set." >&2
+        exit 1
+    fi
+
     echo "Downloading GeoLite2-City.mmdb..."
-    if curl -L "https://mmdbcdn.posthog.net/" \
+    if curl -L "$GEOIP_DB_URL" \
         --http1.1 \
         --fail \
         --retry 10 \

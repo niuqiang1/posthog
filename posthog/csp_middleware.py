@@ -216,10 +216,6 @@ def app_frame_ancestor_sources() -> list[str]:
 def app_csp_header_name(path: str) -> str:
     if is_report_only_document(path):
         return "Content-Security-Policy-Report-Only"
-    if is_hobby():
-        # A self-hosted install reports its violations nowhere, and its asset hosts can differ from
-        # ours, so an enforced policy there would break pages with no signal.
-        return "Content-Security-Policy-Report-Only"
     return "Content-Security-Policy"
 
 
@@ -519,6 +515,26 @@ class CSPMiddleware:
                 # without this origin a staff logout is cancelled with nothing shown to the user.
                 "form-action 'self' https://accounts.google.com",
             ]
+            if not is_cloud() and not settings.DEBUG and not settings.TEST and not settings.SITE_URL.endswith(".dev.posthog.dev"):
+                # Self-hosted deployments must not load resources from external hosts.
+                bundle_sources = f" {bundle_origin}" if bundle_origin else ""
+                csp_parts = [
+                    f"default-src 'self'{bundle_sources}",
+                    "style-src 'self' 'unsafe-inline'" + bundle_sources,
+                    f"script-src 'self' 'nonce-{nonce}' 'wasm-unsafe-eval'{report_sample}{bundle_sources}",
+                    "font-src 'self' data:" + bundle_sources,
+                    "worker-src 'self' blob:",
+                    "child-src 'none'",
+                    "object-src 'none'",
+                    "media-src 'self' data: blob:",
+                    "img-src 'self' data: blob:",
+                    frame_ancestors,
+                    f"connect-src 'self' {object_storage_source}".rstrip(),
+                    "frame-src 'self'",
+                    "manifest-src 'self'",
+                    "base-uri 'self'",
+                    "form-action 'self'",
+                ]
             if is_embeddable_document(request.path):
                 # Customers frame these documents on their own sites, and no list of ancestors can
                 # name every such site. In an enforced policy the directive stops the document from

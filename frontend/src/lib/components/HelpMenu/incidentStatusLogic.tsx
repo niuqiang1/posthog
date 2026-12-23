@@ -1,8 +1,6 @@
 import { MakeLogicType, actions, afterMount, connect, kea, listeners, path, selectors } from 'kea'
 import { loaders } from 'kea-loaders'
-import posthog from 'posthog-js'
 
-import { isBrowserNetworkFailure } from 'lib/api-error'
 // eslint-disable-next-line import/no-cycle
 import { superpowersLogic } from 'lib/components/Superpowers/superpowersLogic'
 import { NormalizedStatus, STATUS_PAGE_BASE, setIncidentStatus } from 'lib/lemon-ui/LemonToast/incidentStatus'
@@ -117,36 +115,6 @@ function hasRelevantComponents(affectedComponents: AffectedComponent[], relevant
         return true
     }
     return affectedComponents.some((component) => normalizeGroupName(component.group_name ?? '') === relevantGroupName)
-}
-
-function isObject(value: unknown): value is Record<string, unknown> {
-    return typeof value === 'object' && value !== null
-}
-
-function isComponent(value: unknown): boolean {
-    return (
-        isObject(value) &&
-        typeof value.name === 'string' &&
-        (value.group_name === undefined || typeof value.group_name === 'string')
-    )
-}
-
-function hasComponents(entry: unknown): entry is Record<string, unknown> {
-    return isObject(entry) && Array.isArray(entry.affected_components) && entry.affected_components.every(isComponent)
-}
-
-function isIncident(entry: unknown): boolean {
-    return hasComponents(entry) && typeof entry.name === 'string' && typeof entry.last_update_message === 'string'
-}
-
-function isSummary(data: unknown): data is Summary {
-    return (
-        isObject(data) &&
-        Array.isArray(data.ongoing_incidents) &&
-        Array.isArray(data.in_progress_maintenances) &&
-        data.ongoing_incidents.every(isIncident) &&
-        data.in_progress_maintenances.every(hasComponents)
-    )
 }
 
 function getWorstStatusForRegion(summary: Summary, relevantGroupName: string | null): NormalizedStatus {
@@ -299,51 +267,13 @@ export const incidentStatusLogic = kea<incidentStatusLogicType>([
         setPageVisibility: (visible: boolean) => ({ visible }),
     }),
 
-    loaders(({ values }) => ({
+    loaders(() => ({
         summary: [
             null as Summary | null,
             {
                 loadSummary: async () => {
-                    // Only a deployment with a region group can act on the summary. Everywhere else
-                    // (see getRelevantGroupName) every selector below discards it, so the request buys
-                    // nothing. Skipping it also removes the `TypeError: Failed to fetch` that a
-                    // deployment without egress to posthogstatus.com reports on every poll.
-                    // `relevantGroupName` is null until preflight resolves, so the loadPreflightSuccess
-                    // listener starts the poll when the region arrives late.
-                    if (!values.relevantGroupName) {
-                        return null
-                    }
-
-                    // The incident.io status page is external (posthogstatus.com), so the fetch can fail
-                    // for reasons outside our control: ad blockers, tracking-protection extensions, DNS
-                    // hiccups, brief status-page outages. Swallow the failure (degrading to 'operational'
-                    // via the rawStatus selector). We report a reachable-but-erroring status page (non-2xx)
-                    // and unexpected errors, but skip the expected network-level failures so they don't
-                    // pollute error tracking as a recurring issue. A genuine bug here surfaces as a
-                    // different error, such as a `SyntaxError` from `response.json()`, and still reports.
-                    try {
-                        const response = await fetch(`${STATUS_PAGE_BASE}/api/v1/summary`)
-                        if (!response.ok) {
-                            posthog.captureException(
-                                new Error(`incident.io summary fetch returned ${response.status}`),
-                                { status: response.status, statusText: response.statusText }
-                            )
-                            return null
-                        }
-                        const data: unknown = await response.json()
-                        if (!isSummary(data)) {
-                            // A 2xx body without the incident arrays would throw in every selector that
-                            // reads them, and that error reaches RootErrorBoundary and blanks the app.
-                            posthog.captureException(new Error('incident.io summary has an unexpected shape'))
-                            return null
-                        }
-                        return data
-                    } catch (error) {
-                        if (!isBrowserNetworkFailure(error)) {
-                            posthog.captureException(error)
-                        }
-                        return null
-                    }
+                    // Self-hosted deployments never poll the external status page.
+                    return null
                 },
             },
         ],
