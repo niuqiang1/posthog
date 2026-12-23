@@ -176,13 +176,22 @@ export default defineConfig(({ mode }) => {
             devSourcemap: true,
         },
         optimizeDeps: {
-            entries: [
-                'src/**/*.{ts,tsx}',
-                '../products/*/frontend/**/*.{ts,tsx}',
-                '../docs/onboarding/**/*.{ts,tsx}',
-                '../packages/quill/**/*.{ts,tsx}',
+            include: [
+                'react',
+                'react-dom',
+                'buffer',
+                'html-to-image',
+                'mdast-util-from-markdown',
+                'motion/react',
+                'motion/react-client',
+                'hast-util-to-html',
+                'highlight.js/lib/languages/dart',
+                'highlight.js/lib/languages/elixir',
+                'highlight.js/lib/languages/groovy',
+                'highlight.js/lib/languages/http',
+                'highlight.js/lib/languages/xml',
+                '@tiptap/extension-list',
             ],
-            include: ['react', 'react-dom', 'buffer'],
             // snappy-wasm: don't pre-bundle so the WASM file stays with the JS.
             // @posthog/brand: its PNG stubs resolve assets via `new URL(..., import.meta.url)`,
             // which pre-bundling rewrites to .vite/deps/ where the images don't exist — hoggie
