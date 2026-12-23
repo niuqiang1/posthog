@@ -105,19 +105,6 @@ export function HelpMenu({ iconOnly = false }: { iconOnly?: boolean }): JSX.Elem
                                     Help
                                 </Label>
                                 <Menu.Item
-                                    render={(props) => (
-                                        <Link
-                                            {...props}
-                                            to={urls.ai()}
-                                            buttonProps={{ menuItem: true }}
-                                            data-attr="more-menu-ask-ai-button"
-                                        >
-                                            Ask PostHog AI
-                                            <IconSparkles className="text-ai" />
-                                        </Link>
-                                    )}
-                                />
-                                <Menu.Item
                                     onClick={() => openSidePanel(SidePanelTab.Support)}
                                     render={
                                         <ButtonPrimitive menuItem data-attr="more-menu-support-button">
@@ -126,50 +113,10 @@ export function HelpMenu({ iconOnly = false }: { iconOnly?: boolean }): JSX.Elem
                                         </ButtonPrimitive>
                                     }
                                 />
-                                <Menu.Item
-                                    render={(props) => (
-                                        <Link
-                                            {...props}
-                                            to="https://posthog.com/docs"
-                                            buttonProps={{ menuItem: true }}
-                                            target="_blank"
-                                            targetBlankIcon
-                                            tooltip="Open docs in new browser tab"
-                                            tooltipPlacement="right"
-                                            data-attr="more-menu-docs-button"
-                                        >
-                                            Docs
-                                        </Link>
-                                    )}
-                                />
 
                                 <Label intent="menu" className="px-2 mt-3">
                                     System
                                 </Label>
-                                <Menu.Item
-                                    render={(props) => (
-                                        <Link
-                                            {...props}
-                                            targetBlankIcon
-                                            target="_blank"
-                                            buttonProps={{ menuItem: true }}
-                                            to={statusPageUrl}
-                                            tooltip={postHogStatusTooltip}
-                                            tooltipPlacement="right"
-                                            tooltipCloseDelayMs={0}
-                                            data-attr="more-menu-status-button"
-                                        >
-                                            Status Page
-                                            {postHogStatusBadgeStatus !== 'success' && (
-                                                <LemonBadge
-                                                    content={postHogStatusBadgeContent}
-                                                    size="xsmall"
-                                                    status={postHogStatusBadgeStatus}
-                                                />
-                                            )}
-                                        </Link>
-                                    )}
-                                />
                                 <Menu.Item
                                     render={(props) => (
                                         <Link
@@ -197,22 +144,6 @@ export function HelpMenu({ iconOnly = false }: { iconOnly?: boolean }): JSX.Elem
                                     )}
                                 />
 
-                                <Menu.Item
-                                    render={(props) => (
-                                        <Link
-                                            {...props}
-                                            tooltip="View our changelog in new browser tab"
-                                            tooltipPlacement="right"
-                                            targetBlankIcon
-                                            target="_blank"
-                                            buttonProps={{ menuItem: true }}
-                                            to="https://posthog.com/changelog"
-                                            data-attr="more-menu-changelog-button"
-                                        >
-                                            Changelog
-                                        </Link>
-                                    )}
-                                />
 
                                 <Menu.Item
                                     render={(props) => (
@@ -227,20 +158,6 @@ export function HelpMenu({ iconOnly = false }: { iconOnly?: boolean }): JSX.Elem
                                     )}
                                 />
 
-                                {!isCloudOrDev && (
-                                    <Menu.Item
-                                        render={(props) => (
-                                            <Link
-                                                {...props}
-                                                to={urls.moveToPostHogCloud()}
-                                                buttonProps={{ menuItem: true }}
-                                                data-attr="help-menu-upgrade-to-cloud-button"
-                                            >
-                                                Try PostHog Cloud
-                                            </Link>
-                                        )}
-                                    />
-                                )}
 
                                 {user?.is_staff && (
                                     <Menu.SubmenuRoot>

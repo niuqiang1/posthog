@@ -15,15 +15,13 @@ import {
     IconPulse,
 } from '@posthog/icons'
 
-import { FEATURE_FLAGS } from 'lib/constants'
 import { FeatureFlagsSet } from 'lib/logic/featureFlagLogic'
-import { productHasEffectiveNoneAccess } from 'lib/utils/accessControlUtils'
 import { urls } from 'scenes/urls'
 
 import { ProductIconWrapper } from '~/layout/panel-layout/ProjectTree/defaultTree'
 import { SIDEBAR_GROUP_META, SidebarProductMeta, sidebarProductCopy } from '~/layout/panel-layout/sidebarProductMeta'
 import type { ResourceType } from '~/layout/scenes/components/SceneTitleSection'
-import { AccessControlResourceType, FileSystemIconColor } from '~/types'
+import { FileSystemIconColor } from '~/types'
 
 import { todayShellLogic } from './todayShellLogic'
 
@@ -58,12 +56,6 @@ const productColor = (product: string): FileSystemIconColor => [
 
 const always = (): boolean => true
 
-/** On with the Customer analytics flag and every flag given. */
-const withCustomerAnalytics =
-    (...flags: (typeof FEATURE_FLAGS)[keyof typeof FEATURE_FLAGS][]) =>
-    (featureFlags: FeatureFlagsSet): boolean =>
-        !!featureFlags[FEATURE_FLAGS.CUSTOMER_ANALYTICS] && flags.every((flag) => !!featureFlags[flag])
-
 /**
  * Every fixed row of the People pane, in pane order. Group types sit after Accounts, and `peopleSidebarRows` adds
  * them. One place holds what a row is, so the pane, its hover cards and the pages' headers cannot drift apart.
@@ -77,11 +69,11 @@ export const TODAY_PEOPLE_ROWS = {
             description:
                 'See how your customers use your product. Follow active users, sessions, and signups on one dashboard.',
             example: 'Check how many free users became paying customers this month.',
-            docsHref: 'https://posthog.com/docs/customer-analytics',
+            docsHref: '',
         },
         section: null,
         href: () => urls.customerAnalyticsDashboard(),
-        enabled: withCustomerAnalytics(),
+        enabled: () => false,
     },
     feed: {
         label: 'Feed',
@@ -92,7 +84,7 @@ export const TODAY_PEOPLE_ROWS = {
         },
         section: 'customer-analytics',
         href: () => urls.customerAnalyticsFeed(),
-        enabled: withCustomerAnalytics(FEATURE_FLAGS.CUSTOMER_ANALYTICS_CSP),
+        enabled: () => false,
     },
     tasks: {
         label: 'Tasks',
@@ -103,10 +95,7 @@ export const TODAY_PEOPLE_ROWS = {
         },
         section: 'customer-analytics',
         href: () => urls.customerAnalyticsTasks(),
-        enabled: withCustomerAnalytics(
-            FEATURE_FLAGS.CUSTOMER_ANALYTICS_CSP,
-            FEATURE_FLAGS.CUSTOMER_ANALYTICS_CUSTOMER_TASKS
-        ),
+        enabled: () => false,
     },
     persons: {
         label: 'Persons',
@@ -128,13 +117,13 @@ export const TODAY_PEOPLE_ROWS = {
         },
         section: null,
         href: () => urls.customerAnalyticsAccounts(),
-        enabled: withCustomerAnalytics(FEATURE_FLAGS.CUSTOMER_ANALYTICS_CSP),
+        enabled: () => false,
     },
     cohorts: {
         label: 'Cohorts',
         icon: <IconPeople />,
         iconColor: productColor('data-warehouse'),
-        explainer: { ...sidebarProductCopy('Cohorts'), docsHref: 'https://posthog.com/docs/data/cohorts' },
+        explainer: { ...sidebarProductCopy('Cohorts'), docsHref: '' },
         section: null,
         href: () => urls.cohorts(),
         enabled: always,
@@ -149,7 +138,7 @@ export const TODAY_PEOPLE_ROWS = {
         },
         section: 'customer-analytics',
         href: () => urls.customerAnalyticsJourneys(),
-        enabled: withCustomerAnalytics(FEATURE_FLAGS.CUSTOMER_ANALYTICS_JOURNEYS),
+        enabled: () => false,
     },
     product_activity: {
         label: 'Product activity',
@@ -160,10 +149,7 @@ export const TODAY_PEOPLE_ROWS = {
         },
         section: 'customer-analytics',
         href: () => urls.customerAnalyticsProductActivity(),
-        enabled: withCustomerAnalytics(
-            FEATURE_FLAGS.CUSTOMER_ANALYTICS_CSP,
-            FEATURE_FLAGS.CUSTOMER_ANALYTICS_DOT_MATRIX
-        ),
+        enabled: () => false,
     },
     notes: {
         label: 'Notes',
@@ -174,7 +160,7 @@ export const TODAY_PEOPLE_ROWS = {
         },
         section: 'customer-analytics',
         href: () => urls.customerAnalyticsNotes(),
-        enabled: withCustomerAnalytics(FEATURE_FLAGS.CUSTOMER_ANALYTICS_CSP),
+        enabled: () => false,
     },
     announcements: {
         label: 'Announcements',
@@ -185,7 +171,7 @@ export const TODAY_PEOPLE_ROWS = {
         },
         section: 'customer-analytics',
         href: () => urls.customerAnalyticsAnnouncements(),
-        enabled: withCustomerAnalytics(FEATURE_FLAGS.CUSTOMER_ANALYTICS_CSP),
+        enabled: () => false,
     },
     feature_requests: {
         label: 'Feature requests',
@@ -196,10 +182,7 @@ export const TODAY_PEOPLE_ROWS = {
         },
         section: 'customer-analytics',
         href: () => urls.customerAnalyticsFeatureRequests(),
-        enabled: withCustomerAnalytics(
-            FEATURE_FLAGS.CUSTOMER_ANALYTICS_CSP,
-            FEATURE_FLAGS.CUSTOMER_ANALYTICS_FEATURE_REQUESTS
-        ),
+        enabled: () => false,
     },
     configure: {
         label: 'Configure',
@@ -208,11 +191,11 @@ export const TODAY_PEOPLE_ROWS = {
             description:
                 'Choose the events and group type that customer analytics uses for its dashboards and accounts.',
             example: 'Pick the event that counts as a signup.',
-            docsHref: 'https://posthog.com/docs/customer-analytics',
+            docsHref: '',
         },
         section: 'customer-analytics',
         href: () => urls.customerAnalyticsConfiguration(),
-        enabled: withCustomerAnalytics(),
+        enabled: () => false,
     },
     support: {
         label: 'Tickets',
@@ -220,13 +203,12 @@ export const TODAY_PEOPLE_ROWS = {
         explainer: {
             description: 'Read and reply to the support tickets your customers send.',
             example: 'Reply to a customer who reported a bug.',
-            docsHref: 'https://posthog.com/docs/support',
+            docsHref: '',
         },
         section: null,
         href: () => urls.supportTickets(),
         paths: () => [urls.supportDashboard()],
-        // Without Ticket access the page only says access denied.
-        enabled: () => !productHasEffectiveNoneAccess(AccessControlResourceType.Ticket),
+        enabled: () => false,
     },
 } satisfies Record<string, TodayPeopleRowDefinition>
 

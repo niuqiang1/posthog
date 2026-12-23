@@ -32,7 +32,7 @@ function EvidenceRows({ reportId }: { reportId: string }): JSX.Element {
 
 export function TodayReportEvidence({ report }: { report: SignalReport }): JSX.Element {
     const { shownEvidence, evidenceCount } = useValues(todayReportLogic({ reportId: report.id }))
-    const fullReport = urls.inboxReport('reports', report.id)
+    const fullReport = urls.todayReport(report.id)
     const showsSeeAll = evidenceCount > shownEvidence.length && !isSampleReportId(report.id)
 
     return (

@@ -9,10 +9,7 @@ import { LemonTag, LemonTagType } from 'lib/lemon-ui/LemonTag/LemonTag'
 import { Link, LinkPrimitive } from 'lib/lemon-ui/Link'
 import { Tooltip } from 'lib/lemon-ui/Tooltip'
 import { featureFlagLogic } from 'lib/logic/featureFlagLogic'
-import { urls } from 'scenes/urls'
-
 import { ConfigScopeEnumApi } from '~/generated/core/api.schemas'
-import { ProductKey } from '~/queries/schema/schema-general'
 
 import { getIdentityProviderConfigForDomain, verifiedDomainsLogic } from './verifiedDomainsLogic'
 
@@ -83,7 +80,7 @@ export function VerifiedDomainIntegrations({ id }: { id: string }): JSX.Element 
     const scimConfig = getIdentityProviderConfigForDomain(identityProviderConfigs, id, ConfigScopeEnumApi.Scim)
     const oidcConfig = getIdentityProviderConfigForDomain(identityProviderConfigs, id, ConfigScopeEnumApi.Oidc)
     const idJagConfig = getIdentityProviderConfigForDomain(identityProviderConfigs, id, ConfigScopeEnumApi.Xaa)
-    const billingLink = urls.organizationBilling([ProductKey.PLATFORM_AND_SUPPORT])
+    const billingLink = undefined
     const badges: JSX.Element[] = []
 
     if (!isSAMLAvailable) {

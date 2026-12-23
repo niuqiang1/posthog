@@ -22,15 +22,12 @@ import { PayGateMini } from 'lib/components/PayGateMini/PayGateMini'
 import { RestrictionScope, useRestrictedArea } from 'lib/components/RestrictedArea'
 import { FEATURE_FLAGS, OrganizationMembershipLevel } from 'lib/constants'
 import { IconExclamation } from 'lib/lemon-ui/icons'
-import { LinkPrimitive } from 'lib/lemon-ui/Link'
 import { featureFlagLogic } from 'lib/logic/featureFlagLogic'
 import { preflightLogic } from 'lib/logic/preflightLogic'
 import { organizationLogic } from 'scenes/organizationLogic'
 import { QuillSettingSwitch } from 'scenes/settings/components/QuillSettingSwitch'
-import { urls } from 'scenes/urls'
 
 import { ConfigScopeEnumApi } from '~/generated/core/api.schemas'
-import { ProductKey } from '~/queries/schema/schema-general'
 import { AvailableFeature, OrganizationDomainType } from '~/types'
 
 import { AddDomainModal } from './AddDomainModal'
@@ -144,15 +141,10 @@ export function QuillVerifiedDomains(): JSX.Element {
 
                 if (!isSSOEnforcementAvailable) {
                     return (
-                        <Button
-                            variant="link-foreground"
-                            size="sm"
-                            nativeButton={false}
-                            render={<LinkPrimitive to={urls.organizationBilling([ProductKey.PLATFORM_AND_SUPPORT])} />}
-                        >
+                        <span className="flex items-center gap-1 text-sm text-muted">
                             <IconLock className="text-warning-foreground" />
                             Upgrade to enable
-                        </Button>
+                        </span>
                     )
                 }
 

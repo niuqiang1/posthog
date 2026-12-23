@@ -71,7 +71,7 @@ export function QuillFeaturePreviews({ features, failedToLoad, flagsHonored }: Q
                             <Button
                                 variant="link"
                                 size="inline"
-                                render={<LinkPrimitive to="https://posthog.com/docs/advanced/proxy" target="_blank" />}
+                                render={<LinkPrimitive to="#" target="_blank" />}
                             >
                                 reverse proxy
                             </Button>{' '}

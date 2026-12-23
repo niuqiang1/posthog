@@ -105,7 +105,7 @@ function FullReportLink({ reportId, children }: { reportId: string; children: st
     }
     return (
         <CardLink
-            to={urls.inboxReport('reports', reportId)}
+            to={urls.todayReport(reportId)}
             external={false}
             dataAttr="today-report-figure-full-report"
         >

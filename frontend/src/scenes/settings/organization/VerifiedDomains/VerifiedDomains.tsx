@@ -13,15 +13,12 @@ import { More } from 'lib/lemon-ui/LemonButton/More'
 import { LemonSwitch } from 'lib/lemon-ui/LemonSwitch/LemonSwitch'
 import { LemonTable, LemonTableColumns } from 'lib/lemon-ui/LemonTable'
 import { LemonTag } from 'lib/lemon-ui/LemonTag/LemonTag'
-import { Link } from 'lib/lemon-ui/Link'
 import { Tooltip } from 'lib/lemon-ui/Tooltip'
 import { featureFlagLogic } from 'lib/logic/featureFlagLogic'
 import { preflightLogic } from 'lib/logic/preflightLogic'
 import { organizationLogic } from 'scenes/organizationLogic'
-import { urls } from 'scenes/urls'
 
 import { ConfigScopeEnumApi } from '~/generated/core/api.schemas'
-import { ProductKey } from '~/queries/schema/schema-general'
 import { AvailableFeature, OrganizationDomainType } from '~/types'
 
 import { AddDomainModal } from './AddDomainModal'
@@ -167,12 +164,9 @@ function VerifiedDomainsTable(): JSX.Element {
                 )
                 if (!isSSOEnforcementAvailable) {
                     return (
-                        <Link
-                            to={urls.organizationBilling([ProductKey.PLATFORM_AND_SUPPORT])}
-                            className="flex items-center gap-1"
-                        >
+                        <span className="flex items-center gap-1 text-muted">
                             <IconLock className="text-warning text-lg" /> Upgrade to enable
-                        </Link>
+                        </span>
                     )
                 }
                 return (

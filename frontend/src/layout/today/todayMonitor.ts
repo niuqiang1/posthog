@@ -12,17 +12,6 @@ function monitorToolSpecs(): TodayPaneProductSpec[] {
     ]
 }
 
-function monitorAiProductSpecs(): TodayPaneProductSpec[] {
-    return [
-        { href: urls.aiObservabilityDashboard(), section: '/ai-observability' },
-        { href: urls.aiObservabilityEvaluations(), section: '/ai-evals' },
-        { href: urls.mcpAnalytics() },
-        { href: urls.aiObservabilityPrompts(), section: '/prompt-management' },
-        { href: urls.aiObservabilityClusters() },
-        { href: urls.aiObservabilityPlayground() },
-    ]
-}
-
 // pinned: shortcut `type` values. Pins are saved with them, so renaming one drops everyone's pins of that type.
 export const TODAY_MONITOR_RECENT_TYPES = ['error_tracking_issue', 'logs_view', 'trace'] as const
 
@@ -38,7 +27,7 @@ export const MONITOR_PANE: TodayProductPaneConfig = {
     pane: 'monitor',
     label: 'Monitor',
     lead: { id: 'tools', rowDataAttr: 'monitor-sidebar-tool', specs: monitorToolSpecs },
-    sections: [{ id: 'products', label: 'AI', rowDataAttr: 'monitor-sidebar-product', specs: monitorAiProductSpecs }],
+    sections: [],
     recentTypes: TODAY_MONITOR_RECENT_TYPES,
 }
 

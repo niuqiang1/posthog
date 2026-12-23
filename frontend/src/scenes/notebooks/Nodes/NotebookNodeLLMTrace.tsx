@@ -6,7 +6,6 @@ import { useOnMountEffect } from 'lib/hooks/useOnMountEffect'
 import { LemonSkeleton } from 'lib/lemon-ui/LemonSkeleton'
 import { useAttachedLogic } from 'lib/logic/scenes/useAttachedLogic'
 import { defineNotebookWidgetViews, getNotebookWidgetDefaultView } from 'scenes/notebooks/notebookWidgetCatalog'
-import { urls } from 'scenes/urls'
 
 import { groupsModel } from '~/models/groupsModel'
 import { dataNodeLogic } from '~/queries/nodes/DataNode/dataNodeLogic'
@@ -295,7 +294,7 @@ export const NotebookNodeLLMTrace = createPostHogWidgetNode<NotebookNodeLLMTrace
         groupTypeIndex: {},
         tabId: {},
     },
-    href: (attributes) => (attributes.id ? urls.aiObservabilityTrace(attributes.id) : undefined),
+    href: () => undefined,
     defaultView: getNotebookWidgetDefaultView('LLMTrace'),
     views: LLM_TRACE_NOTEBOOK_WIDGET_VIEWS,
     serializedText: (attributes) => (attributes.id ? 'LLM trace' : 'LLM traces'),

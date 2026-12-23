@@ -44,7 +44,7 @@ export const AI_TASKS: SetupTask[] = [
             "Ask Max, PostHog's AI assistant, to build insights, write SQL, and answer questions about your data.",
         taskType: 'ai',
         requiresManualCompletion: true,
-        getUrl: () => urls.ai(),
+        getUrl: () => urls.default(),
     },
 ]
 
@@ -56,7 +56,7 @@ export const USE_POSTHOG_MCP: SetupTask = {
         'Query your PostHog data in plain English from your coding agent — run funnels, check errors, and toggle flags without leaving your editor.',
     taskType: 'ai',
     requiresManualCompletion: true,
-    docsUrl: 'https://posthog.com/mcp',
+    docsUrl: '',
 }
 
 export const USE_POSTHOG_IN_SLACK: SetupTask = {
@@ -66,7 +66,7 @@ export const USE_POSTHOG_IN_SLACK: SetupTask = {
         'Tag @PostHog in any Slack thread to ask data questions, run SQL, and draft pull requests — plus get insights and alerts delivered to your channels.',
     taskType: 'ai',
     requiresManualCompletion: true,
-    getUrl: () => urls.integration('slack'),
+    getUrl: () => urls.default(),
 }
 
 // ============================================================================
@@ -159,7 +159,7 @@ export const PRODUCT_SETUP_REGISTRY: Partial<Record<ProductKey, ProductSetupConf
                 taskType: 'explore',
                 dependsOn: [SetupTaskId.IngestFirstEvent],
                 requiresManualCompletion: true,
-                docsUrl: 'https://posthog.com/tutorials/event-tracking-guide#setting-up-custom-events',
+                docsUrl: '',
                 targetSelector: '[data-attr="help-button"]',
             },
             {
@@ -320,7 +320,7 @@ export const PRODUCT_SETUP_REGISTRY: Partial<Record<ProductKey, ProductSetupConf
                 taskType: 'onboarding',
                 requiresManualCompletion: true,
                 dependsOn: [SetupTaskId.CreateFeatureFlag],
-                docsUrl: 'https://posthog.com/docs/feature-flags/installation',
+                docsUrl: '',
                 targetSelector: '[data-attr="help-button"]',
             },
             {
@@ -329,7 +329,7 @@ export const PRODUCT_SETUP_REGISTRY: Partial<Record<ProductKey, ProductSetupConf
                 description: 'Target specific users or percentages with your flag.',
                 taskType: 'explore',
                 dependsOn: [SetupTaskId.CreateFeatureFlag],
-                docsUrl: 'https://posthog.com/docs/feature-flags/creating-feature-flags#release-conditions',
+                docsUrl: '',
             },
             {
                 id: SetupTaskId.CreateMultivariateFlag,
@@ -345,7 +345,7 @@ export const PRODUCT_SETUP_REGISTRY: Partial<Record<ProductKey, ProductSetupConf
                 title: 'Use flag payloads',
                 description: 'Pass dynamic configuration to your feature flags.',
                 taskType: 'explore',
-                docsUrl: 'https://posthog.com/docs/feature-flags/creating-feature-flags#payloads',
+                docsUrl: '',
             },
             {
                 id: SetupTaskId.SetUpFlagEvaluationRuntimes,
@@ -353,7 +353,7 @@ export const PRODUCT_SETUP_REGISTRY: Partial<Record<ProductKey, ProductSetupConf
                 description: 'Control where your feature flags can be evaluated.',
                 taskType: 'explore',
                 docsUrl:
-                    'https://posthog.com/docs/feature-flags/creating-feature-flags#step-5-configure-evaluation-runtime-and-contexts-optional',
+                    '',
             },
             USE_POSTHOG_MCP,
         ],
@@ -380,7 +380,7 @@ export const PRODUCT_SETUP_REGISTRY: Partial<Record<ProductKey, ProductSetupConf
                 taskType: 'onboarding',
                 requiresManualCompletion: true,
                 dependsOn: [SetupTaskId.CreateExperiment],
-                docsUrl: 'https://posthog.com/docs/experiments/installation',
+                docsUrl: '',
             },
             {
                 id: SetupTaskId.LaunchExperiment,
@@ -495,7 +495,7 @@ export const PRODUCT_SETUP_REGISTRY: Partial<Record<ProductKey, ProductSetupConf
                 skipWarning: "Without source maps, stack traces won't be readable.",
                 taskType: 'setup',
                 requiresManualCompletion: true,
-                docsUrl: 'https://posthog.com/docs/error-tracking/upload-source-maps',
+                docsUrl: '',
                 targetSelector: '[data-attr="help-button"]',
             },
             {
@@ -541,7 +541,7 @@ export const PRODUCT_SETUP_REGISTRY: Partial<Record<ProductKey, ProductSetupConf
                 description: 'See a complete AI request trace with prompts and latency.',
                 taskType: 'onboarding',
                 dependsOn: [SetupTaskId.IngestFirstEvent],
-                getUrl: () => urls.aiObservabilityTraces(),
+                getUrl: () => urls.default(),
                 targetSelector: '[data-attr="llm-trace-table"]',
             },
             {
@@ -550,21 +550,21 @@ export const PRODUCT_SETUP_REGISTRY: Partial<Record<ProductKey, ProductSetupConf
                 description: 'Monitor AI spending and usage by model and use case.',
                 taskType: 'onboarding',
                 dependsOn: [SetupTaskId.IngestFirstEvent],
-                getUrl: () => urls.aiObservabilityDashboard(),
+                getUrl: () => urls.default(),
             },
             {
                 id: SetupTaskId.SetUpLlmEvaluation,
                 title: 'Set up LLM evaluation',
                 description: 'Score and evaluate AI outputs for quality.',
                 taskType: 'explore',
-                getUrl: () => urls.aiObservabilityEvaluations(),
+                getUrl: () => urls.default(),
             },
             {
                 id: SetupTaskId.RunAiPlayground,
                 title: 'Run your first AI playground',
                 description: 'Test and refine your AI prompts with real-time feedback.',
                 taskType: 'explore',
-                getUrl: () => urls.aiObservabilityPlayground(),
+                getUrl: () => urls.default(),
                 targetSelector: '[data-attr="ai-playground-run-button"]',
             },
         ],
@@ -581,7 +581,7 @@ export const PRODUCT_SETUP_REGISTRY: Partial<Record<ProductKey, ProductSetupConf
                 taskType: 'setup',
                 requiresManualCompletion: true,
                 getUrl: () => urls.onboarding({ productKey: ProductKey.LOGS, stepKey: OnboardingStepKey.INSTALL }),
-                docsUrl: 'https://posthog.com/docs/logs',
+                docsUrl: '',
                 targetSelector: '[data-attr="menu-item-logs"]',
             },
             {

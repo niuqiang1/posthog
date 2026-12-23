@@ -1,13 +1,12 @@
 import { useValues } from 'kea'
 
 import * as levelUpHogPng from '@posthog/brand/hoggies/png/level-up'
-import { LemonButton, LemonModal, Link } from '@posthog/lemon-ui'
+import { LemonModal } from '@posthog/lemon-ui'
 
 import { pngHoggie } from 'lib/brand/hoggies'
 import { BillingAddonFeaturesList } from 'scenes/billing/BillingAddonFeaturesList'
 import { BillingProductAddonActions } from 'scenes/billing/BillingProductAddonActions'
 import { billingProductLogic } from 'scenes/billing/billingProductLogic'
-import { urls } from 'scenes/urls'
 
 import { BillingProductV2AddonType } from '~/types'
 
@@ -21,8 +20,6 @@ type AddonTrialModalProps = {
 
 export function AddonTrialModal({ product, isOpen, onClose }: AddonTrialModalProps): JSX.Element {
     const { currentAndUpgradePlans } = useValues(billingProductLogic({ product }))
-
-    const comparePlansUrl = `${urls.organizationBilling()}?products=${product.type}`
 
     const addonFeatures =
         currentAndUpgradePlans?.upgradePlan?.features ||
@@ -40,24 +37,8 @@ export function AddonTrialModal({ product, isOpen, onClose }: AddonTrialModalPro
                         addonFeatures={addonFeatures?.filter((f: any) => !f.entitlement_only) || []}
                         addonType={product.type}
                     />
-                    <p className="ml-0 mb-0 mt-2">
-                        {product.docs_url && (
-                            <>
-                                <Link to={product.docs_url}>Read the docs</Link> for more information.
-                            </>
-                        )}
-                    </p>
                 </div>
                 <div className="flex justify-between mt-2 items-start">
-                    <LemonButton
-                        type="secondary"
-                        size="medium"
-                        className="mt-2 mb-2"
-                        to={comparePlansUrl}
-                        onClick={onClose}
-                    >
-                        Compare plans
-                    </LemonButton>
                     <BillingProductAddonActions addon={product} buttonSize="medium" ctaTextOverride="Confirm" />
                 </div>
             </div>

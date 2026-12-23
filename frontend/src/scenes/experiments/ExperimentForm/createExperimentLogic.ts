@@ -1,8 +1,7 @@
 import { MakeLogicType, actions, connect, events, kea, key, listeners, path, props, reducers, selectors } from 'kea'
-import { combineUrl, router } from 'kea-router'
+import { router } from 'kea-router'
 import posthog from 'posthog-js'
 
-import { ApiError } from 'lib/api-error'
 import { tryShowMCPHint } from 'lib/components/MCPHint/mcpHintLogic'
 import { SetupTaskId, globalSetupLogic } from 'lib/components/ProductSetup'
 import { lemonToast } from 'lib/lemon-ui/LemonToast/LemonToast'
@@ -28,7 +27,6 @@ import type {
     ExperimentFeatureFlagFiltersApi,
     ExperimentTypeEnumApi,
 } from 'products/experiments/frontend/generated/api.schemas'
-import { experimentScannerBody, flagAggregatesByGroup } from 'products/experiments/frontend/replayVisionScanner'
 import {
     type ExperimentWritePayload,
     getExperimentVariants,
@@ -39,8 +37,6 @@ import {
     alignMetricsWithExposure,
     getWarehouseNativeExposure,
 } from 'products/experiments/frontend/warehouseNative/warehouseNativeSources'
-import { visionScannersCreate } from 'products/replay_vision/frontend/generated/api'
-import { experimentScannerParams } from 'products/replay_vision/frontend/replay_scanners/experimentTargeting'
 
 import type { ProductCrossSellProperties, ProductIntentProperties } from '../../../lib/utils/product-intents'
 import type { FeatureFlagType } from '../../../types'
@@ -518,68 +514,7 @@ export const createExperimentLogic = kea<createExperimentLogicType>([
                     actions.createExperimentSuccess()
                     globalSetupLogic.findMounted()?.actions.markTaskAsCompleted(SetupTaskId.CreateExperiment)
 
-                    let replayScannerId: string | null = null
-                    let replayScannerCreationFailed = false
-                    // The wizard shows the option off for a group flag, but the option can still be on
-                    // when the flag was linked after it was ticked.
-                    if (values.createReplayVisionScanner && !flagAggregatesByGroup(response.feature_flag)) {
-                        try {
-                            const replayScanner = await visionScannersCreate(
-                                String(values.currentProjectId),
-                                experimentScannerBody(response)
-                            )
-                            replayScannerId = replayScanner.id
-                            actions.addProductIntentForCrossSell({
-                                from: ProductKey.EXPERIMENTS,
-                                to: ProductKey.REPLAY_VISION,
-                                intent_context: ProductIntentContext.EXPERIMENT_REPLAY_VISION_SCANNER_CREATED,
-                            })
-                        } catch (scannerError) {
-                            // A missing org AI consent is a user-correctable config state, not a defect, so it
-                            // stays out of error tracking. The checkbox gates on consent, but a stale client can
-                            // still reach here. Other failures (quota, access) are still captured. Without that,
-                            // a systematic break is invisible, because the experiment itself still succeeds.
-                            if (
-                                !(
-                                    scannerError instanceof ApiError &&
-                                    scannerError.code === 'ai_data_processing_not_approved'
-                                )
-                            ) {
-                                posthog.captureException(scannerError)
-                            }
-                            replayScannerCreationFailed = true
-                        }
-                    }
-
-                    if (replayScannerCreationFailed) {
-                        lemonToast.error("Experiment created, but the experiment scanner wasn't.", {
-                            button: {
-                                label: 'Set up experiment scanner',
-                                action: () =>
-                                    router.actions.push(
-                                        combineUrl(urls.replayVisionScannerDetails('new'), {
-                                            ...experimentScannerParams({
-                                                experimentId: response.id as number,
-                                                variantKey: null,
-                                            }),
-                                            entry_point: 'experiment_create_wizard_retry',
-                                        }).url
-                                    ),
-                            },
-                        })
-                    } else if (replayScannerId) {
-                        lemonToast.success(
-                            'Experiment created. The experiment scanner turns on when you launch the experiment.',
-                            {
-                                button: {
-                                    label: 'View scanner',
-                                    action: () => router.actions.push(urls.replayVision(replayScannerId)),
-                                },
-                            }
-                        )
-                    } else {
-                        lemonToast.success('Experiment created successfully!')
-                    }
+                    lemonToast.success('Experiment created successfully!')
                     tryShowMCPHint('experiments.create', {
                         derivedPrompt: response.name ? `Create an A/B experiment called ${response.name}` : undefined,
                     })

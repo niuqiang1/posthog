@@ -3,8 +3,6 @@ import clsx from 'clsx'
 import { IconLock } from '@posthog/icons'
 import { LemonButton } from '@posthog/lemon-ui'
 
-import { urls } from 'scenes/urls'
-
 interface UsageLimitPaywallProps {
     title: string
     description?: React.ReactNode
@@ -24,7 +22,7 @@ export function UsageLimitPaywall({
     currentUsage,
     unit = 'allowed on your plan',
     ctaLabel = 'View plans',
-    ctaTo = urls.organizationBilling(),
+    ctaTo,
     className,
     background = true,
 }: UsageLimitPaywallProps): JSX.Element {
@@ -47,9 +45,11 @@ export function UsageLimitPaywall({
                     <span className="text-secondary"> ({currentUsage} currently in use)</span>
                 )}
             </p>
-            <LemonButton type="primary" center to={ctaTo}>
-                {ctaLabel}
-            </LemonButton>
+            {ctaTo && (
+                <LemonButton type="primary" center to={ctaTo}>
+                    {ctaLabel}
+                </LemonButton>
+            )}
         </div>
     )
 }

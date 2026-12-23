@@ -1,9 +1,8 @@
 import api from 'lib/api'
-import { FEATURE_FLAGS } from 'lib/constants'
 import { urls } from 'scenes/urls'
 
 import { splitPath } from '~/layout/panel-layout/ProjectTree/utils'
-import { FileSystemEntry, FileSystemIconType } from '~/queries/schema/schema-general'
+import { FileSystemEntry } from '~/queries/schema/schema-general'
 
 import { TODAY_AUTOMATE_RECENT_TYPES, TodayAutomateRecent } from './todayAutomateRecents'
 import type { TodayPaneProductSpec, TodayProductPaneConfig } from './todayPaneProducts'
@@ -20,17 +19,6 @@ function automateSpecs(): TodayPaneProductSpec[] {
             item: { path: 'Subscriptions', iconType: 'team_activity', href: urls.subscriptions() },
             // pinned: autocapture `data-attr` suffix, `automate-sidebar-product-subscriptions`.
             key: 'subscriptions',
-        },
-        {
-            href: urls.inbox('scouts'),
-            // A tab of Self-driving, so it carries that product's flag and scene.
-            item: {
-                path: 'Scouts',
-                iconType: 'inbox' as FileSystemIconType,
-                href: urls.inbox('scouts'),
-                flag: FEATURE_FLAGS.PRODUCT_AUTONOMY,
-                sceneKey: 'Inbox',
-            },
         },
     ]
 }

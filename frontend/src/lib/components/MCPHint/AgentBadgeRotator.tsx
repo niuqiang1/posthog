@@ -20,7 +20,7 @@ interface BadgeAgent {
     url?: string
 }
 
-const POSTHOG_SLACK_URL = 'https://posthog.com/slack'
+const POSTHOG_SLACK_URL = ''
 const POSTHOG_SLACK_LOGO = <IconSlack className="size-4 shrink-0" />
 
 // Show Slack more often to increase engagement

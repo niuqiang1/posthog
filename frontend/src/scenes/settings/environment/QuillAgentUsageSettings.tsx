@@ -1,7 +1,6 @@
 import { useActions, useValues } from 'kea'
 
 import {
-    Button,
     Card,
     CardContent,
     Skeleton,
@@ -14,9 +13,7 @@ import {
     Text,
 } from '@posthog/quill'
 
-import { LinkPrimitive } from 'lib/lemon-ui/Link'
 import { humanFriendlyCurrency } from 'lib/utils/numbers'
-import { urls } from 'scenes/urls'
 
 import { AGENT_SPEND_WINDOW_DAYS, agentUsageLogic } from './agentUsageLogic'
 import { QuillLoadFailedCallout } from './QuillLoadFailedCallout'
@@ -97,15 +94,6 @@ export function QuillAgentUsageSettings(): JSX.Element {
                     {`You have no agent spend in the last ${AGENT_SPEND_WINDOW_DAYS} days.`}
                 </Text>
             )}
-            <div className="flex">
-                <Button
-                    variant="outline"
-                    render={<LinkPrimitive to={urls.organizationBilling()} />}
-                    nativeButton={false}
-                >
-                    Manage billing
-                </Button>
-            </div>
         </div>
     )
 }

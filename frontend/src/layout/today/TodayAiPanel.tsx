@@ -40,23 +40,6 @@ export function TodayAiPanel(): JSX.Element {
                         for this instance and restart PostHog to start chatting.
                     </EmptyDescription>
                 </EmptyHeader>
-                <EmptyContent>
-                    <Button
-                        variant="outline"
-                        render={
-                            // eslint-disable-next-line react/forbid-elements
-                            <a
-                                href="https://posthog.com/docs/self-host/configure/environment-variables?utm_medium=in-product&utm_campaign=max-not-configured"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                data-attr="max-not-configured-configure-key"
-                            />
-                        }
-                    >
-                        Configuring environment variables
-                        <IconExternal />
-                    </Button>
-                </EmptyContent>
             </Empty>
         )
     }

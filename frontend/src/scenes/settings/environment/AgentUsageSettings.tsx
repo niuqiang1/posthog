@@ -1,10 +1,9 @@
 import { useActions, useValues } from 'kea'
 
-import { LemonBanner, LemonButton, LemonSkeleton, LemonTable } from '@posthog/lemon-ui'
+import { LemonBanner, LemonSkeleton, LemonTable } from '@posthog/lemon-ui'
 
 import { useFeatureFlag } from 'lib/hooks/useFeatureFlag'
 import { humanFriendlyCurrency } from 'lib/utils/numbers'
-import { urls } from 'scenes/urls'
 
 import { AGENT_SPEND_WINDOW_DAYS, agentUsageLogic } from './agentUsageLogic'
 import { QuillAgentUsageSettings } from './QuillAgentUsageSettings'
@@ -87,11 +86,6 @@ export function AgentUsageSettings(): JSX.Element {
                     You have no agent spend in the last {AGENT_SPEND_WINDOW_DAYS} days.
                 </p>
             )}
-            <div className="flex">
-                <LemonButton type="secondary" size="small" to={urls.organizationBilling()}>
-                    Manage billing
-                </LemonButton>
-            </div>
         </div>
     )
 }

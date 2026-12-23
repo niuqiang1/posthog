@@ -583,7 +583,7 @@ export const todayReportLogic = kea<todayReportLogicType>([
             (s) => [s.currentTeamId],
             (currentTeamId: number | null): string =>
                 `${window.location.origin}${addProjectIdIfMissing(
-                    urls.inboxReport('reports', props.reportId),
+                    urls.todayReport(props.reportId),
                     currentTeamId ?? undefined
                 )}`,
         ],

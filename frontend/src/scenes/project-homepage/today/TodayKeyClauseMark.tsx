@@ -55,7 +55,7 @@ export function TodayKeyClauseMark({
                         size="sm"
                         className="self-start px-0"
                         nativeButton={false}
-                        render={<LinkPrimitive to={urls.inboxReport('reports', reportId)} />}
+                        render={<LinkPrimitive to={urls.todayReport(reportId)} />}
                         data-attr="today-report-key-full-report"
                     >
                         Open the full report

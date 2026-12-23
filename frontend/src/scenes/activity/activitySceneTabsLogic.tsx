@@ -164,7 +164,7 @@ export const activitySceneTabsLogic = kea<activitySceneTabsLogicType>([
                         label: 'Persons',
                         url: urls.persons(),
                         iconType: sceneConfigurations[Scene.Persons].iconType,
-                        tooltipDocLink: 'https://posthog.com/docs/data/persons',
+                        tooltipDocLink: '',
                         dataAttr: 'persons-management-persons-tab',
                     },
                     {
@@ -172,7 +172,7 @@ export const activitySceneTabsLogic = kea<activitySceneTabsLogicType>([
                         label: 'Cohorts',
                         url: urls.cohorts(),
                         iconType: sceneConfigurations[Scene.Cohorts].iconType,
-                        tooltipDocLink: 'https://posthog.com/docs/data/cohorts',
+                        tooltipDocLink: '',
                         dataAttr: 'persons-management-cohorts-tab',
                     },
                     ...groupTabs,

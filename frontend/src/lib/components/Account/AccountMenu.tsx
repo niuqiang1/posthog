@@ -304,22 +304,6 @@ export function AccountMenu({ trigger, ...props }: AccountMenuProps): JSX.Elemen
                     )}
 
                     <ThemeMenu />
-
-                    <DropdownMenuItem asChild>
-                        <Link
-                            to="https://posthog.com/changelog"
-                            buttonProps={{
-                                menuItem: true,
-                            }}
-                            data-attr="whats-new-button"
-                            target="_blank"
-                            tooltip="View our changelog"
-                            tooltipPlacement="right"
-                        >
-                            <IconLive />
-                            What's new?
-                        </Link>
-                    </DropdownMenuItem>
                     <DropdownMenuItem asChild>
                         <Link
                             to={urls.settings('user-feature-previews')}
@@ -433,20 +417,6 @@ export function AccountMenu({ trigger, ...props }: AccountMenuProps): JSX.Elemen
                         </>
                     )}
                     <NewEventsTableControls />
-                    {!isCloud && (
-                        <DropdownMenuItem asChild>
-                            <Link
-                                to={urls.moveToPostHogCloud()}
-                                buttonProps={{
-                                    menuItem: true,
-                                }}
-                                data-attr="top-menu-item-upgrade-to-cloud"
-                            >
-                                <IconConfetti />
-                                Try PostHog Cloud
-                            </Link>
-                        </DropdownMenuItem>
-                    )}
 
                     <DropdownMenuSeparator />
 

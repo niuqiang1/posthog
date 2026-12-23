@@ -160,19 +160,12 @@ export const notebookSceneLogic = kea<notebookSceneLogicType>([
                           path: backLink.url,
                           iconType: 'notebook',
                       }
-                    : notebook?.parent_resource?.type === 'account'
-                      ? {
-                            key: Scene.CustomerAnalytics,
-                            name: 'Accounts',
-                            path: urls.customerAnalyticsAccount(notebook.parent_resource.id),
-                            iconType: 'group',
-                        }
-                      : {
-                            key: Scene.Notebooks,
-                            name: 'Notebooks',
-                            path: urls.notebooks(),
-                            iconType: 'notebook',
-                        }
+                    : {
+                          key: Scene.Notebooks,
+                          name: 'Notebooks',
+                          path: urls.notebooks(),
+                          iconType: 'notebook',
+                      }
                 return [
                     parent,
                     {

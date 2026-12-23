@@ -50,20 +50,6 @@ export function EventDetails({ event, tableProps }: EventDetailsProps): JSX.Elem
                             <div className="mx-3 -mt-2 mb-2 gap-y-2">
                                 {properties.$ai_trace_id || properties.$session_id ? (
                                     <div className="flex flex-row items-center gap-2">
-                                        {properties.$ai_trace_id ? (
-                                            <LemonButton
-                                                to={urls.aiObservabilityTrace(
-                                                    properties.$ai_trace_id,
-                                                    event.event !== '$ai_trace' ? { event: getEventId(event) } : {}
-                                                )}
-                                                size="small"
-                                                type="secondary"
-                                                sideIcon={<IconLlmAnalytics />}
-                                                data-attr="conversation-view-trace-button"
-                                            >
-                                                View LLM trace
-                                            </LemonButton>
-                                        ) : null}
                                         {properties.$session_id ? (
                                             <ViewRecordingButton
                                                 sessionId={properties.$session_id}
@@ -137,7 +123,7 @@ export function EventDetails({ event, tableProps }: EventDetailsProps): JSX.Elem
                                 <p>
                                     Person properties sent with this event. Will replace any property value that may
                                     have been set on this person profile before now.{' '}
-                                    <Link to="https://posthog.com/docs/getting-started/person-properties">
+                                    <Link to="#">
                                         Learn more
                                     </Link>
                                 </p>
@@ -157,7 +143,7 @@ export function EventDetails({ event, tableProps }: EventDetailsProps): JSX.Elem
                                 <p>
                                     "Set once" person properties sent with this event. Will replace any property value
                                     that has never been set on this person profile before now.{' '}
-                                    <Link to="https://posthog.com/docs/getting-started/person-properties">
+                                    <Link to="#">
                                         Learn more
                                     </Link>
                                 </p>

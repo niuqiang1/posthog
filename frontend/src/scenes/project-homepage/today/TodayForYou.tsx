@@ -1,12 +1,10 @@
 import { useActions, useValues } from 'kea'
 import { Suspense } from 'react'
 
-import { IconArrowRight, IconChevronDown } from '@posthog/icons'
+import { IconChevronDown } from '@posthog/icons'
 import { Button, Skeleton } from '@posthog/quill'
 
-import { LinkPrimitive } from 'lib/lemon-ui/Link'
 import { lazyWithRetry } from 'lib/utils/retryImport'
-import { urls } from 'scenes/urls'
 
 import { TodayAiRow } from './TodayAiRow'
 import { TodayForYouEmpty } from './TodayForYouEmpty'
@@ -112,12 +110,6 @@ function TodayForYouFooter(): JSX.Element | null {
                 </Button>
             ) : (
                 <span />
-            )}
-            {shownReportIds.length > 0 && (
-                <LinkPrimitive to={urls.inbox()} className="TodayRows__inbox" data-attr="today-more-reports-inbox">
-                    <span>Open the Inbox</span>
-                    <IconArrowRight className="size-3.5" aria-hidden />
-                </LinkPrimitive>
             )}
         </div>
     )

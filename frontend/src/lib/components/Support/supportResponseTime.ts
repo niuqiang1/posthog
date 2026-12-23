@@ -107,7 +107,7 @@ export function getSupportPlanRows(context: SupportPlanContext): SupportPlanRow[
             name: 'Free',
             isCurrentPlan: currentPlan === BillingPlan.Free,
             responseTime: 'Community support only',
-            link: 'https://posthog.com/questions',
+            link: '',
         },
         {
             key: BillingPlan.Paid,

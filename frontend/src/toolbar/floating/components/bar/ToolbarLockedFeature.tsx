@@ -4,17 +4,13 @@ import { IconLock } from '@posthog/icons'
 import { LemonButton } from '@posthog/lemon-ui'
 
 import { ToolbarMenu } from '~/toolbar/floating/components/bar/ToolbarMenu'
-import { toolbarLockedFeatureLogic } from '~/toolbar/floating/logics/toolbarLockedFeatureLogic'
-import { toolbarAppUrl } from '~/toolbar/shared/toolbarConfigLogic'
 import { toolbarEntitlementsLogic } from '~/toolbar/shared/toolbarEntitlementsLogic'
-import { urls } from '~/toolbar/shared/urls'
 
 export interface ToolbarLockedFeatureProps {
     featureName: string
 }
 
 export function ToolbarLockedFeature({ featureName }: ToolbarLockedFeatureProps): JSX.Element {
-    const { reportViewPlansClicked } = useActions(toolbarLockedFeatureLogic({ featureName }))
     const { loadEntitlements } = useActions(toolbarEntitlementsLogic)
 
     return (
@@ -37,17 +33,6 @@ export function ToolbarLockedFeature({ featureName }: ToolbarLockedFeatureProps)
                     data-attr="toolbar-locked-feature-check-again"
                 >
                     Check again
-                </LemonButton>
-                <LemonButton
-                    type="primary"
-                    fullWidth
-                    center
-                    to={toolbarAppUrl(urls.organizationBilling())}
-                    targetBlank
-                    data-attr="toolbar-locked-feature-view-plans"
-                    onClick={reportViewPlansClicked}
-                >
-                    View plans
                 </LemonButton>
             </ToolbarMenu.Footer>
         </ToolbarMenu>

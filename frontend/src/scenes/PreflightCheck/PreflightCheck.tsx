@@ -69,7 +69,7 @@ export function PreflightCheck(): JSX.Element {
         <p className="mt-5 mb-0 text-sm text-secondary text-center">
             <span>Need help? Take a look at our</span>{' '}
             <Link
-                to="https://posthog.com/docs/self-host/deploy/troubleshooting"
+                to="#"
                 target="_blank"
                 targetBlankIcon={false}
                 className="font-semibold no-underline cursor-pointer hover:underline hover:underline-offset-2 text-warning"
@@ -78,7 +78,7 @@ export function PreflightCheck(): JSX.Element {
             </Link>{' '}
             <span>or</span>{' '}
             <Link
-                to="https://posthog.com/support"
+                to="#"
                 target="_blank"
                 targetBlankIcon={false}
                 className="font-semibold no-underline cursor-pointer hover:underline hover:underline-offset-2 text-warning"
@@ -137,13 +137,13 @@ export function PreflightCheck(): JSX.Element {
                                     Validation happens immediately. You can rerun validation checks by clicking
                                     “validate requirements”. If you get stuck, try our{' '}
                                     <Link
-                                        to="https://posthog.com/docs/self-host/deploy/troubleshooting"
+                                        to="#"
                                         target="_blank"
                                     >
                                         troubleshooting guide
                                     </Link>{' '}
                                     or our{' '}
-                                    <Link to="https://posthog.com/docs/runbook" target="_blank">
+                                    <Link to="#" target="_blank">
                                         self-host runbook
                                     </Link>
                                     .

@@ -152,13 +152,6 @@ function SceneMenuBarHelpMenu(): JSX.Element {
                 </>
             )}
             <SceneMenuBarItem
-                data-attr="scene-menu-bar-docs"
-                onClick={() => window.open('https://posthog.com/docs', '_blank', 'noopener')}
-            >
-                <IconExternal />
-                Docs
-            </SceneMenuBarItem>
-            <SceneMenuBarItem
                 data-attr="scene-menu-bar-support"
                 opensFloatingUi
                 onClick={() => openSidePanel(SidePanelTab.Support)}
@@ -193,16 +186,6 @@ function SceneMenuBarRightLinks(): JSX.Element {
                     <IconGear />
                 </Button>
             )}
-            <Button
-                data-attr="scene-menu-bar-docs"
-                aria-label="Docs"
-                className={RIGHT_TRIGGER_CLASSES}
-                onClick={() => captureSceneMenuBar('scene menu bar right link clicked', { link: 'docs' })}
-                render={<LinkPrimitive to="https://posthog.com/docs" target="_blank" />}
-            >
-                <span className={RIGHT_TRIGGER_LABEL_CLASSES}>Docs</span>
-                <IconExternal />
-            </Button>
             <Button
                 type="button"
                 onClick={() => {

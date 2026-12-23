@@ -168,9 +168,9 @@ const examples: Record<string, string> = {
 // Rows whose docs page differs from their scene's: a pinned page with no scene config of its own,
 // or a tab that shares the scene of a larger product.
 const docsHrefs: Record<string, string> = {
-    Activity: 'https://posthog.com/docs/data/events',
-    Persons: 'https://posthog.com/docs/data/persons',
-    Scouts: 'https://posthog.com/docs/self-driving/scouts',
+    Activity: '',
+    Persons: '',
+    Scouts: '',
 }
 
 export interface SidebarProductMeta {

@@ -20,7 +20,7 @@ import { QuillFeaturePreviews } from './QuillFeaturePreviews'
 import { QuillFeaturePreviewsComingSoon } from './QuillFeaturePreviewsComingSoon'
 
 // Feature previews can be linked to by using hash in the url
-// example external link: https://app.posthog.com/settings/user-feature-previews#llm-analytics
+// example external link: ''
 export function FeaturePreviews(): JSX.Element {
     const {
         activePreviewFeatures: betaFeatures,
@@ -64,7 +64,7 @@ export function FeaturePreviews(): JSX.Element {
                 <LemonBanner type="warning" className="mb-2">
                     We couldn't load our internal feature flags. An ad blocker or a network issue can cause this. If you
                     use feature flags in your own app, a{' '}
-                    <Link to="https://posthog.com/docs/advanced/proxy" target="_blank">
+                    <Link to="#" target="_blank">
                         reverse proxy
                     </Link>{' '}
                     prevents this for your users.

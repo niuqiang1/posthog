@@ -86,17 +86,14 @@ function ProvisionedProductStrip(): JSX.Element {
                     return null
                 }
                 return (
-                    <Link
+                    <span
                         key={productKey}
-                        to={meta.docsHref}
-                        target="_blank"
-                        subtle
                         className="inline-flex items-center gap-1"
                         data-attr={`provisioned-welcome-${productKey}`}
                     >
                         <Hoggie className="h-6 w-auto" aria-hidden="true" />
                         <span className="text-xs font-medium">{meta.label}</span>
-                    </Link>
+                    </span>
                 )
             })}
         </span>
@@ -144,7 +141,7 @@ function shouldFetchProxyRecords(user: UserType | null, currentOrganizationId: s
 
 function buildBillingAlertAction(
     billingAlert: BillingAlertConfig,
-    canAccessBilling: boolean
+    _canAccessBilling: boolean
 ): LemonBannerProps['action'] | undefined {
     if (billingAlert.action) {
         return billingAlert.action
@@ -158,47 +155,14 @@ function buildBillingAlertAction(
         }
     }
 
-    if (!canAccessBilling) {
-        return undefined
-    }
-
-    return {
-        to: getBillingAlertBillingUrl(billingAlert),
-        children: billingAlert.buttonCTA || 'Manage billing',
-        onClick: () => billingLogic.actions.reportBillingAlertActionClicked(billingAlert),
-    }
-}
-
-function getBillingAlertBillingUrl(billingAlert: BillingAlertConfig): string {
-    return urls.organizationBilling(billingAlert.productKey ? [billingAlert.productKey] : undefined)
-}
-
-function isBillingPathname(pathname: string): boolean {
-    const billingPathname = urls.organizationBilling()
-
-    return pathname === billingPathname || pathname.startsWith(`${billingPathname}/`)
+    return undefined
 }
 
 function isCurrentBillingAlertBillingUrl(
-    billingAlert: BillingAlertConfig,
-    currentLocation: { pathname: string; searchParams: Record<string, any> }
+    _billingAlert: BillingAlertConfig,
+    _currentLocation: { pathname: string; searchParams: Record<string, any> }
 ): boolean {
-    if (!isBillingPathname(currentLocation.pathname)) {
-        return false
-    }
-
-    if (!billingAlert.productKey) {
-        return true
-    }
-
-    const productsParam = currentLocation.searchParams.products
-    const productKeys = Array.isArray(productsParam)
-        ? productsParam
-        : typeof productsParam === 'string'
-          ? productsParam.split(',')
-          : []
-
-    return productKeys.includes(billingAlert.productKey)
+    return false
 }
 
 function buildBillingAlertNotice(

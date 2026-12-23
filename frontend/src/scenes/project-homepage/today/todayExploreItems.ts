@@ -38,22 +38,6 @@ export const EXPLORE_ITEMS: TodayExploreItem[] = [
         to: () => urls.featureFlags(),
     },
     {
-        product: 'ai_observability',
-        name: 'AI observability',
-        description: 'Trace LLM calls',
-        icon: 'llm_analytics',
-        sceneKey: Scene.AIObservability,
-        to: () => urls.aiObservabilityDashboard(),
-    },
-    {
-        product: 'mcp_analytics',
-        name: 'MCP analytics',
-        description: 'Tool calls from agents',
-        icon: 'mcp_analytics',
-        sceneKey: Scene.MCPAnalytics,
-        to: () => urls.mcpAnalytics(),
-    },
-    {
         product: 'error_tracking',
         name: 'Error tracking',
         description: 'Catch exceptions',

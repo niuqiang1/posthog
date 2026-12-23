@@ -55,17 +55,7 @@ export function getNavProductPages(): FileSystemImport[] {
             href: urls.persons(),
             visualOrder: 3,
         },
-        ...getDefaultTreeProducts().map(
-            (item): FileSystemImport =>
-                item.href === urls.inbox()
-                    ? {
-                          ...item,
-                          displayLabel: 'Self-driving',
-                          category: PINNED_CATEGORY,
-                          visualOrder: 1,
-                      }
-                    : item
-        ),
+        ...getDefaultTreeProducts(),
         ...getDefaultTreeData(),
     ]
 }

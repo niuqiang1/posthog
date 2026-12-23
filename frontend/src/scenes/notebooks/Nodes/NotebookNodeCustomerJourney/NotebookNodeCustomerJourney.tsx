@@ -1,14 +1,11 @@
 import { BindLogic, useActions, useValues } from 'kea'
-import { router } from 'kea-router'
 import { useEffect } from 'react'
 
-import { IconPencil } from '@posthog/icons'
 import { Spinner } from '@posthog/lemon-ui'
 
 import { useFeatureFlag } from 'lib/hooks/useFeatureFlag'
 import { useOnMountEffect } from 'lib/hooks/useOnMountEffect'
 import { useAttachedLogic } from 'lib/logic/scenes/useAttachedLogic'
-import { urls } from 'scenes/urls'
 
 import { Query } from '~/queries/Query/Query'
 
@@ -55,16 +52,7 @@ const Component = ({ attributes }: NotebookNodeProps<NotebookNodeCustomerJourney
 
     useOnMountEffect(() => {
         const removeMenuItem = getCustomerProfileRemoveMenuItem(NotebookNodeType.CustomerJourney)
-        const editJourneysMenuItem = {
-            label: 'Edit journeys',
-            onClick: () => router.actions.push(urls.customerAnalyticsJourneys()),
-            sideIcon: <IconPencil />,
-        }
-        if (removeMenuItem) {
-            setMenuItems([editJourneysMenuItem, removeMenuItem])
-            return
-        }
-        setMenuItems([editJourneysMenuItem])
+        setMenuItems(removeMenuItem ? [removeMenuItem] : [])
     })
 
     if (journeysLoading || activeInsightLoading) {

@@ -1,7 +1,7 @@
 import { useValues } from 'kea'
 import React from 'react'
 
-import { IconLlmAnalytics, IconWarning } from '@posthog/icons'
+import { IconWarning } from '@posthog/icons'
 
 import { hiddenEventNames } from 'lib/components/TaxonomicFilter/utils/hiddenEvents'
 import ViewRecordingButton, { RecordingPlayerType } from 'lib/components/ViewRecordingButton/ViewRecordingButton'
@@ -83,21 +83,6 @@ function EventRowActionsDropdown({ event }: { event: EventType }): JSX.Element {
                     })}
                 >
                     Visit issue
-                </LemonButton>
-            ) : null}
-            {'$ai_trace_id' in event.properties ? (
-                <LemonButton
-                    fullWidth
-                    sideIcon={<IconLlmAnalytics />}
-                    data-attr="events-table-trace-link"
-                    to={urls.aiObservabilityTrace(
-                        event.properties.$ai_trace_id,
-                        event.event === '$ai_trace'
-                            ? { event: event.id, exception_ts: event.timestamp }
-                            : { event: event.id }
-                    )}
-                >
-                    View LLM trace
                 </LemonButton>
             ) : null}
             {insightUrl && (

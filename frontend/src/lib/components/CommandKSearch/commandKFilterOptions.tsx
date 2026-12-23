@@ -43,7 +43,6 @@ const EXTRA_TYPES: Record<string, FileSystemTypeDefinition> = {
         iconType: 'inbox',
         listHref: () => combineUrl(urls.alerts(), { alert_type: 'insights' }).url,
     },
-    ticket: { name: 'Ticket', iconType: 'conversations', listHref: () => urls.supportTickets() },
     'hog_function/destination': {
         name: 'Destination',
         iconType: 'data_destination',

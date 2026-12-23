@@ -338,14 +338,7 @@ function fromPaneConfig(config: TodayProductPaneConfig): TodayPlaceItemDraft[] {
 }
 
 function homeItems(): TodayPlaceItemDraft[] {
-    const pages = getNavProductPages()
-    const inbox = pages.find((page) => page.href === urls.inbox())
-    const pulse = pages.find((page) => page.href === urls.pulse())
-    return [
-        { kind: 'link', href: urls.projectHomepage(), label: 'Today', icon: 'home' },
-        ...(inbox ? [{ ...productLink(inbox), href: urls.inbox('reports'), label: 'Self-driving inbox' }] : []),
-        ...(pulse ? [productLink(pulse)] : []),
-    ]
+    return [{ kind: 'link', href: urls.projectHomepage(), label: 'Today', icon: 'home' }]
 }
 
 interface TodayPlaceSeed {
@@ -367,14 +360,6 @@ export const PLACE_SEEDS: TodayPlaceSeed[] = [
         homeHref: urls.projectHomepage(),
         items: homeItems,
         allProducts: true,
-    },
-    {
-        builtin: CHATS_PLACE,
-        name: 'Chats',
-        icon: 'chats',
-        items: () => [],
-        showPinned: false,
-        showRecents: false,
     },
     {
         builtin: 'analytics',

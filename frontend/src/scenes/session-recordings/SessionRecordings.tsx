@@ -20,7 +20,6 @@ import { lemonBannerLogic } from 'lib/lemon-ui/LemonBanner/lemonBannerLogic'
 import { LemonTab, LemonTabs } from 'lib/lemon-ui/LemonTabs'
 import { LinkPrimitive } from 'lib/lemon-ui/Link'
 import { Spinner } from 'lib/lemon-ui/Spinner/Spinner'
-import { preflightLogic } from 'lib/logic/preflightLogic'
 import { useAttachedLogic } from 'lib/logic/scenes/useAttachedLogic'
 import { cn } from 'lib/utils/css-classes'
 import { sceneConfigurations } from 'scenes/scenes'
@@ -177,38 +176,8 @@ function Header(): JSX.Element {
     )
 }
 
-const REPLAY_VISION_PROMO_DISMISS_KEY = 'replay-vision-launch-promo'
 // Pinned: a localStorage key. Renaming it shows the banner again to everyone who closed it.
 const FIELD_GUIDE_DISMISS_KEY = 'replay-field-guide-callout'
-
-function ReplayVisionPromoBanner(): JSX.Element | null {
-    const { isDismissed } = useValues(lemonBannerLogic({ dismissKey: REPLAY_VISION_PROMO_DISMISS_KEY }))
-    // The promo waits until the field guide banner is closed so the two never stack
-    const { isDismissed: isFieldGuideDismissed } = useValues(lemonBannerLogic({ dismissKey: FIELD_GUIDE_DISMISS_KEY }))
-    const { isHobby } = useValues(preflightLogic)
-
-    // A dismissed LemonBanner renders null but the viewed tracker would still fire, skewing impressions
-    if (isHobby || isDismissed || !isFieldGuideDismissed) {
-        return null
-    }
-
-    return (
-        <PostHogCaptureOnViewed name="replay-vision-launch-banner-shown">
-            <LemonBanner
-                type="ai"
-                dismissKey={REPLAY_VISION_PROMO_DISMISS_KEY}
-                action={{
-                    children: 'Try Replay vision',
-                    to: urls.replayVision(),
-                    center: true,
-                    'data-attr': 'replay-vision-launch-banner-cta',
-                }}
-            >
-                Replay vision is here. Scanners watch your recordings for you and surface what matters.
-            </LemonBanner>
-        </PostHogCaptureOnViewed>
-    )
-}
 
 function FieldGuideBanner(): JSX.Element | null {
     const { isDismissed } = useValues(lemonBannerLogic({ dismissKey: FIELD_GUIDE_DISMISS_KEY }))
@@ -231,15 +200,8 @@ function FieldGuideBanner(): JSX.Element | null {
                 }
             >
                 <p>
-                    <span className="font-semibold">Meet the 10 species living in your replays.</span> A naturalist's{' '}
-                    <Link
-                        to="https://posthog.com/field-guide"
-                        target="_blank"
-                        data-attr="replay-field-guide-banner-link"
-                    >
-                        field guide
-                    </Link>{' '}
-                    to the rage-clickers, tab-hoppers, and other wild users you'll spot in user recordings.
+                    <span className="font-semibold">Meet the 10 species living in your replays.</span> A naturalist's
+                    field guide to the rage-clickers, tab-hoppers, and other wild users you'll spot in user recordings.
                 </p>
             </LemonBanner>
         </PostHogCaptureOnViewed>
@@ -264,7 +226,6 @@ function MainPanel(): JSX.Element {
 
     return (
         <div className={cn('flex flex-col gap-y-4', ReplayTabs.Home === tab && 'grow')}>
-            <ReplayVisionPromoBanner />
             {tab === ReplayTabs.Home && <FieldGuideBanner />}
 
             {!tab ? (
@@ -292,13 +253,11 @@ function MainPanel(): JSX.Element {
 const ReplayPageTabs: ReplayTab[] = [
     {
         label: 'Recordings',
-        tooltipDocLink: 'https://posthog.com/docs/session-replay/tutorials',
         key: ReplayTabs.Home,
         'data-attr': 'session-recordings-home-tab',
     },
     {
         label: 'Collections',
-        tooltipDocLink: 'https://posthog.com/docs/session-replay/how-to-watch-recordings',
         key: ReplayTabs.Playlists,
         tooltip: 'View & create collections',
         'data-attr': 'session-recordings-collections-tab',

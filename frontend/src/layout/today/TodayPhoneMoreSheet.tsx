@@ -158,15 +158,6 @@ export function TodayPhoneMoreSheet(): JSX.Element {
                 <ItemSeparator className="my-1" />
                 <ItemMenuItem
                     className={ROW_CLASS}
-                    render={<LinkPrimitive to="https://posthog.com/changelog" target="_blank" />}
-                    onClick={close}
-                    data-attr="more-menu-changelog-button"
-                >
-                    Changelog
-                    <IconExternal className="ms-auto size-4 text-muted-foreground" />
-                </ItemMenuItem>
-                <ItemMenuItem
-                    className={ROW_CLASS}
                     render={<LinkPrimitive to={urls.exports()} />}
                     onClick={close}
                     data-attr="more-menu-exports-button"

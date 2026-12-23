@@ -62,7 +62,7 @@ function PhoneActions({
                 description={sampleReason ?? undefined}
             >
                 {!sampleReason && (
-                    <Item to={urls.inboxReport('reports', report.id)} dataAttr="today-report-open-inbox">
+                    <Item to={urls.todayReport(report.id)} dataAttr="today-report-open-inbox">
                         <IconDocument />
                         Open the full report
                     </Item>
@@ -161,7 +161,7 @@ export function TodayReportHeader({ report }: { report: SignalReport }): JSX.Ele
                             <Button
                                 size="sm"
                                 variant="link-muted"
-                                render={<LinkPrimitive to={urls.inboxReport('reports', report.id)} />}
+                                render={<LinkPrimitive to={urls.todayReport(report.id)} />}
                                 tooltip="Open the full report in the Inbox"
                                 data-attr="today-report-open-inbox"
                             >

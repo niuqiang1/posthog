@@ -1,8 +1,5 @@
 import { MakeLogicType, actions, connect, kea, listeners, path, reducers } from 'kea'
-import { router } from 'kea-router'
 import posthog from 'posthog-js'
-
-import { urls } from 'scenes/urls'
 
 import { stashPendingAiPrompt } from '~/layout/ai/pendingAiPrompt'
 import { runnerPanelLogic } from '~/layout/ai/runnerPanelLogic'
@@ -57,13 +54,11 @@ export const todayHomeComposerLogic = kea<todayHomeComposerLogicType>([
         ],
     }),
     listeners({
-        homeTaskStarted: ({ taskId }) => {
+        homeTaskStarted: ({ taskId: _taskId }) => {
             posthog.capture('today home task started')
-            router.actions.push(urls.aiTask(taskId))
         },
         handOffToClassic: ({ prompt }) => {
             stashPendingAiPrompt(prompt)
-            router.actions.push(urls.ai())
         },
         starterSuggestionSelected: ({ suggestion, position }) => {
             posthog.capture('today home starter suggestion clicked', { suggestion_id: suggestion.id, position })

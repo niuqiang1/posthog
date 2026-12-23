@@ -46,13 +46,6 @@ export function TodayHelpMenuItems(): JSX.Element {
             </DropdownMenuItem>
             {switchAvailable && <TodayNavSwitchMenuItem />}
             <DropdownMenuSeparator />
-            <DropdownMenuItem
-                render={todayMenuLinkItem('https://posthog.com/changelog', { external: true })}
-                data-attr="more-menu-changelog-button"
-            >
-                Changelog
-                <IconExternal data-icon="inline-end" className="ms-auto" />
-            </DropdownMenuItem>
             <DropdownMenuItem render={todayMenuLinkItem(urls.exports())} data-attr="more-menu-exports-button">
                 Exports
             </DropdownMenuItem>

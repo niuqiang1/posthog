@@ -9,7 +9,6 @@ import {
     LemonSegmentedButtonOption,
     LemonSelect,
     LemonSwitch,
-    Link,
     Tooltip,
 } from '@posthog/lemon-ui'
 import { Button, Item, ItemContent, ItemDescription, Text, ToggleGroup, ToggleGroupItem } from '@posthog/quill'
@@ -21,14 +20,12 @@ import { RestrictionScope, useRestrictedArea } from 'lib/components/RestrictedAr
 import { SESSION_RECORDING_OPT_OUT_SURVEY_ID, TeamMembershipLevel } from 'lib/constants'
 import { useFeatureFlag } from 'lib/hooks/useFeatureFlag'
 import { LemonLabel } from 'lib/lemon-ui/LemonLabel/LemonLabel'
-import { LinkPrimitive } from 'lib/lemon-ui/Link'
 import { isObject } from 'lib/utils/guards'
 import { organizationLogic } from 'scenes/organizationLogic'
 import { InternalMultipleChoiceSurvey } from 'scenes/session-recordings/components/InternalSurvey/InternalMultipleChoiceSurvey'
 import { getMaskingConfigFromLevel, getMaskingLevelFromConfig } from 'scenes/session-recordings/utils'
 import { QuillSettingSwitch } from 'scenes/settings/components/QuillSettingSwitch'
 import { teamLogic } from 'scenes/teamLogic'
-import { urls } from 'scenes/urls'
 
 import {
     type SessionRecordingMaskingConfig,
@@ -186,13 +183,7 @@ function PayloadWarning(): JSX.Element {
             </p>{' '}
             <p>
                 If they could contain sensitive data, you should provide a function to mask the data when you initialise
-                PostHog.{' '}
-                <Link
-                    to="https://posthog.com/docs/session-replay/network-recording#sensitive-information"
-                    target="blank"
-                >
-                    Learn how to mask header and body values in our docs
-                </Link>
+                PostHog.
             </p>
         </>
     )
@@ -633,16 +624,7 @@ export function ReplayDataRetentionSettings(): JSX.Element {
                 </ToggleGroup>
                 {!hasMaxRetentionEntitlement && (
                     <Text size="xs" render={<p className="m-0" />}>
-                        Need longer data retention? Head over to our{' '}
-                        <Button
-                            variant="link"
-                            size="inline"
-                            nativeButton={false}
-                            render={<LinkPrimitive to={urls.organizationBilling()} target="_blank" />}
-                        >
-                            billing page
-                        </Button>{' '}
-                        to upgrade your package.
+                        Need longer data retention? Upgrade your package to extend it.
                     </Text>
                 )}
             </div>
@@ -658,13 +640,7 @@ export function ReplayDataRetentionSettings(): JSX.Element {
                 disabledReason={restrictedReason ?? undefined}
             />
             {!hasMaxRetentionEntitlement && (
-                <p className="mt-4">
-                    Need longer data retention? Head over to our{' '}
-                    <Link to={urls.organizationBilling()} target="_blank">
-                        billing page
-                    </Link>{' '}
-                    to upgrade your package.{' '}
-                </p>
+                <p className="mt-4">Need longer data retention? Upgrade your package to extend it.</p>
             )}
         </div>
     )

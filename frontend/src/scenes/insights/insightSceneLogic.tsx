@@ -658,21 +658,14 @@ export const insightSceneLogic = kea<insightSceneLogicType>([
                                           path: urls.webAnalytics(),
                                           iconType: 'web_analytics' as FileSystemIconType,
                                       }
-                                    : sceneSource === 'llm-analytics'
+                                    : sceneSource === 'endpoints'
                                       ? {
-                                            key: 'AIObservability',
-                                            name: 'AI observability',
-                                            path: urls.aiObservabilityDashboard(),
-                                            iconType: 'llm_analytics' as FileSystemIconType,
+                                            key: Scene.Endpoints,
+                                            name: 'endpoints',
+                                            path: urls.endpoints(),
+                                            iconType: 'endpoints' as FileSystemIconType,
                                         }
-                                      : sceneSource === 'endpoints'
-                                        ? {
-                                              key: Scene.Endpoints,
-                                              name: 'endpoints',
-                                              path: urls.endpoints(),
-                                              iconType: 'endpoints' as FileSystemIconType,
-                                          }
-                                        : productAnalyticsParent,
+                                      : productAnalyticsParent,
                             ]),
                     {
                         key: [Scene.Insight, insight?.short_id || 'new'],

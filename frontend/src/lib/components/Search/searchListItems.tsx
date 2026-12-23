@@ -1,6 +1,6 @@
 import { router } from 'kea-router'
 
-import { IconClock, IconDownload, IconLeave, IconNotification, IconSupport, IconTerminal } from '@posthog/icons'
+import { IconClock, IconDownload, IconLeave, IconNotification, IconTerminal } from '@posthog/icons'
 
 import type { FeatureFlagsSet } from 'lib/logic/featureFlagLogic'
 import { getProductAccessDisabledReason } from 'lib/utils/accessControlUtils'
@@ -192,16 +192,6 @@ const APP_PRODUCT_ITEMS = [
         searchKeywords: ['subscribe'],
         sceneKey: 'Subscriptions',
         record: { type: 'subscriptions' },
-    }),
-    // The user's own tickets with PostHog. The Support product holds tickets from their customers.
-    fixedItem('misc-my-tickets', 'Your tickets', 'tools', {
-        productCategory: 'PostHog support',
-        href: urls.myTickets(),
-        icon: <IconSupport />,
-        itemType: 'my_tickets',
-        searchKeywords: ['my tickets', 'support tickets', 'posthog support', 'contact support', 'support', 'help'],
-        sceneKey: 'MyTickets',
-        record: { type: 'my_tickets' },
     }),
 ]
 

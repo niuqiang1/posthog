@@ -7,7 +7,6 @@ import { IconSparkles } from '@posthog/icons'
 import { Skeleton } from '@posthog/quill'
 
 import { useFeatureFlag } from 'lib/hooks/useFeatureFlag'
-import { urls } from 'scenes/urls'
 
 import { computeIsSelfDrivingSetUp } from 'products/signals/frontend/inbox/logics/inboxOnboardingLogic'
 import { scoutNamesLogic } from 'products/signals/frontend/inbox/logics/scoutNamesLogic'
@@ -58,7 +57,6 @@ function TodaySelfDrivingVerdict({ quietRow }: { quietRow: ReactNode }): JSX.Ele
                 icon={{ glyph: <IconSparkles /> }}
                 title="Self-driving is reviewing your data"
                 facts={['Reports show here when it finds something that needs you']}
-                to={urls.inbox()}
                 dataAttr="today-self-driving-status"
             />
         </ol>

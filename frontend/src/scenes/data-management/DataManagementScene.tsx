@@ -77,7 +77,7 @@ const tabs: Record<DataManagementTab, TabConfig> = {
         url: urls.eventDefinitions(),
         label: 'Event definitions',
         content: <EventDefinitionsTable />,
-        tooltipDocLink: 'https://posthog.com/docs/data/events',
+        tooltipDocLink: '',
     },
     [DataManagementTab.Actions]: {
         url: urls.actions(),
@@ -94,7 +94,7 @@ const tabs: Record<DataManagementTab, TabConfig> = {
         ),
         buttons: <NewActionButton />,
         content: <ActionsTable />,
-        tooltipDocLink: 'https://posthog.com/docs/data/actions',
+        tooltipDocLink: '',
     },
     [DataManagementTab.PropertyDefinitions]: {
         url: urls.propertyDefinitions(),
@@ -110,7 +110,7 @@ const tabs: Record<DataManagementTab, TabConfig> = {
             </TitleWithIcon>
         ),
         content: <PropertyDefinitionsTable />,
-        tooltipDocLink: 'https://posthog.com/docs/new-to-posthog/understand-posthog#properties',
+        tooltipDocLink: '',
     },
     [DataManagementTab.SchemaManagement]: {
         url: urls.schemaManagement(),
@@ -122,7 +122,7 @@ const tabs: Record<DataManagementTab, TabConfig> = {
         url: urls.dataManagementHistory(),
         label: 'History',
         content: <DataManagementHistory />,
-        tooltipDocLink: 'https://posthog.com/docs/data#history',
+        tooltipDocLink: '',
     },
     [DataManagementTab.Revenue]: {
         url: urls.revenueSettings(),
@@ -161,7 +161,7 @@ const tabs: Record<DataManagementTab, TabConfig> = {
         url: urls.ingestionWarnings(),
         label: 'Event ingestion warnings',
         content: <IngestionWarningsView />,
-        tooltipDocLink: 'https://posthog.com/docs/data/ingestion-warnings',
+        tooltipDocLink: '',
     },
     [DataManagementTab.IngestionWarningsV2]: {
         url: urls.ingestionWarningsV2(),
@@ -174,7 +174,7 @@ const tabs: Record<DataManagementTab, TabConfig> = {
             </>
         ),
         content: <IngestionWarningsV2View />,
-        tooltipDocLink: 'https://posthog.com/docs/data/ingestion-warnings',
+        tooltipDocLink: '',
     },
     [DataManagementTab.DataWarehouseManagedViewsets]: {
         url: urls.dataWarehouseManagedViewsets(),
@@ -186,7 +186,7 @@ const tabs: Record<DataManagementTab, TabConfig> = {
         url: urls.variables(),
         label: 'SQL variables',
         content: <SqlVariablesTable />,
-        tooltipDocLink: 'https://posthog.com/docs/sql',
+        tooltipDocLink: '',
     },
 }
 

@@ -280,7 +280,7 @@ export const payGateMiniLogic = kea<payGateMiniLogicType>([
                 } else if (gateVariant === 'contact-sales') {
                     return `mailto:sales@posthog.com?subject=Inquiring about ${featureInfo?.name}`
                 } else if (gateVariant === 'move-to-cloud') {
-                    return 'https://us.posthog.com/signup?utm_medium=in-product&utm_campaign=move-to-cloud'
+                    return ''
                 }
                 return undefined
             },

@@ -178,8 +178,6 @@ export const todayReportQueueLogic = kea<todayReportQueueLogicType>([
             } else if (step === 1 && canLoadMoreReports) {
                 cache.openNextAfterLoad = values.reportId
                 actions.loadMoreReports()
-            } else if (step === 1 && values.moreReportsInInbox > 0) {
-                router.actions.push(urls.inbox())
             }
         },
         leaveReport: () => {

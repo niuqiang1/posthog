@@ -92,59 +92,59 @@ export const SUPPORTED_ONBOARDING_PRODUCTS = [
 export const ADDITIONAL_PRODUCT_DETAILS: Partial<Record<ProductKey, { description: string; docsUrl: string }>> = {
     [ProductKey.FEATURE_FLAGS]: {
         description: 'Roll out changes gradually and safely.',
-        docsUrl: 'https://posthog.com/docs/feature-flags',
+        docsUrl: '',
     },
     [ProductKey.EXPERIMENTS]: {
         description: 'Measure whether a product change works.',
-        docsUrl: 'https://posthog.com/docs/experiments',
+        docsUrl: '',
     },
     [ProductKey.SURVEYS]: {
         description: 'Collect feedback from users in your product.',
-        docsUrl: 'https://posthog.com/docs/surveys',
+        docsUrl: '',
     },
     [ProductKey.LOGS]: {
         description: 'Search and investigate application logs.',
-        docsUrl: 'https://posthog.com/docs/logs',
+        docsUrl: '',
     },
     [ProductKey.METRICS]: {
         description: 'Monitor service metrics and alerts.',
-        docsUrl: 'https://posthog.com/docs/metrics',
+        docsUrl: '',
     },
     [ProductKey.DATA_WAREHOUSE]: {
         description: 'Query product and business data together.',
-        docsUrl: 'https://posthog.com/docs/data-warehouse',
+        docsUrl: '',
     },
     [ProductKey.WORKFLOWS]: {
         description: 'Automate work from product activity.',
-        docsUrl: 'https://posthog.com/docs/workflows',
+        docsUrl: '',
     },
     [ProductKey.MCP_ANALYTICS]: {
         description: 'Monitor MCP tool calls and failures.',
-        docsUrl: 'https://posthog.com/docs/mcp-analytics',
+        docsUrl: '',
     },
     [ProductKey.CONVERSATIONS]: {
         description: 'Manage support conversations with customers.',
-        docsUrl: 'https://posthog.com/docs/support',
+        docsUrl: '',
     },
 }
 
 /** Docs pages, keyed by products-registry path - covers products and sidebar-only extras alike. */
 export const DOCS_URL_BY_PRODUCT_PATH: Record<string, string> = {
-    'Product analytics': 'https://posthog.com/docs/product-analytics',
-    'Session replay': 'https://posthog.com/docs/session-replay',
-    'Error tracking': 'https://posthog.com/docs/error-tracking',
-    'Web analytics': 'https://posthog.com/docs/web-analytics',
-    'LLM analytics': 'https://posthog.com/docs/llm-analytics',
-    'Feature flags': 'https://posthog.com/docs/feature-flags',
-    Experiments: 'https://posthog.com/docs/experiments',
-    Surveys: 'https://posthog.com/docs/surveys',
-    Logs: 'https://posthog.com/docs/logs',
-    Metrics: 'https://posthog.com/docs/metrics',
-    'Data warehouse': 'https://posthog.com/docs/data-warehouse',
-    Workflows: 'https://posthog.com/docs/workflows',
-    'MCP analytics': 'https://posthog.com/docs/mcp-analytics',
-    Support: 'https://posthog.com/docs/support',
-    Dashboards: 'https://posthog.com/docs/product-analytics/dashboards',
+    'Product analytics': '',
+    'Session replay': '',
+    'Error tracking': '',
+    'Web analytics': '',
+    'LLM analytics': '',
+    'Feature flags': '',
+    Experiments: '',
+    Surveys: '',
+    Logs: '',
+    Metrics: '',
+    'Data warehouse': '',
+    Workflows: '',
+    'MCP analytics': '',
+    Support: '',
+    Dashboards: '',
 }
 
 export function productIconType(product: OnboardingProduct): FileSystemIconType {

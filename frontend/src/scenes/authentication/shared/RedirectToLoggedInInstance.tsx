@@ -13,12 +13,12 @@
  * 127.0.0.1 us.posthogtest.com
  *
  * Then set the following cookies locally:
- * document.cookie = 'ph_current_instance="https://eu.posthog.com"';
+ * document.cookie = 'ph_current_instance="''"';
  * document.cookie = "is-logged-in=1";
  *
- * Then go to http://us.posthogtest.com:8000/login?next=/apps
+ * Then go to ''
  * And it will update the subdomain, taking you to the following link
- * http://eu.posthogtest.com:8000/login?next=/apps
+ * ''
  */
 import { posthog } from 'posthog-js'
 import { useEffect, useState } from 'react'
@@ -37,7 +37,7 @@ type Subdomain = 'eu' | 'us'
 
 export function cleanedCookieSubdomain(loggedInInstance: string | null): Subdomain | null {
     try {
-        // replace '"' as for some reason the cookie value is wrapped in quotes e.g. "https://eu.posthog.com"
+        // replace '"' as for some reason the cookie value is wrapped in quotes e.g. "''"
         const url = loggedInInstance?.replace(/"/g, '')
         if (!url) {
             return null

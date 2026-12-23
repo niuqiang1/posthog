@@ -70,8 +70,8 @@ export function clampSidebarWidth(width: number | null): number {
 }
 
 /** The task composer runs on the sandbox, so the legacy view starts a chat on `/ai` instead. */
-export function todayNewChatUrl(effectivePhaiView: PhaiViewMode): string {
-    return effectivePhaiView === 'new' ? urls.taskNewSession() : urls.ai()
+export function todayNewChatUrl(_effectivePhaiView: PhaiViewMode): string {
+    return urls.projectHomepage()
 }
 
 export const TODAY_RAIL_PANES: TodayRailPane[] = [
@@ -95,8 +95,7 @@ const RAIL_PANE_HOMES: Partial<
     analytics: () => urls.analyticsList(),
     monitor: () => urls.errorTracking(),
     // Not urls.customerAnalytics(): that redirect opens the Accounts page when customer-analytics-csp is on.
-    people: (_, featureFlags) =>
-        featureFlags[FEATURE_FLAGS.CUSTOMER_ANALYTICS] ? urls.customerAnalyticsDashboard() : urls.persons(),
+    people: () => urls.persons(),
     release: () => urls.releases(),
     automate: () => urls.workflows(),
     data: () => urls.sources(),

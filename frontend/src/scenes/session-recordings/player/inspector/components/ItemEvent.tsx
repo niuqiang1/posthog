@@ -3,7 +3,7 @@ import { useActions, useValues } from 'kea'
 import { useEffect, useState } from 'react'
 
 import { IconCollapse, IconExpand, IconShare } from '@posthog/icons'
-import { LemonButton, LemonMenu, Link } from '@posthog/lemon-ui'
+import { LemonButton, LemonMenu } from '@posthog/lemon-ui'
 
 import { AutocapturePreviewImage } from 'lib/components/AutocapturePreviewImage/AutocapturePreviewImage'
 import { ErrorDisplay, idFrom } from 'lib/components/Errors/ErrorDisplay'
@@ -179,10 +179,6 @@ export function ItemEvent({ item, groupCount, groupedItems }: ItemEventProps): J
 
 export function ItemEventMenu({ item }: ItemEventProps): JSX.Element {
     const insightUrl = insightUrlForEvent(item.data)
-    // Get trace ID for linking to LLM trace view
-    const traceId = item.data.properties.$ai_trace_id
-    const traceParams = item.data.id && item.data.event !== '$ai_trace' ? { event: item.data.id } : {}
-    const traceUrl = traceId ? urls.aiObservabilityTrace(traceId, traceParams) : null
 
     return (
         <LemonMenu
@@ -212,15 +208,6 @@ export function ItemEventMenu({ item }: ItemEventProps): JSX.Element {
                           'data-attr': 'inspector-event-open-insights',
                           icon: <IconOpenInNew />,
                           to: insightUrl,
-                          targetBlank: true,
-                      }
-                    : null,
-                traceUrl
-                    ? {
-                          label: 'View LLM Trace',
-                          'data-attr': 'inspector-event-open-llm-trace',
-                          icon: <IconOpenInNew />,
-                          to: traceUrl,
                           targetBlank: true,
                       }
                     : null,
@@ -267,10 +254,7 @@ function SingleEventDetail({ item }: ItemEventProps): JSX.Element {
                             <>
                                 <p>
                                     Person properties sent with this event. Will replace any property value that may
-                                    have been set on this person profile before now.{' '}
-                                    <Link to="https://posthog.com/docs/getting-started/person-properties">
-                                        Learn more
-                                    </Link>
+                                    have been set on this person profile before now.
                                 </p>
                                 <SimpleKeyValueList item={properties} promotedKeys={promotedKeys} />
                             </>
@@ -280,10 +264,7 @@ function SingleEventDetail({ item }: ItemEventProps): JSX.Element {
                             <>
                                 <p>
                                     "Set once" person properties sent with this event. Will replace any property value
-                                    that has never been set on this person profile before now.{' '}
-                                    <Link to="https://posthog.com/docs/getting-started/person-properties">
-                                        Learn more
-                                    </Link>
+                                    that has never been set on this person profile before now.
                                 </p>
                                 <SimpleKeyValueList item={properties} promotedKeys={promotedKeys} />
                             </>

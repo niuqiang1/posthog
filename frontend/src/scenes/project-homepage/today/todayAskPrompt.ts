@@ -38,7 +38,7 @@ function reportsContext(reports: SignalReport[]): string[] {
 
 function reportContext(report: SignalReport, canAct: boolean): string[] {
     return [
-        `- Report: ${markdownLink(report.title ?? 'Untitled report', urls.inboxReport('reports', report.id))}`,
+        `- Report: ${markdownLink(report.title ?? 'Untitled report', urls.todayReport(report.id))}`,
         ...(report.priority ? [`- Priority: ${report.priority}`] : []),
         `- Status: ${report.status}`,
         ...(report.implementation_pr_url ? [`- Pull request: ${report.implementation_pr_url}`] : []),

@@ -17,6 +17,9 @@ export function isTodayHomePaneEnabled(featureFlags: FeatureFlagsSet): boolean {
 }
 
 export function isTodayPaneEnabled(pane: TodayRailPane, featureFlags: FeatureFlagsSet): boolean {
+    if (pane === 'spaces') {
+        return false
+    }
     const flag = TODAY_PANE_FLAGS[pane]
     return !flag || !!featureFlags[flag]
 }

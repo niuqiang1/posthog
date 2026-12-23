@@ -234,9 +234,9 @@ export const accountToSearchItem = (account: AccountApi): SearchItem => {
         name: displayName,
         displayName,
         category: 'accounts',
-        href: urls.customerAnalyticsAccount(account.id),
         icon: <IconBuilding />,
         itemType: 'account',
+        disabledReason: 'Customer analytics is not available on this deployment',
         identityFields: [
             account.external_id,
             account.properties?.website_domain,
@@ -277,10 +277,8 @@ export const ticketToSearchItem = (ticket: TicketApi): SearchItem => {
         displayName: subject,
         leadingLabel: `#${ticket.ticket_number}`,
         category: 'tickets',
-        // The detail scene redirects a UUID to the ticket-number URL, so linking
-        // there directly saves the row a redirect.
-        href: urls.supportTicketDetail(ticket.ticket_number),
         itemType: 'conversations',
+        disabledReason: 'Support tickets are not available on this deployment',
         // Rendered as the row's muted trailing text: which tickets are still open
         // is the first thing a support agent reads off a list of matches.
         productCategory: ticketStatus(ticket),
@@ -298,8 +296,8 @@ export const ticketResultToSearchItem = (ticket: TicketApi): SearchItem => {
         displayName: subject,
         leadingLabel: `#${ticket.ticket_number}`,
         category: 'results',
-        href: urls.supportTicketDetail(ticket.ticket_number),
         itemType: 'conversations',
+        disabledReason: 'Support tickets are not available on this deployment',
         productCategory: [
             safeString(person.name) || safeString(person.email) || safeString(traits.name) || safeString(traits.email),
             ticketStatus(ticket),

@@ -219,7 +219,7 @@ export const PRODUCT_PUSH_DISPLAY: Partial<Record<ProductKey, ProductPushDisplay
         tagline:
             'Let PostHog watch your data and surface what needs attention - findings land in your inbox, ready to act on.',
         label: 'PostHog Self-driving',
-        href: urls.inbox(),
+        href: urls.default(),
         hoggieOffset: { x: 58, y: 18 },
     },
     [ProductKey.POSTHOG_SLACK]: {
@@ -250,7 +250,7 @@ export const PRODUCT_PUSH_DISPLAY: Partial<Record<ProductKey, ProductPushDisplay
         tagline:
             'The product editor for builders. Run AI agents that use your product data as context to ship changes.',
         label: 'PostHog Desktop',
-        href: 'https://posthog.com/desktop',
+        href: '',
     },
 }
 

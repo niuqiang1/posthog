@@ -1,8 +1,6 @@
 import { useActions, useValues } from 'kea'
-import { router } from 'kea-router'
 
 import { LemonMenuItem } from 'lib/lemon-ui/LemonMenu/LemonMenu'
-import { urls } from 'scenes/urls'
 
 import { bulkScanLogic } from 'products/replay_vision/frontend/logics/bulkScanLogic'
 import { visionQuotaLogic } from 'products/replay_vision/frontend/logics/visionQuotaLogic'
@@ -26,9 +24,8 @@ export function useBulkScanMenuItems(): {
         : scanners.length === 0
           ? [
                 {
-                    label: 'No scanners yet — create one',
-                    onClick: () => router.actions.push(urls.replayVision()),
-                    'data-attr': 'vision-bulk-scan-create-scanner',
+                    label: 'No scanners available',
+                    disabledReason: 'Replay vision is not available on this deployment',
                 },
             ]
           : scanners.map((scanner) => ({

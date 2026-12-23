@@ -48,7 +48,7 @@ function DetailLink({
 }): JSX.Element | null {
     const fullReport = isSampleReportId(reportId)
         ? null
-        : { to: urls.inboxReport('reports', reportId), external: false, label: 'Open in the full report' }
+        : { to: urls.todayReport(reportId), external: false, label: 'Open in the full report' }
     const link = open ?? (showsCode ? null : fullReport)
     if (!link) {
         return null

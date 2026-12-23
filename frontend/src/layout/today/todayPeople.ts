@@ -18,9 +18,7 @@ export function isPeopleListPath(path: string): boolean {
     return (
         path === urls.persons() ||
         path === urls.cohorts() ||
-        /^\/groups\/[^/]+(\/new)?$/.test(path) ||
-        isUnderPath(path, urls.customerAnalytics()) ||
-        isUnderPath(path, urls.supportDashboard())
+        /^\/groups\/[^/]+(\/new)?$/.test(path)
     )
 }
 

@@ -273,75 +273,11 @@ export function SidePanelSupport(): JSX.Element {
                         </Section>
                     )}
 
-                    {/* Community forum */}
-                    <Section title="Ask the community">
-                        <p>
-                            Questions about features, how-tos, or use cases? There are thousands of discussions in our
-                            community forums.
-                        </p>
-                        <LemonButton
-                            type="secondary"
-                            fullWidth
-                            center
-                            to="https://posthog.com/questions"
-                            targetBlank
-                            className="mt-2"
-                        >
-                            Ask the community
-                        </LemonButton>
-                    </Section>
-
                     {/* Add support hours and table */}
                     <div className="mb-2">
                         <strong>Support is open Monday - Friday</strong>
                     </div>
                     <SupportResponseTimesTable billing={billing} isCompact={true} />
-                    {billingPlan !== BillingPlan.Enterprise && (
-                        <div className="flex justify-end">
-                            <Link to={urls.organizationBilling([ProductKey.PLATFORM_AND_SUPPORT])}>
-                                Upgrade support plan
-                            </Link>
-                        </div>
-                    )}
-
-                    {/* Share feedback section */}
-                    <Section title="Share feedback">
-                        <ul>
-                            <li>
-                                <LemonButton
-                                    type="secondary"
-                                    status="alt"
-                                    to="https://posthog.com/wip"
-                                    icon={<IconHelmet />}
-                                    targetBlank
-                                >
-                                    See what we're building
-                                </LemonButton>
-                            </li>
-                            <li>
-                                <LemonButton
-                                    type="secondary"
-                                    status="alt"
-                                    to="https://posthog.com/roadmap"
-                                    icon={<IconMap />}
-                                    targetBlank
-                                >
-                                    Vote on our roadmap
-                                </LemonButton>
-                            </li>
-                            <li>
-                                <LemonButton
-                                    type="secondary"
-                                    status="alt"
-                                    to="https://posthog.com/roadmap?idea=new"
-                                    icon={<IconFeatures />}
-                                    targetBlank
-                                >
-                                    Request a feature
-                                </LemonButton>
-                            </li>
-                        </ul>
-                    </Section>
                 </div>
             </SidePanelContentContainer>
         </div>
