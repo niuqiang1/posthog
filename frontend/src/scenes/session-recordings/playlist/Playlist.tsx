@@ -561,7 +561,17 @@ function SectionContent({
     return 'content' in section ? (
         <>{section.content}</>
     ) : 'items' in section && !!section.items.length ? (
-        <ListSection {...section} onClick={setActiveItemId} activeItemId={activeItemId} scrollEl={scrollEl} />
+        (() => {
+            const { key: _key, ...sectionProps } = section
+            return (
+                <ListSection
+                    {...sectionProps}
+                    onClick={setActiveItemId}
+                    activeItemId={activeItemId}
+                    scrollEl={scrollEl}
+                />
+            )
+        })()
     ) : loading ? (
         loadingState
     ) : (
@@ -576,7 +586,7 @@ export function ListSection({
     onClick,
     activeItemId,
     scrollEl,
-}: PlaylistRecordingPreviewBlock & {
+}: Omit<PlaylistRecordingPreviewBlock, 'key'> & {
     onClick: (item: SessionRecordingType) => void
     activeItemId: SessionRecordingType['id'] | null
     scrollEl: HTMLDivElement | null
