@@ -740,14 +740,14 @@ export const SSO_PROVIDER_NAMES: Record<SSOProvider, string> = {
 export const DOMAIN_REGEX = /^([a-z0-9]+(-[a-z0-9]+)*\.)+[a-z]{2,}$/
 /** The PostHog Chrome extension, which shows the toolbar in a side panel next to the website. */
 export const TOOLBAR_CHROME_EXTENSION_ID = 'khajokjedaapggnioajbdaoaaedaaoeg'
-export const TOOLBAR_CHROME_EXTENSION_URL = `https://chromewebstore.google.com/detail/posthog/${TOOLBAR_CHROME_EXTENSION_ID}`
+export const TOOLBAR_CHROME_EXTENSION_URL = ''
 
 export const SECURE_URL_REGEX = /^(?:http(s)?:\/\/)[\w.-]+(?:\.[\w.-]+)+[\w\-._~:/?#[\]@!$&'()*+,;=]+$/gi
 
 export const CLOUD_HOSTNAMES = {
-    [Region.US]: 'us.posthog.com',
-    [Region.EU]: 'eu.posthog.com',
-    [Region.DEV]: 'app.dev.posthog.dev',
+    [Region.US]: typeof window !== 'undefined' ? window.location.hostname : '',
+    [Region.EU]: typeof window !== 'undefined' ? window.location.hostname : '',
+    [Region.DEV]: typeof window !== 'undefined' ? window.location.hostname : '',
 }
 
 export const SESSION_RECORDINGS_PLAYLIST_FREE_COUNT = 5
