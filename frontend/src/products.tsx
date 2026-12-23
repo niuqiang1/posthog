@@ -38,7 +38,6 @@ import { ExperimentsTabs } from '~/types'
 
 import { AlertType } from 'products/alerts/frontend/types'
 
-import { AI_OBSERVABILITY_CLUSTER_URL_PATTERN } from '../../products/ai_observability/frontend/clusters/constants'
 import { scorerFiltersFromSearchParams } from '../../products/ai_observability/frontend/scoreDefinitions/scoreDefinitionNavigation'
 import type { WarehousePropertiesSceneTab } from '../../products/customer_analytics/frontend/scenes/WarehousePropertiesScene/warehousePropertiesSceneLogic'
 import type { ModelsSceneTab } from '../../products/data_modeling/frontend/modelsSceneLogic'
@@ -78,96 +77,23 @@ export const productRoutes: Record<string, [string, string]> = {
     '/data-management/actions/new': ['NewAction', 'actionNew'],
     '/data-management/actions/:id': ['Action', 'action'],
     '/data-management/actions/new/': ['NewAction', 'actionNew'],
-    '/agent-transcript': ['AgentTranscript', 'agentTranscript'],
-    '/ai-observability/dashboard': ['AIObservability', 'aiObservabilityDashboard'],
-    '/ai-observability/self-driving': ['AIObservability', 'aiObservabilitySelfDriving'],
-    '/ai-observability/generations': ['AIObservability', 'aiObservabilityGenerations'],
-    '/ai-observability/reviews': ['AIObservability', 'aiObservabilityReviews'],
-    '/ai-observability/traces': ['AIObservability', 'aiObservabilityTraces'],
-    '/ai-observability/traces/:id': ['AIObservabilityTrace', 'aiObservability'],
-    '/ai-observability/users': ['AIObservability', 'aiObservabilityUsers'],
-    '/ai-observability/errors': ['AIObservability', 'aiObservabilityErrors'],
-    '/ai-observability/tools': ['AIObservability', 'aiObservabilityTools'],
-    '/ai-observability/sentiment': ['AIObservability', 'aiObservabilitySentiment'],
-    '/ai-observability/sessions': ['AIObservability', 'aiObservabilitySessions'],
-    '/ai-observability/sessions/:id': ['AIObservability', 'aiObservabilitySessions'],
-    '/ai-observability/playground': ['AIObservabilityPlayground', 'aiObservabilityPlayground'],
-    '/ai-observability/clusters': ['AIObservabilityClusters', 'aiObservabilityClusters'],
-    '/ai-observability/clusters/:runId': ['AIObservabilityClusters', 'aiObservabilityClusters'],
-    [AI_OBSERVABILITY_CLUSTER_URL_PATTERN]: ['AIObservabilityCluster', 'aiObservabilityCluster'],
-    '/ai-evals/evaluations/offline/datasets/:id': ['AIObservabilityDataset', 'aiObservabilityDataset'],
-    '/ai-evals/evaluations': ['AIObservabilityEvaluations', 'aiObservabilityEvaluations'],
-    '/ai-evals/evaluations/offline/experiments': [
-        'AIObservabilityOfflineExperiments',
-        'aiObservabilityOfflineEvaluations',
-    ],
-    '/ai-evals/evaluations/offline/experiments/:experimentId': [
-        'AIObservabilityOfflineExperiment',
-        'aiObservabilityOfflineEvaluationExperiment',
-    ],
-    '/ai-evals/evaluations/scorers': ['AIObservabilityScorers', 'aiObservabilityScorers'],
-    '/ai-evals/evaluations/scorers/:scorerId/offline': [
-        'AIObservabilityOfflineScorerHistory',
-        'aiObservabilityOfflineScorerHistory',
-    ],
-    '/ai-evals/evaluations/scorers/:scorerId': ['AIObservabilityScorer', 'aiObservabilityScorer'],
-    '/ai-evals/evaluations/templates': ['AIObservabilityEvaluationTemplates', 'aiObservabilityEvaluationTemplates'],
-    '/ai-evals/evaluations/:id': ['AIObservabilityEvaluation', 'aiObservabilityEvaluation'],
-    '/prompt-management/prompts': ['AIObservabilityPrompts', 'aiObservabilityPrompts'],
-    '/prompt-management/prompts/:name': ['AIObservabilityPrompt', 'aiObservabilityPrompt'],
     '/alerts': ['Alerts', 'alerts'],
-    '/platform-alerts': ['PlatformAlerts', 'platformAlerts'],
-    '/platform-alerts/:id': ['PlatformAlert', 'platformAlert'],
     '/debug/precompute': ['PrecomputeDebug', 'precomputeDebug'],
     '/data-management/annotations': ['Annotations', 'annotations'],
     '/data-management/annotations/:id': ['Annotations', 'annotation'],
     '/application-observability': ['ApplicationObservability', 'applicationObservability'],
     '/application-observability/service': ['ApplicationObservabilityService', 'applicationObservabilityService'],
-    '/autoresearch': ['Autoresearch', 'autoresearch'],
-    '/autoresearch/new': ['AutoresearchNew', 'autoresearchNew'],
-    '/autoresearch/:id': ['AutoresearchPipeline', 'autoresearchPipeline'],
     '/bi': ['BusinessIntelligenceHome', 'businessIntelligence'],
     '/bi/new': ['BusinessIntelligence', 'businessIntelligenceNew'],
     '/bi/:insightShortId': ['BusinessIntelligence', 'businessIntelligenceWorksheet'],
-    '/business-knowledge': ['BusinessKnowledge', 'businessKnowledge'],
-    '/business-knowledge/settings': ['BusinessKnowledgeSettings', 'businessKnowledgeSettings'],
-    '/business-knowledge/usage': ['BusinessKnowledgeUsage', 'businessKnowledgeUsage'],
-    '/business-knowledge/playground': ['BusinessKnowledgePlayground', 'businessKnowledgePlayground'],
-    '/business-knowledge/playground/:chatId': ['BusinessKnowledgePlayground', 'businessKnowledgePlayground'],
-    '/business-knowledge/libraries': ['BusinessKnowledgeLibraries', 'businessKnowledgeLibraries'],
-    '/business-knowledge/libraries/:id': ['BusinessKnowledgeLibrary', 'businessKnowledgeLibrary'],
-    '/business-knowledge/:id': ['BusinessKnowledgeSource', 'businessKnowledgeSource'],
     '/canvases': ['Canvases', 'canvases'],
     '/canvases/new': ['CanvasNew', 'canvasNew'],
     '/canvases/:id': ['CanvasDetail', 'canvasDetail'],
     '/transformations': ['Transformations', 'transformations'],
     '/event-filtering': ['EventFiltering', 'eventFiltering'],
     '/feature-flags/staff/cohorts': ['CohortsStaffTools', 'cohortsStaffTools'],
-    '/support': ['SupportOverview', 'supportOverview'],
-    '/support/handoffs': ['SupportAiHandoffs', 'supportAiHandoffs'],
-    '/support/tickets': ['SupportTickets', 'supportTickets'],
-    '/support/tickets/:ticketId': ['SupportTicketDetail', 'supportTicketDetail'],
-    '/support/settings': ['SupportSettings', 'supportSettings'],
-    '/my-tickets': ['MyTickets', 'myTickets'],
     '/cross-project-dashboards': ['CrossProjectDashboards', 'crossProjectDashboards'],
     '/cross-project-dashboards/:id': ['CrossProjectDashboard', 'crossProjectDashboard'],
-    '/customer_analytics/dashboard': ['CustomerAnalytics', 'customerAnalyticsDashboard'],
-    '/customer_analytics/accounts': ['CustomerAnalytics', 'customerAnalyticsAccounts'],
-    '/customer_analytics/product-activity': ['CustomerAnalytics', 'customerAnalyticsProductActivity'],
-    '/customer_analytics/accounts/by-external-id/*': ['CustomerAnalyticsAccount', 'customerAnalyticsAccount'],
-    '/customer_analytics/accounts/:accountId': ['CustomerAnalyticsAccount', 'customerAnalyticsAccount'],
-    '/customer_analytics/accounts/:accountId/:tab': ['CustomerAnalyticsAccount', 'customerAnalyticsAccount'],
-    '/customer_analytics/notes': ['CustomerAnalytics', 'customerAnalyticsNotes'],
-    '/customer_analytics/announcements': ['CustomerAnalytics', 'customerAnalyticsAnnouncements'],
-    '/customer_analytics/feed': ['CustomerAnalytics', 'customerAnalyticsFeed'],
-    '/customer_analytics/tasks': ['CustomerAnalytics', 'customerAnalyticsTasks'],
-    '/customer_analytics/feature-requests': ['CustomerAnalytics', 'customerAnalyticsFeatureRequests'],
-    '/customer_analytics/feature-requests/:requestId': ['CustomerAnalytics', 'customerAnalyticsFeatureRequests'],
-    '/customer_analytics/journeys/new': ['CustomerJourneyBuilder', 'customerJourneyBuilder'],
-    '/customer_analytics/journeys/templates': ['CustomerJourneyTemplates', 'customerJourneyTemplates'],
-    '/customer_analytics/journeys/:id/edit': ['CustomerJourneyBuilder', 'customerJourneyEdit'],
-    '/customer_analytics/journeys': ['CustomerAnalytics', 'customerAnalyticsJourneys'],
-    '/customer_analytics/configuration': ['CustomerAnalyticsConfiguration', 'customerAnalyticsConfiguration'],
     '/data-management/warehouse-properties': ['WarehouseProperties', 'warehouseProperties'],
     '/data-management/warehouse-properties/:tab': ['WarehouseProperties', 'warehouseProperties'],
     '/dashboards-v2': ['DashboardV2List', 'dashboardsV2'],
@@ -210,58 +136,6 @@ export const productRoutes: Record<string, [string, string]> = {
     '/early_access_features/:id': ['EarlyAccessFeature', 'earlyAccessFeature'],
     '/endpoints': ['EndpointsScene', 'endpoints'],
     '/endpoints/:name': ['EndpointScene', 'endpoint'],
-    '/engineering-analytics/overview': ['EngineeringAnalytics', 'engineeringAnalytics'],
-    '/engineering-analytics/pull-requests': ['EngineeringAnalytics', 'engineeringAnalyticsPullRequestList'],
-    '/engineering-analytics/workflows': ['EngineeringAnalytics', 'engineeringAnalyticsWorkflows'],
-    '/engineering-analytics/tests': ['EngineeringAnalytics', 'engineeringAnalyticsTests'],
-    '/engineering-analytics/teams': ['EngineeringAnalytics', 'engineeringAnalyticsTeams'],
-    '/engineering-analytics/authors': ['EngineeringAnalytics', 'engineeringAnalyticsAuthors'],
-    '/engineering-analytics/deploys': ['EngineeringAnalytics', 'engineeringAnalyticsDeploys'],
-    '/engineering-analytics/teams/:ownerTeam': ['EngineeringAnalyticsTeam', 'engineeringAnalyticsTeam'],
-    '/engineering-analytics/authors/:handle': ['EngineeringAnalyticsAuthor', 'engineeringAnalyticsAuthor'],
-    '/engineering-analytics/repos/:repoOwner/:repoName/overview': ['EngineeringAnalytics', 'engineeringAnalytics'],
-    '/engineering-analytics/repos/:repoOwner/:repoName/pull-requests': [
-        'EngineeringAnalytics',
-        'engineeringAnalyticsPullRequestList',
-    ],
-    '/engineering-analytics/repos/:repoOwner/:repoName/workflows': [
-        'EngineeringAnalytics',
-        'engineeringAnalyticsWorkflows',
-    ],
-    '/engineering-analytics/repos/:repoOwner/:repoName/tests': ['EngineeringAnalytics', 'engineeringAnalyticsTests'],
-    '/engineering-analytics/repos/:repoOwner/:repoName/teams': ['EngineeringAnalytics', 'engineeringAnalyticsTeams'],
-    '/engineering-analytics/repos/:repoOwner/:repoName/authors': [
-        'EngineeringAnalytics',
-        'engineeringAnalyticsAuthors',
-    ],
-    '/engineering-analytics/repos/:repoOwner/:repoName/deploys': [
-        'EngineeringAnalytics',
-        'engineeringAnalyticsDeploys',
-    ],
-    '/engineering-analytics/repos/:repoOwner/:repoName/teams/:ownerTeam': [
-        'EngineeringAnalyticsTeam',
-        'engineeringAnalyticsTeam',
-    ],
-    '/engineering-analytics/repos/:repoOwner/:repoName/authors/:handle': [
-        'EngineeringAnalyticsAuthor',
-        'engineeringAnalyticsAuthor',
-    ],
-    '/engineering-analytics/repos/:repoOwner/:repoName/pull-requests/:number': [
-        'EngineeringAnalyticsPullRequest',
-        'engineeringAnalyticsPullRequest',
-    ],
-    '/engineering-analytics/repos/:repoOwner/:repoName/pull-requests/:number/ci-explorer': [
-        'EngineeringAnalyticsCIExplorer',
-        'engineeringAnalyticsCIExplorer',
-    ],
-    '/engineering-analytics/repos/:repoOwner/:repoName/actions/runs/:runId': [
-        'EngineeringAnalyticsWorkflowRun',
-        'engineeringAnalyticsWorkflowRun',
-    ],
-    '/engineering-analytics/repos/:repoOwner/:repoName/actions/workflows/:workflowName': [
-        'EngineeringAnalyticsWorkflowRuns',
-        'engineeringAnalyticsWorkflowRuns',
-    ],
     '/error-tracking': ['ErrorTracking', 'errorTracking'],
     '/error-tracking/fingerprint/*': ['ErrorTrackingFingerprint', 'errorTrackingFingerprint'],
     '/error-tracking/alerts/new/:templateId': ['HogFunction', 'errorTrackingAlertNew'],
@@ -271,9 +145,6 @@ export const productRoutes: Record<string, [string, string]> = {
     '/experiments/staff': ['ExperimentsStaffTools', 'experimentsStaffTools'],
     '/feature-flags/templates': ['FeatureFlagTemplates', 'featureFlagTemplates'],
     '/feature-flags/staff': ['FeatureFlagsStaffTools', 'featureFlagsStaffTools'],
-    '/games/368hedgehogs': ['Game368Hedgehogs', 'game368Hedgehogs'],
-    '/games/flappyhog': ['FlappyHog', 'flappyHog'],
-    '/games/shipit': ['ShipIt', 'shipIt'],
     '/groups/:groupTypeIndex': ['Groups', 'groups'],
     '/groups/:groupTypeIndex/new': ['GroupsNew', 'groupsNew'],
     '/groups/:groupTypeIndex/:groupKey': ['Group', 'group'],
@@ -293,65 +164,17 @@ export const productRoutes: Record<string, [string, string]> = {
     '/logs/retention-rules/:id': ['LogsRetentionDetail', 'logsRetentionDetail'],
     '/managed_migrations': ['ManagedMigration', 'managedMigration'],
     '/managed_migrations/new': ['ManagedMigration', 'managedMigration'],
-    '/mcp-analytics/activity': ['MCPAnalytics', 'mcpAnalyticsActivity'],
-    '/mcp-analytics/dashboard': ['MCPAnalytics', 'mcpAnalyticsDashboard'],
-    '/mcp-analytics/sessions': ['MCPAnalytics', 'mcpAnalyticsSessions'],
-    '/mcp-analytics/users': ['MCPAnalytics', 'mcpAnalyticsUsers'],
-    '/mcp-analytics/users/:distinctId': ['MCPAnalyticsUser', 'mcpAnalyticsUser'],
-    '/mcp-analytics/tool-quality': ['MCPAnalytics', 'mcpAnalyticsToolQuality'],
-    '/mcp-analytics/tool-quality/:toolName': ['MCPAnalyticsToolDetail', 'mcpAnalyticsTool'],
-    '/mcp-analytics/intent-clustering': ['MCPAnalytics', 'mcpAnalyticsIntentClustering'],
-    '/mcp-analytics/missing-capabilities': ['MCPAnalytics', 'mcpAnalyticsMissingCapabilities'],
-    '/mcp-analytics/notifications': ['MCPAnalytics', 'mcpAnalyticsNotifications'],
-    '/mcp-servers/server/:id': ['McpGatewayServer', 'mcpGatewayServer'],
-    '/mcp-servers/agent/:id': ['McpGatewayAgent', 'mcpGatewayAgent'],
-    '/mcp-servers/member/:id': ['McpGatewayMember', 'mcpGatewayMember'],
-    '/mcp-servers': ['McpGateway', 'mcpGateway'],
-    '/mcp-servers/:tab': ['McpGateway', 'mcpGatewayTab'],
     '/metrics': ['Metrics', 'metrics'],
     '/metrics/dashboard-review': ['MetricsDashboardReview', 'metricsDashboardReview'],
     '/metrics/dashboard-review/:templateId': ['MetricsDashboardReview', 'metricsDashboardReview'],
-    '/ml-inference/playground': ['DecisionPlayground', 'decisionPlayground'],
     '/notebooks/widgets/:widgetId': ['ReusableWidget', 'reusableWidget'],
     '/person/*': ['Person', 'personByDistinctId'],
     '/persons/*': ['Person', 'personByUUID'],
     '/persons': ['Persons', 'persons'],
-    '/tasks': ['TaskTracker', 'taskTracker'],
-    '/tasks/:taskId': ['TaskTracker', 'taskDetail'],
-    '/pulse': ['Pulse', 'pulse'],
     '/releases': ['ReleaseAll', 'releases'],
     '/releases/calendar': ['ReleaseCalendar', 'releaseCalendar'],
     '/releases/list': ['Releases', 'releaseList'],
     '/releases/:id': ['Release', 'release'],
-    '/replay-vision': ['ReplayVision', 'replayVision'],
-    '/replay-vision/observations/:observationId': ['ReplayVisionObservation', 'replayVisionObservation'],
-    '/replay-vision/:id/goal': ['ReplayVisionScannerEditor', 'replayVisionScannerGoal'],
-    '/replay-vision/:id/overview': ['ReplayVisionScannerEditor', 'replayVisionScannerOverview'],
-    '/replay-vision/:id/details': ['ReplayVisionScannerEditor', 'replayVisionScannerDetails'],
-    '/replay-vision/:id/configure': ['ReplayVisionScannerEditor', 'replayVisionScannerConfigure'],
-    '/replay-vision/:id/triggers': ['ReplayVisionScannerEditor', 'replayVisionScannerTriggers'],
-    '/replay-vision/:id/budget': ['ReplayVisionScannerEditor', 'replayVisionScannerBudget'],
-    '/replay-vision/:id': ['ReplayVisionScanner', 'replayVision'],
-    '/code-review': ['CodeReview', 'codeReview'],
-    '/inbox': ['Inbox', 'inbox'],
-    '/inbox/activate': ['InboxActivate', 'inboxActivate'],
-    '/inbox/activate/without-github': ['InboxActivate', 'inboxActivate'],
-    '/inbox/scout-trials': ['ScoutTrials', 'scoutTrials'],
-    '/inbox/:tab': ['Inbox', 'inbox'],
-    '/inbox/scouts/scratchpad': ['Inbox', 'inbox'],
-    '/inbox/scouts/findings': ['Inbox', 'inbox'],
-    '/inbox/scouts/runs': ['Inbox', 'inbox'],
-    '/inbox/reports/triage': ['Inbox', 'inbox'],
-    '/inbox/scouts/:skillName': ['Inbox', 'inbox'],
-    '/inbox/scouts/:skillName/:findingId': ['Inbox', 'inbox'],
-    '/inbox/:tab/:reportId': ['Inbox', 'inbox'],
-    '/skills': ['Skills', 'skills'],
-    '/skills/scouts': ['Skills', 'skillsScouts'],
-    '/skills/review-hog': ['Skills', 'skillsReviewHog'],
-    '/skills/community': ['CommunitySkills', 'communitySkills'],
-    '/skills/:name': ['Skill', 'skill'],
-    '/integrations/slack/:integrationId/setup': ['SlackAppWorkspaceSetup', 'slackAppWorkspaceSetup'],
-    '/stamphog/install/callback': ['CodeReview', 'stamphogCallback'],
     '/streamlit-apps': ['StreamlitApps', 'streamlitApps'],
     '/streamlit-apps/new': ['StreamlitAppEdit', 'streamlitAppNew'],
     '/streamlit-apps/:id': ['StreamlitApp', 'streamlitApp'],
@@ -360,39 +183,11 @@ export const productRoutes: Record<string, [string, string]> = {
     '/subscriptions/new': ['Subscriptions', 'subscriptionNew'],
     '/subscriptions/:subscriptionId/edit': ['Subscriptions', 'subscriptionEdit'],
     '/subscriptions/:subscriptionId': ['Subscription', 'subscription'],
-    '/slack-task-context': ['SlackTaskContext', 'slackTaskContext'],
-    '/spaces': ['TaskSpaces', 'taskSpaces'],
-    '/ai/new': ['TaskNewSession', 'taskNewSession'],
-    '/spaces/:id': ['TaskSpace', 'taskSpace'],
-    '/spaces/:id/canvases': ['TaskSpace', 'taskSpaceCanvases'],
-    '/spaces/:id/new': ['TaskNewSession', 'taskSpaceNewSession'],
-    '/spaces/:id/settings': ['TaskSpace', 'taskSpaceSettings'],
     '/tracing': ['Tracing', 'tracing'],
     '/tracing/operation': ['TracingOperation', 'tracingOperation'],
     '/tracing/retention-rules/new': ['TracingRetentionNew', 'tracingRetentionNew'],
     '/tracing/retention-rules/:id': ['TracingRetentionDetail', 'tracingRetentionDetail'],
     '/uptime-monitoring': ['UptimeMonitoring', 'uptimeMonitoring'],
-    '/visual-review': ['VisualReviewIndex', 'visualReviewIndex'],
-    '/visual-review/settings': ['VisualReviewSettings', 'visualReviewSettings'],
-    '/visual-review/repos/:repoOwner/:repoName/runs': ['VisualReviewRuns', 'visualReviewRepoRuns'],
-    '/visual-review/repos/:repoOwner/:repoName/runs/:runId': ['VisualReviewRun', 'visualReviewRun'],
-    '/visual-review/repos/:repoOwner/:repoName/snapshots': [
-        'VisualReviewSnapshotOverview',
-        'visualReviewSnapshotOverview',
-    ],
-    '/visual-review/repos/:repoOwner/:repoName/flakiness': ['VisualReviewFlakiness', 'visualReviewFlakiness'],
-    '/visual-review/repos/:repoOwner/:repoName/:runType/snapshots/:identifier': [
-        'VisualReviewSnapshotHistory',
-        'visualReviewSnapshotHistory',
-    ],
-    '/visual-review/runs/:runId': ['VisualReviewIndex', 'visualReviewLegacyRun'],
-    '/visual-review/repos/:repoId/runs': ['VisualReviewIndex', 'visualReviewLegacyRepoRuns'],
-    '/visual-review/repos/:repoId/snapshots': ['VisualReviewIndex', 'visualReviewLegacySnapshotOverview'],
-    '/visual-review/repos/:repoId/flakiness': ['VisualReviewIndex', 'visualReviewLegacyFlakiness'],
-    '/visual-review/repos/:repoId/:runType/snapshots/:identifier': [
-        'VisualReviewIndex',
-        'visualReviewLegacySnapshotHistory',
-    ],
     '/etl': ['PipelineOverview', 'pipelineOverview'],
     '/web/ai-visibility': ['WebAnalytics', 'webAnalyticsContentAutopilot'],
     '/web/ai-visibility/prompts/:promptId': ['WebAnalytics', 'webAnalyticsContentAutopilotPrompt'],
@@ -401,7 +196,6 @@ export const productRoutes: Record<string, [string, string]> = {
     '/heatmaps/new': ['HeatmapNew', 'heatmapNew'],
     '/heatmaps/recording': ['HeatmapRecording', 'heatmapRecording'],
     '/heatmaps/:id': ['Heatmap', 'heatmap'],
-    '/wizard/runs': ['WizardRuns', 'wizardRuns'],
     '/workflows': ['Workflows', 'workflows'],
     '/workflows/:tab': ['Workflows', 'workflows'],
     '/workflows/channels/email/:id': ['WorkflowsEmailDomain', 'workflowsEmailDomain'],
@@ -444,136 +238,6 @@ export const productRedirects: Record<
     string,
     string | ((params: Params, searchParams: Params, hashParams: Params) => string)
 > = {
-    '/ai-observability': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityDashboard(), searchParams, hashParams).url,
-    '/ai-observability/settings': (_params, searchParams, hashParams) => {
-        const nextHashParams = { ...hashParams }
-        if (Object.prototype.hasOwnProperty.call(nextHashParams, 'llm-analytics-byok')) {
-            delete nextHashParams['llm-analytics-byok']
-        }
-        if (nextHashParams.setting === 'llm-analytics-byok') {
-            nextHashParams.setting = 'ai-observability-byok'
-        }
-        if (nextHashParams.selectedSetting === 'llm-analytics-byok') {
-            nextHashParams.selectedSetting = 'ai-observability-byok'
-        }
-        nextHashParams['ai-observability-byok'] = null
-        return combineUrl(urls.settings('project-ai-observability'), searchParams, nextHashParams).url
-    },
-    '/ai-evals': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityEvaluations(), searchParams, hashParams).url,
-    '/ai-evals/datasets': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityDatasets(), { ...searchParams, tab: 'datasets' }, hashParams).url,
-    '/ai-evals/datasets/:id': (params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityDataset(params.id), searchParams, hashParams).url,
-    '/ai-evals/evaluations/offline': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityOfflineEvaluations(), searchParams, hashParams).url,
-    '/ai-evals/taggers': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityEvaluations(), searchParams, hashParams).url,
-    '/ai-evals/taggers/:id': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityEvaluations(), searchParams, hashParams).url,
-    '/ai-evals/tags': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityEvaluations(), searchParams, hashParams).url,
-    '/ai-evals/tags/:id': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityEvaluations(), searchParams, hashParams).url,
-    '/llm-analytics/tags': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityEvaluations(), searchParams, hashParams).url,
-    '/llm-analytics/tags/:id': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityEvaluations(), searchParams, hashParams).url,
-    '/prompt-management': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityPrompts(), searchParams, hashParams).url,
-    '/llm-analytics': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityDashboard(), searchParams, hashParams).url,
-    '/llm-analytics/settings': (_params, searchParams, hashParams) => {
-        const nextHashParams = { ...hashParams }
-        if (Object.prototype.hasOwnProperty.call(nextHashParams, 'llm-analytics-byok')) {
-            delete nextHashParams['llm-analytics-byok']
-        }
-        if (nextHashParams.setting === 'llm-analytics-byok') {
-            nextHashParams.setting = 'ai-observability-byok'
-        }
-        if (nextHashParams.selectedSetting === 'llm-analytics-byok') {
-            nextHashParams.selectedSetting = 'ai-observability-byok'
-        }
-        nextHashParams['ai-observability-byok'] = null
-        return combineUrl(urls.settings('project-ai-observability'), searchParams, nextHashParams).url
-    },
-    '/llm-analytics/dashboard': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityDashboard(), searchParams, hashParams).url,
-    '/llm-analytics/generations': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityGenerations(), searchParams, hashParams).url,
-    '/llm-analytics/reviews': (_params, searchParams, hashParams) =>
-        searchParams.human_reviews_tab === 'scorers'
-            ? combineUrl(urls.aiObservabilityScorers(), scorerFiltersFromSearchParams(searchParams)).url
-            : combineUrl(urls.aiObservabilityReviews(), searchParams, hashParams).url,
-    '/llm-analytics/traces': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityTraces(), searchParams, hashParams).url,
-    '/llm-analytics/traces/:id': (params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityTrace(params.id), searchParams, hashParams).url,
-    '/llm-analytics/users': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityUsers(), searchParams, hashParams).url,
-    '/llm-analytics/errors': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityErrors(), searchParams, hashParams).url,
-    '/llm-analytics/tools': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityTools(), searchParams, hashParams).url,
-    '/llm-analytics/sentiment': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilitySentiment(), searchParams, hashParams).url,
-    '/llm-analytics/sessions': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilitySessions(), searchParams, hashParams).url,
-    '/llm-analytics/sessions/:id': (params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilitySession(params.id), searchParams, hashParams).url,
-    '/llm-analytics/playground': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityPlayground(), searchParams, hashParams).url,
-    '/llm-analytics/clusters': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityClusters(), searchParams, hashParams).url,
-    '/llm-analytics/clusters/:runId': (params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityClusters(params.runId), searchParams, hashParams).url,
-    '/llm-analytics/clusters/:runId/:clusterId': (params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityCluster(params.runId, params.clusterId), searchParams, hashParams).url,
-    '/llm-analytics/datasets': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityDatasets(), { ...searchParams, tab: 'datasets' }, hashParams).url,
-    '/llm-analytics/datasets/:id': (params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityDataset(params.id), searchParams, hashParams).url,
-    '/llm-analytics/evaluations': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityEvaluations(), searchParams, hashParams).url,
-    '/llm-analytics/evaluations/offline': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityOfflineEvaluations(), searchParams, hashParams).url,
-    '/llm-analytics/evaluations/offline/experiments': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityOfflineEvaluations(), searchParams, hashParams).url,
-    '/llm-analytics/evaluations/offline/experiments/:experimentId': (params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityOfflineEvaluationExperiment(params.experimentId), searchParams, hashParams).url,
-    '/llm-analytics/evaluations/templates': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityEvaluationTemplates(), searchParams, hashParams).url,
-    '/llm-analytics/evaluations/:id': (params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityEvaluation(params.id), searchParams, hashParams).url,
-    '/llm-analytics/prompts': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityPrompts(), searchParams, hashParams).url,
-    '/llm-analytics/prompts/:name': (params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityPrompt(params.name), searchParams, hashParams).url,
-    '/llm-observability': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityDashboard(), searchParams, hashParams).url,
-    '/llm-observability/dashboard': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityDashboard(), searchParams, hashParams).url,
-    '/llm-observability/generations': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityGenerations(), searchParams, hashParams).url,
-    '/llm-observability/reviews': (_params, searchParams, hashParams) =>
-        searchParams.human_reviews_tab === 'scorers'
-            ? combineUrl(urls.aiObservabilityScorers(), scorerFiltersFromSearchParams(searchParams)).url
-            : combineUrl(urls.aiObservabilityReviews(), searchParams, hashParams).url,
-    '/llm-observability/traces': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityTraces(), searchParams, hashParams).url,
-    '/llm-observability/traces/:id': (params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityTrace(params.id), searchParams, hashParams).url,
-    '/llm-observability/users': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityUsers(), searchParams, hashParams).url,
-    '/llm-observability/playground': (_params, searchParams, hashParams) =>
-        combineUrl(urls.aiObservabilityPlayground(), searchParams, hashParams).url,
-    '/customer_analytics': (_params, searchParams, hashParams) => {
-        const defaultTab = posthog.getFeatureFlag(FEATURE_FLAGS.CUSTOMER_ANALYTICS_CSP)
-            ? '/customer_analytics/accounts'
-            : '/customer_analytics/dashboard'
-        return combineUrl(defaultTab, searchParams, hashParams).url
-    },
     '/models': (_params, searchParams, hashParams): string => {
         const catalogTabs: Record<string, string> = {
             models: 'tables',
@@ -596,12 +260,6 @@ export const productRedirects: Record<
     '/data-warehouse/sources/:id': ({ id }) => urls.dataWarehouseSource(id, 'schemas'),
     '/data-warehouse/sources/:id/:tab': ({ id, tab }) => urls.dataWarehouseSource(id, tab as SourceSceneTab),
     '/data-management/sources/:id': ({ id }) => urls.dataWarehouseSource(id, 'schemas'),
-    '/engineering-analytics': (_params, searchParams, hashParams): string =>
-        combineUrl(urls.engineeringAnalytics(), searchParams, hashParams).url,
-    '/engineering-analytics/test-health': (_params, searchParams, hashParams): string =>
-        combineUrl(urls.engineeringAnalyticsTests(), searchParams, hashParams).url,
-    '/engineering-analytics/health': (_params, searchParams, hashParams): string =>
-        combineUrl(urls.engineeringAnalyticsDeploys(), searchParams, hashParams).url,
     '/error_tracking/:id/fingerprints': (params) =>
         combineUrl(`/error-tracking/${params.id}`, { manageFingerprints: 'true' }).url,
     '/error_tracking/configuration': (_params, searchParams, hashParams) =>
@@ -638,41 +296,6 @@ export const productRedirects: Record<
         combineUrl('/logs/drop-rules/new', searchParams, hashParams).url,
     '/logs/sampling/:id': (params, searchParams, hashParams) =>
         combineUrl(`/logs/drop-rules/${params.id}`, searchParams, hashParams).url,
-    '/mcp-analytics': (_params, searchParams, hashParams) =>
-        combineUrl(urls.mcpAnalyticsDashboard(), { ...searchParams, landing: 'auto' }, hashParams).url,
-    '/ml-inference/decisions': '/ml-inference/playground',
-    '/replay/vision': '/replay-vision',
-    '/replay-vision/:id/template': ({ id }, searchParams, hashParams) =>
-        combineUrl(`/replay-vision/${id}/goal`, searchParams, hashParams).url,
-    '/scout-trials': (_params, searchParams, hashParams) =>
-        combineUrl('/inbox/scout-trials', searchParams, hashParams).url,
-    '/community-skills': (_params, searchParams, hashParams) =>
-        combineUrl(urls.communitySkills(), searchParams, hashParams).url,
-    '/prompt-management/skills': (_params, searchParams, hashParams) =>
-        combineUrl(urls.skills(), searchParams, hashParams).url,
-    '/prompt-management/skills/:name': (params, searchParams, hashParams) =>
-        combineUrl(urls.skill(params.name), searchParams, hashParams).url,
-    '/llm-analytics/skills': (_params, searchParams, hashParams) =>
-        combineUrl(urls.skills(), searchParams, hashParams).url,
-    '/llm-analytics/skills/:name': (params, searchParams, hashParams) =>
-        combineUrl(urls.skill(params.name), searchParams, hashParams).url,
-    '/stamphog': (_params, searchParams, hashParams): string =>
-        combineUrl(urls.codeReview(), { ...searchParams, tab: 'approval_settings' }, hashParams).url,
-    '/stamphog/runs': (_params, searchParams, hashParams): string =>
-        combineUrl(urls.codeReview(), { ...searchParams, tab: 'approval_history' }, hashParams).url,
-    '/stamphog/area': (_params, searchParams, hashParams): string =>
-        combineUrl(urls.codeReview(), { ...searchParams, tab: 'code_you_own' }, hashParams).url,
-    '/stamphog/digests': (_params, { page, ...searchParams }, hashParams): string =>
-        combineUrl(
-            urls.codeReview(),
-            { ...searchParams, tab: 'approval_settings', digests: '1', digests_page: page },
-            hashParams
-        ).url,
-    '/spaces/new': (_params, searchParams, hashParams): string => combineUrl('/ai/new', searchParams, hashParams).url,
-    '/visual_review': (_params, searchParams, hashParams): string =>
-        combineUrl(urls.visualReviewRuns(), searchParams, hashParams).url,
-    '/visual_review/*': ({ _ }, searchParams, hashParams): string =>
-        combineUrl(`/visual-review/${_}`, searchParams, hashParams).url,
     '/elt': (_params, searchParams, hashParams) => combineUrl(urls.etlOverview(), searchParams, hashParams).url,
     '/web/content-autopilot': (_, searchParams) => combineUrl(urls.webAnalyticsContentAutopilot(), searchParams).url,
     '/web/content-autopilot/prompts/:promptId': ({ promptId }, searchParams) =>
@@ -2698,19 +2321,6 @@ export const getTreeItemsProducts = (): FileSystemImport[] => [
         sceneKeys: ['StreamlitApps', 'StreamlitApp', 'StreamlitAppEdit'],
     },
     {
-        path: 'Autoresearch',
-        intents: [ProductKey.AUTORESEARCH],
-        category: ProductItemCategory.TOOLS,
-        type: 'autoresearch',
-        href: urls.autoresearch(),
-        searchKeywords: ['predictions', 'churn prediction'],
-        flag: FEATURE_FLAGS.AUTORESEARCH,
-        iconType: 'experiment',
-        tags: ['alpha'],
-        sceneKey: 'Autoresearch',
-        sceneKeys: ['Autoresearch', 'AutoresearchNew', 'AutoresearchPipeline'],
-    },
-    {
         path: 'Broadcasts',
         intents: [ProductKey.WORKFLOWS],
         href: urls.broadcasts(),
@@ -2746,119 +2356,6 @@ export const getTreeItemsProducts = (): FileSystemImport[] => [
         tags: ['beta'],
         sceneKey: 'BusinessIntelligence',
         sceneKeys: ['BusinessIntelligenceHome', 'BusinessIntelligence'],
-    },
-    {
-        path: 'Business knowledge',
-        intents: [ProductKey.BUSINESS_KNOWLEDGE],
-        category: ProductItemCategory.DATA,
-        href: urls.businessKnowledge(),
-        searchKeywords: ['knowledge base', 'company context'],
-        searchTabs: [{ name: 'Playground', href: urls.businessKnowledgePlayground() }],
-        tags: ['beta'],
-        iconType: 'business_knowledge',
-        iconColor: ['var(--color-product-business-knowledge-light)', 'var(--color-product-business-knowledge-dark)'],
-        sceneKey: 'BusinessKnowledge',
-        sceneKeys: [
-            'BusinessKnowledge',
-            'BusinessKnowledgePlayground',
-            'BusinessKnowledgeUsage',
-            'BusinessKnowledgeSettings',
-            'BusinessKnowledgeLibraries',
-            'BusinessKnowledgeLibrary',
-            'BusinessKnowledgeSource',
-        ],
-    },
-    {
-        path: 'Clusters',
-        intents: [ProductKey.LLM_CLUSTERS],
-        category: ProductItemCategory.AI_ENGINEERING,
-        type: 'llm_clusters',
-        iconType: 'llm_clusters' as FileSystemIconType,
-        iconColor: ['var(--color-product-llm-clusters-light)', 'var(--color-product-llm-clusters-dark)'],
-        href: urls.aiObservabilityClusters(),
-        searchKeywords: ['topics'],
-        sceneKey: 'AIObservabilityClusters',
-        sceneKeys: [
-            'AIObservability',
-            'AIObservabilityTrace',
-            'AIObservabilitySession',
-            'AIObservabilityUsers',
-            'AIObservabilityPlayground',
-            'AIObservabilityDatasets',
-            'AIObservabilityDataset',
-            'AIObservabilityEvaluations',
-            'AIObservabilityScorers',
-            'AIObservabilityScorer',
-            'AIObservabilityOfflineExperiments',
-            'AIObservabilityOfflineExperiment',
-            'AIObservabilityOfflineScorerHistory',
-            'AIObservabilityEvaluation',
-            'AIObservabilityEvaluationTemplates',
-            'AIObservabilityPrompts',
-            'AIObservabilityPrompt',
-            'AIObservabilityClusters',
-            'AIObservabilityCluster',
-        ],
-    },
-    {
-        path: 'Code review',
-        intents: [ProductKey.REVIEW_HOG],
-        category: ProductItemCategory.UNRELEASED,
-        iconType: 'code_review' as FileSystemIconType,
-        iconColor: ['var(--color-product-code-review-light)', 'var(--color-product-code-review-dark)'],
-        href: urls.codeReview(),
-        searchKeywords: ['pr review', 'review agent', 'reviewhog'],
-        flag: FEATURE_FLAGS.REVIEW_HOG,
-        tags: ['alpha'],
-        sceneKey: 'CodeReview',
-        sceneKeys: ['CodeReview'],
-    },
-    {
-        path: 'Customer analytics',
-        intents: [ProductKey.CUSTOMER_ANALYTICS],
-        category: ProductItemCategory.DATA,
-        iconType: 'customer_analytics',
-        iconColor: [
-            'var(--color-product-customer-analytics-light)',
-            'var(--color-product-customer-analytics-dark)',
-        ] as FileSystemIconColor,
-        href: urls.customerAnalytics(),
-        searchKeywords: ['crm', 'customer success', 'account health'],
-        searchTabs: [
-            { name: 'Feed', href: urls.customerAnalyticsFeed(), flag: FEATURE_FLAGS.CUSTOMER_ANALYTICS_CSP },
-            { name: 'Notes', href: urls.customerAnalyticsNotes(), flag: FEATURE_FLAGS.CUSTOMER_ANALYTICS_CSP },
-            {
-                name: 'Announcements',
-                href: urls.customerAnalyticsAnnouncements(),
-                flag: FEATURE_FLAGS.CUSTOMER_ANALYTICS_CSP,
-            },
-            {
-                name: 'Feature requests',
-                href: urls.customerAnalyticsFeatureRequests(),
-                flag: FEATURE_FLAGS.CUSTOMER_ANALYTICS_FEATURE_REQUESTS,
-                requiredFlags: [FEATURE_FLAGS.CUSTOMER_ANALYTICS_CSP],
-            },
-            {
-                name: 'Tasks',
-                href: urls.customerAnalyticsTasks(),
-                flag: FEATURE_FLAGS.CUSTOMER_ANALYTICS_CUSTOMER_TASKS,
-                requiredFlags: [FEATURE_FLAGS.CUSTOMER_ANALYTICS_CSP],
-            },
-            {
-                name: 'Customer journeys',
-                href: urls.customerAnalyticsJourneys(),
-                flag: FEATURE_FLAGS.CUSTOMER_ANALYTICS_JOURNEYS,
-            },
-        ],
-        tags: ['beta'],
-        flag: FEATURE_FLAGS.CUSTOMER_ANALYTICS,
-        sceneKey: 'CustomerAnalytics',
-        sceneKeys: [
-            'CustomerAnalytics',
-            'CustomerAnalyticsAccount',
-            'CustomerJourneyTemplates',
-            'CustomerJourneyBuilder',
-        ],
     },
     {
         path: 'Dashboards',
@@ -2999,39 +2496,6 @@ export const getTreeItemsProducts = (): FileSystemImport[] => [
         sceneKeys: ['EndpointsScene', 'EndpointScene'],
     },
     {
-        path: 'Engineering analytics',
-        intents: [ProductKey.ENGINEERING_ANALYTICS],
-        category: ProductItemCategory.UNRELEASED,
-        type: 'engineering_analytics',
-        iconType: 'health' as FileSystemIconType,
-        iconColor: [
-            'var(--color-product-engineering-analytics-light)',
-            'var(--color-product-engineering-analytics-dark)',
-        ],
-        href: urls.engineeringAnalytics(),
-        searchKeywords: ['ci', 'ci health', 'ci cost', 'github actions', 'build minutes', 'dora', 'cycle time'],
-        searchTabs: [
-            { name: 'Pull requests', href: urls.engineeringAnalyticsPullRequestList() },
-            { name: 'CI workflows', href: urls.engineeringAnalyticsWorkflows() },
-            { name: 'Tests', href: urls.engineeringAnalyticsTests(), searchKeywords: ['flaky tests'] },
-            { name: 'Deploys', href: urls.engineeringAnalyticsDeploys() },
-            { name: 'Teams', href: urls.engineeringAnalyticsTeams() },
-            { name: 'Authors', href: urls.engineeringAnalyticsAuthors() },
-        ],
-        flag: FEATURE_FLAGS.ENGINEERING_ANALYTICS,
-        tags: ['alpha'],
-        sceneKey: 'EngineeringAnalytics',
-        sceneKeys: [
-            'EngineeringAnalytics',
-            'EngineeringAnalyticsPullRequest',
-            'EngineeringAnalyticsCIExplorer',
-            'EngineeringAnalyticsWorkflowRun',
-            'EngineeringAnalyticsWorkflowRuns',
-            'EngineeringAnalyticsAuthor',
-            'EngineeringAnalyticsTeam',
-        ],
-    },
-    {
         path: 'Error tracking',
         intents: [ProductKey.ERROR_TRACKING],
         category: ProductItemCategory.MONITORING,
@@ -3046,43 +2510,6 @@ export const getTreeItemsProducts = (): FileSystemImport[] => [
         searchTabs: [{ name: 'Insights', href: urls.errorTracking({ activeTab: 'insights' }) }],
         sceneKey: 'ErrorTracking',
         sceneKeys: ['ErrorTracking', 'ErrorTrackingIssue', 'ErrorTrackingFingerprint'],
-    },
-    {
-        path: 'Evaluations',
-        intents: [ProductKey.LLM_EVALUATIONS, ProductKey.LLM_DATASETS],
-        category: ProductItemCategory.AI_ENGINEERING,
-        type: 'llm_evaluations',
-        iconType: 'llm_evaluations' as FileSystemIconType,
-        iconColor: ['var(--color-product-llm-evaluations-light)', 'var(--color-product-llm-evaluations-dark)'],
-        href: urls.aiObservabilityEvaluations(),
-        searchKeywords: ['evals', 'llm judge', 'llm as a judge', 'grading', 'datasets', 'test sets', 'golden set'],
-        searchTabs: [
-            { name: 'Offline evals', href: urls.aiObservabilityOfflineEvaluations() },
-            { name: 'Datasets', href: urls.aiObservabilityDatasets(), flag: FEATURE_FLAGS.LLM_ANALYTICS_DATASETS },
-            { name: 'Scorers', href: urls.aiObservabilityScorers() },
-        ],
-        sceneKey: 'AIObservabilityEvaluations',
-        sceneKeys: [
-            'AIObservability',
-            'AIObservabilityTrace',
-            'AIObservabilitySession',
-            'AIObservabilityUsers',
-            'AIObservabilityPlayground',
-            'AIObservabilityDatasets',
-            'AIObservabilityDataset',
-            'AIObservabilityEvaluations',
-            'AIObservabilityScorers',
-            'AIObservabilityScorer',
-            'AIObservabilityOfflineExperiments',
-            'AIObservabilityOfflineExperiment',
-            'AIObservabilityOfflineScorerHistory',
-            'AIObservabilityEvaluation',
-            'AIObservabilityEvaluationTemplates',
-            'AIObservabilityPrompts',
-            'AIObservabilityPrompt',
-            'AIObservabilityClusters',
-            'AIObservabilityCluster',
-        ],
     },
     {
         path: `Experiments`,
@@ -3147,77 +2574,6 @@ export const getTreeItemsProducts = (): FileSystemImport[] => [
         sceneKeys: ['IdentityMatching', 'AIEnrichment'],
     },
     {
-        path: 'Inbox',
-        displayLabel: 'Self-driving inbox',
-        intents: [],
-        category: ProductItemCategory.TOOLS,
-        iconType: 'inbox' as FileSystemIconType,
-        href: urls.inbox(),
-        searchKeywords: ['signals', 'triage', 'findings'],
-        searchTabs: [
-            { name: 'Reports', href: urls.inbox('reports') },
-            { name: 'Scouts', href: urls.inbox('scouts') },
-            { name: 'Sources', href: urls.inbox('sources') },
-            { name: 'Settings', href: urls.inbox('settings') },
-        ],
-        flag: FEATURE_FLAGS.PRODUCT_AUTONOMY,
-        sceneKey: 'Inbox',
-        sceneKeys: ['Inbox'],
-    },
-    {
-        path: 'LLM analytics',
-        displayLabel: 'AI observability',
-        intents: [
-            ProductKey.AI_OBSERVABILITY,
-            ProductKey.LLM_EVALUATIONS,
-            ProductKey.LLM_DATASETS,
-            ProductKey.LLM_PROMPTS,
-            ProductKey.LLM_CLUSTERS,
-        ],
-        category: ProductItemCategory.AI_ENGINEERING,
-        visualOrder: 1,
-        type: 'llm_analytics',
-        iconType: 'llm_analytics' as FileSystemIconType,
-        iconColor: [
-            'var(--color-product-llm-analytics-light)',
-            'var(--color-product-llm-analytics-dark)',
-        ] as FileSystemIconColor,
-        href: urls.aiObservabilityDashboard(),
-        searchKeywords: ['llm analytics', 'llm observability', 'llm costs', 'token usage'],
-        searchTabs: [
-            { name: 'Traces', href: urls.aiObservabilityTraces() },
-            { name: 'Generations', href: urls.aiObservabilityGenerations() },
-            { name: 'Sessions', href: urls.aiObservabilitySessions() },
-            { name: 'Users', href: urls.aiObservabilityUsers() },
-            { name: 'Errors', href: urls.aiObservabilityErrors() },
-            { name: 'Tools', href: urls.aiObservabilityTools() },
-            { name: 'Sentiment', href: urls.aiObservabilitySentiment() },
-            { name: 'Reviews', href: urls.aiObservabilityReviews() },
-        ],
-        sceneKey: 'AIObservability',
-        sceneKeys: [
-            'AIObservability',
-            'AIObservabilityTrace',
-            'AIObservabilitySession',
-            'AIObservabilityUsers',
-            'AIObservabilityPlayground',
-            'AIObservabilityDatasets',
-            'AIObservabilityDataset',
-            'AIObservabilityEvaluations',
-            'AIObservabilityScorers',
-            'AIObservabilityScorer',
-            'AIObservabilityOfflineExperiments',
-            'AIObservabilityOfflineExperiment',
-            'AIObservabilityOfflineScorerHistory',
-            'AIObservabilityEvaluation',
-            'AIObservabilityEvaluationTemplates',
-            'AIObservabilityPrompts',
-            'AIObservabilityPrompt',
-            'AIObservabilityClusters',
-            'AIObservabilityCluster',
-        ],
-    },
-    {
         path: 'Logs',
         intents: [ProductKey.LOGS],
         category: ProductItemCategory.MONITORING,
@@ -3241,46 +2597,6 @@ export const getTreeItemsProducts = (): FileSystemImport[] => [
             'LogsRetentionNew',
             'LogsRetentionDetail',
         ],
-    },
-    {
-        path: 'MCP analytics',
-        intents: [ProductKey.MCP_ANALYTICS],
-        category: ProductItemCategory.AI_ENGINEERING,
-        visualOrder: 2,
-        type: 'mcp_analytics',
-        iconType: 'mcp_analytics' as FileSystemIconType,
-        iconColor: ['var(--color-product-mcp-analytics-light)', 'var(--color-product-mcp-analytics-dark)'],
-        href: urls.mcpAnalytics(),
-        searchKeywords: ['tool calls', 'model context protocol'],
-        searchTabs: [
-            { name: 'Activity', href: urls.mcpAnalyticsActivity() },
-            { name: 'Sessions', href: urls.mcpAnalyticsSessions() },
-            { name: 'Users', href: urls.mcpAnalyticsUsers() },
-            { name: 'Tool quality', href: urls.mcpAnalyticsToolQuality() },
-            { name: 'Missing capabilities', href: urls.mcpAnalyticsMissingCapabilities() },
-            { name: 'Notifications', href: urls.mcpAnalyticsNotifications() },
-            {
-                name: 'Intent clustering',
-                href: urls.mcpAnalyticsIntentClustering(),
-                flag: FEATURE_FLAGS.MCP_ANALYTICS_INTENT_ROUTING,
-            },
-        ],
-        sceneKey: 'MCPAnalytics',
-        sceneKeys: ['MCPAnalytics', 'MCPAnalyticsToolDetail', 'MCPAnalyticsUser'],
-    },
-    {
-        path: 'MCP servers',
-        intents: [],
-        category: ProductItemCategory.SCHEMA,
-        href: urls.mcpGateway(),
-        searchKeywords: ['mcp gateway', 'tool policies'],
-        searchTabs: [{ name: 'Audit log', href: urls.mcpGatewayTab('audit') }],
-        iconType: 'mcp_server',
-        iconColor: ['var(--color-product-mcp-servers-light)', 'var(--color-product-mcp-servers-dark)'],
-        flag: FEATURE_FLAGS.MCP_GATEWAY,
-        tags: ['alpha'],
-        sceneKey: 'McpGateway',
-        sceneKeys: ['McpGateway', 'McpGatewayServer', 'McpGatewayAgent', 'McpGatewayMember'],
     },
     {
         path: 'Marketing analytics',
@@ -3324,49 +2640,6 @@ export const getTreeItemsProducts = (): FileSystemImport[] => [
         sceneKeys: ['Notebook', 'Notebooks'],
     },
     {
-        path: 'Platform alerts',
-        intents: [],
-        category: ProductItemCategory.UNRELEASED,
-        iconType: 'inbox',
-        href: urls.platformAlerts(),
-        searchKeywords: ['alerts', 'alerting', 'notifications', 'monitors'],
-        flag: FEATURE_FLAGS.PLATFORM_ALERTS,
-        sceneKey: 'PlatformAlerts',
-        sceneKeys: ['PlatformAlerts', 'PlatformAlert'],
-    },
-    {
-        path: 'Playground',
-        intents: [ProductKey.AI_OBSERVABILITY],
-        category: ProductItemCategory.AI_ENGINEERING,
-        type: 'llm_playground',
-        iconType: 'llm_playground' as FileSystemIconType,
-        iconColor: ['var(--color-product-llm-playground-light)', 'var(--color-product-llm-playground-dark)'],
-        href: urls.aiObservabilityPlayground(),
-        searchKeywords: ['prompt testing', 'model comparison'],
-        sceneKey: 'AIObservabilityPlayground',
-        sceneKeys: [
-            'AIObservability',
-            'AIObservabilityTrace',
-            'AIObservabilitySession',
-            'AIObservabilityUsers',
-            'AIObservabilityPlayground',
-            'AIObservabilityDatasets',
-            'AIObservabilityDataset',
-            'AIObservabilityEvaluations',
-            'AIObservabilityScorers',
-            'AIObservabilityScorer',
-            'AIObservabilityOfflineExperiments',
-            'AIObservabilityOfflineExperiment',
-            'AIObservabilityOfflineScorerHistory',
-            'AIObservabilityEvaluation',
-            'AIObservabilityEvaluationTemplates',
-            'AIObservabilityPrompts',
-            'AIObservabilityPrompt',
-            'AIObservabilityClusters',
-            'AIObservabilityCluster',
-        ],
-    },
-    {
         path: 'Product analytics',
         intents: [ProductKey.PRODUCT_ANALYTICS],
         category: ProductItemCategory.ANALYTICS,
@@ -3401,70 +2674,6 @@ export const getTreeItemsProducts = (): FileSystemImport[] => [
         sceneKeys: ['SavedInsights', 'Insight'],
     },
     {
-        path: 'Prompts',
-        intents: [ProductKey.LLM_PROMPTS],
-        category: ProductItemCategory.AI_ENGINEERING,
-        type: 'llm_prompts',
-        iconType: 'llm_prompts' as FileSystemIconType,
-        iconColor: ['var(--color-product-llm-prompts-light)', 'var(--color-product-llm-prompts-dark)'],
-        href: urls.aiObservabilityPrompts(),
-        searchKeywords: ['prompt management', 'prompt templates'],
-        sceneKey: 'AIObservabilityPrompts',
-        sceneKeys: [
-            'AIObservability',
-            'AIObservabilityTrace',
-            'AIObservabilitySession',
-            'AIObservabilityUsers',
-            'AIObservabilityPlayground',
-            'AIObservabilityDatasets',
-            'AIObservabilityDataset',
-            'AIObservabilityEvaluations',
-            'AIObservabilityScorers',
-            'AIObservabilityScorer',
-            'AIObservabilityOfflineExperiments',
-            'AIObservabilityOfflineExperiment',
-            'AIObservabilityOfflineScorerHistory',
-            'AIObservabilityEvaluation',
-            'AIObservabilityEvaluationTemplates',
-            'AIObservabilityPrompts',
-            'AIObservabilityPrompt',
-            'AIObservabilityClusters',
-            'AIObservabilityCluster',
-        ],
-    },
-    {
-        path: 'Pulse',
-        intents: [ProductKey.PULSE],
-        category: ProductItemCategory.UNRELEASED,
-        iconType: 'pulse',
-        iconColor: ['var(--color-product-activity-light)', 'var(--color-product-activity-dark)'],
-        href: urls.pulse(),
-        searchKeywords: ['briefs', 'digest'],
-        flag: FEATURE_FLAGS.PULSE,
-        tags: ['alpha'],
-        sceneKey: 'Pulse',
-        sceneKeys: ['Pulse'],
-    },
-    {
-        path: 'Replay vision',
-        category: ProductItemCategory.PRODUCT_ENGINEERING,
-        intents: [ProductKey.REPLAY_VISION],
-        type: 'replay_vision',
-        iconType: 'replay_vision' as FileSystemIconType,
-        iconColor: [
-            'var(--color-product-session-replay-light)',
-            'var(--color-product-session-replay-dark)',
-        ] as FileSystemIconColor,
-        href: urls.replayVision(),
-        searchKeywords: ['scanners', 'observations'],
-        searchTabs: [
-            { name: 'Search', href: urls.replayVisionTab('search') },
-            { name: 'Usage', href: urls.replayVisionTab('usage') },
-        ],
-        sceneKey: 'ReplayVision',
-        sceneKeys: ['ReplayVision', 'ReplayVisionScanner'],
-    },
-    {
         path: 'SQL editor',
         intents: [ProductKey.DATA_WAREHOUSE_SAVED_QUERY, ProductKey.DATA_WAREHOUSE],
         category: ProductItemCategory.DATA,
@@ -3490,44 +2699,6 @@ export const getTreeItemsProducts = (): FileSystemImport[] => [
         sceneKeys: ['Replay', 'ReplaySingle', 'ReplaySettings', 'ReplayPlaylist', 'ReplayFilePlayback', 'ReplayKiosk'],
     },
     {
-        path: 'Skills',
-        intents: [ProductKey.SKILLS],
-        category: ProductItemCategory.TOOLS,
-        type: 'llm_skills',
-        iconType: 'skill',
-        iconColor: ['var(--color-product-skills-light)', 'var(--color-product-skills-dark)'],
-        href: urls.skills(),
-        searchKeywords: ['agent instructions', 'playbooks'],
-        searchTabs: [
-            {
-                name: 'Community skills',
-                href: urls.communitySkills(),
-                flag: FEATURE_FLAGS.LLM_ANALYTICS_COMMUNITY_SKILLS,
-            },
-        ],
-        sceneKey: 'Skills',
-        sceneKeys: ['Skills', 'Skill', 'CommunitySkills'],
-    },
-    {
-        path: 'Support',
-        intents: [ProductKey.CONVERSATIONS],
-        category: ProductItemCategory.MONITORING,
-        href: urls.supportTickets(),
-        searchKeywords: ['tickets', 'conversations', 'helpdesk', 'chat widget'],
-        type: 'conversations',
-        iconType: 'conversations',
-        iconColor: ['var(--color-product-support-light)', 'var(--color-product-support-dark)'] as FileSystemIconColor,
-        sceneKey: 'SupportTickets',
-        sceneKeys: [
-            'SupportOverview',
-            'SupportTickets',
-            'SupportAiHandoffs',
-            'SupportTicketDetail',
-            'SupportSettings',
-            'MyTickets',
-        ],
-    },
-    {
         path: 'Surveys',
         intents: [ProductKey.SURVEYS],
         category: ProductItemCategory.PRODUCT_ENGINEERING,
@@ -3539,19 +2710,6 @@ export const getTreeItemsProducts = (): FileSystemImport[] => [
         iconColor: ['var(--color-product-surveys-light)', 'var(--color-product-surveys-dark)'] as FileSystemIconColor,
         sceneKey: 'Surveys',
         sceneKeys: ['Survey', 'Surveys'],
-    },
-    {
-        path: 'Tasks',
-        intents: [ProductKey.TASKS],
-        category: ProductItemCategory.TOOLS,
-        type: 'task',
-        iconType: 'task',
-        iconColor: ['var(--color-product-tasks-light)', 'var(--color-product-tasks-dark)'],
-        href: urls.taskTracker(),
-        searchKeywords: ['coding agent', 'background agent'],
-        sceneKey: 'TaskTracker',
-        flag: FEATURE_FLAGS.TASKS,
-        sceneKeys: ['TaskTracker'],
     },
     {
         path: 'Toolbar',
@@ -3610,30 +2768,6 @@ export const getTreeItemsProducts = (): FileSystemImport[] => [
         tags: ['alpha'],
         sceneKey: 'UptimeMonitoring',
         sceneKeys: ['UptimeMonitoring'],
-    },
-    {
-        path: 'Visual review',
-        intents: [ProductKey.VISUAL_REVIEW],
-        category: ProductItemCategory.UNRELEASED,
-        href: urls.visualReviewRuns(),
-        searchKeywords: ['visual regression', 'screenshot diffs', 'baselines'],
-        iconType: 'visual_review' as FileSystemIconType,
-        iconColor: [
-            'var(--color-product-visual-review-light)',
-            'var(--color-product-visual-review-dark)',
-        ] as FileSystemIconColor,
-        flag: FEATURE_FLAGS.VISUAL_REVIEW,
-        tags: ['alpha'],
-        sceneKey: 'VisualReviewIndex',
-        sceneKeys: [
-            'VisualReviewIndex',
-            'VisualReviewRuns',
-            'VisualReviewRun',
-            'VisualReviewSettings',
-            'VisualReviewSnapshotHistory',
-            'VisualReviewSnapshotOverview',
-            'VisualReviewFlakiness',
-        ],
     },
     {
         path: 'Web analytics',

@@ -17,7 +17,6 @@ import { productConfiguration, productRedirects, productRoutes } from '~/product
 import { EventsQuery } from '~/queries/schema/schema-general'
 import { ActivityScope, ActivityTab, InsightShortId, ReplayTabs } from '~/types'
 
-import { BillingSectionId } from './billing/types'
 import { SettingSectionId } from './settings/types'
 
 export const emptySceneParams = { params: {}, searchParams: {}, hashParams: {} }
@@ -661,10 +660,6 @@ export const redirects: Record<
     '/batch_exports': urls.destinations('batch'),
     // Billing lives at /organization/billing. A bare /billing has no scene, so send it there.
     // /billing/authorization_status keeps its own scene route, so it must not be caught here.
-    '/billing': urls.organizationBilling(),
-    // The scene lives at /code-review (hyphen); catch the old underscore variant, keeping the
-    // ?review= / ?reviews_scope= deep links that PR status comments bake in
-    '/code_review': (_params, searchParams, hashParams) => combineUrl(urls.codeReview(), searchParams, hashParams).url,
     '/dashboards': urls.dashboards(),
     // New dashboards open in a modal on the list page. `/dashboard/new` is a guessed URL,
     // so send it there with the modal open instead of matching `/dashboard/:id`.
@@ -777,10 +772,6 @@ export const redirects: Record<
     '/settings': urls.settings(),
     '/settings/organization-rbac': urls.settings('organization-roles'),
 
-    '/max': (_params, searchParams, hashParams) => combineUrl(urls.ai(), searchParams, hashParams).url,
-    '/max/history': (_params, searchParams, hashParams) => combineUrl(urls.aiHistory(), searchParams, hashParams).url,
-
-    // Redirect old path-based /configuration URLs to query param format
     '/functions/:id/configuration': ({ id }) => urls.hogFunction(id, 'configuration'),
     '/dashboard/:id/text-tiles/:tileId': ({ id, tileId }) =>
         combineUrl(urls.dashboardTile(id, tileId), { tileType: 'text' }).url,
@@ -887,16 +878,7 @@ export const routes: Record<string, [Scene | string, string]> = {
     [urls.analyticsMine()]: [Scene.AnalyticsList, 'analyticsMine'],
     [urls.analyticsSpaces()]: [Scene.AnalyticsSpaces, 'analyticsSpaces'],
     [urls.tools()]: [Scene.Tools, 'tools'],
-    [urls.aiHistory()]: [Scene.Max, 'maxHistory'],
-    [urls.ai()]: [Scene.Max, 'max'],
     [urls.projectCreateFirst()]: [Scene.ProjectCreateFirst, 'projectCreateFirst'],
-    [urls.organizationBilling()]: [Scene.Billing, 'organizationBilling'],
-    [urls.organizationBillingRealTimeUsage()]: [Scene.RealTimeUsage, 'organizationBillingRealTimeUsage'],
-    [urls.organizationBillingSection(':section' as BillingSectionId)]: [
-        Scene.BillingSection,
-        'organizationBillingSection',
-    ],
-    [urls.billingAuthorizationStatus()]: [Scene.BillingAuthorizationStatus, 'billingAuthorizationStatus'],
     [urls.organizationCreateFirst()]: [Scene.OrganizationCreateFirst, 'organizationCreateFirst'],
     [urls.organizationCreationConfirm()]: [Scene.OrganizationCreationConfirm, 'organizationCreationConfirm'],
     [urls.instanceStatus()]: [Scene.SystemStatus, 'instanceStatus'],
@@ -927,16 +909,12 @@ export const routes: Record<string, [Scene | string, string]> = {
     [urls.passwordResetComplete(':uuid', ':token')]: [Scene.PasswordResetComplete, 'passwordResetComplete'],
     [urls.twoFactorReset(':uuid', ':token')]: [Scene.TwoFactorReset, 'twoFactorReset'],
     [urls.onboarding({ productKey: ':productKey' })]: [Scene.Onboarding, 'onboarding'],
-    [urls.onboarding({ campaign: ':campaign' })]: [Scene.OnboardingCoupon, 'onboardingCoupon'],
     [urls.onboarding()]: [Scene.Onboarding, 'onboarding'],
     [urls.onboardingWelcome()]: [Scene.OnboardingWelcome, 'onboardingWelcome'],
     [urls.verifyEmail()]: [Scene.VerifyEmail, 'verifyEmail'],
     [urls.verifyEmail(':uuid')]: [Scene.VerifyEmail, 'verifyEmailWithUuid'],
     // Links from emails sent before the switch to verification codes.
     [`${urls.verifyEmail(':uuid')}/:token`]: [Scene.VerifyEmail, 'verifyEmailWithToken'],
-    [urls.vercelConnect()]: [Scene.VercelConnect, 'vercelConnect'],
-    [urls.vercelLinkError()]: [Scene.VercelLinkError, 'vercelLinkError'],
-    // pinned: the Django path in posthog/urls.py that every refused toolbar sign-in redirects to.
     '/toolbar_oauth/error': [Scene.ToolbarOAuthError, 'toolbarOAuthError'],
     [urls.agenticAccountMismatch()]: [Scene.AgenticAccountMismatch, 'agenticAccountMismatch'],
     [urls.unsubscribe()]: [Scene.Unsubscribe, 'unsubscribe'],
@@ -945,9 +923,6 @@ export const routes: Record<string, [Scene | string, string]> = {
     [urls.codeChannelLink(':channelId', ':taskId')]: [Scene.CodeChannelLink, 'codeChannelThreadLink'],
     [urls.codeTaskLink(':taskId')]: [Scene.CodeTaskLink, 'codeTaskLink'],
     [urls.codeLoopLink(':loopId')]: [Scene.CodeLoopLink, 'codeLoopLink'],
-    [urls.integrationsRedirect(':kind')]: [Scene.IntegrationsRedirect, 'integrationsRedirect'],
-    [urls.integration(':slug')]: [Scene.IntegrationsLanding, 'integrationsLanding'],
-    [urls.stripeConfirmInstall()]: [Scene.StripeConfirmInstall, 'stripeConfirmInstall'],
     [urls.debugQuery()]: [Scene.DebugQuery, 'debugQuery'],
     [urls.debugHog()]: [Scene.DebugHog, 'debugHog'],
     [urls.terminal()]: [Scene.Terminal, 'terminal'],
@@ -961,10 +936,8 @@ export const routes: Record<string, [Scene | string, string]> = {
     [urls.serviceAccount(':id')]: [Scene.ServiceAccount, 'serviceAccount'],
     [urls.dataDeletionRequestNew()]: [Scene.DataDeletionRequestNew, 'dataDeletionRequestNew'],
     [urls.settings(':section' as any)]: [Scene.Settings, 'settings'],
-    [urls.moveToPostHogCloud()]: [Scene.MoveToPostHogCloud, 'moveToPostHogCloud'],
     [urls.advancedActivityLogs()]: [Scene.AdvancedActivityLogs, 'advancedActivityLogs'],
     [urls.sessionAttributionExplorer()]: [Scene.SessionAttributionExplorer, 'sessionAttributionExplorer'],
-    [urls.coupons(':campaign')]: [Scene.Coupons, 'coupons'],
     [urls.health()]: [Scene.Health, 'health'],
     [urls.pipelineStatus()]: [Scene.PipelineStatus, 'pipelineStatus'],
     [urls.sdkHealth()]: [Scene.SdkHealth, 'sdkHealth'],
@@ -972,12 +945,6 @@ export const routes: Record<string, [Scene | string, string]> = {
     // Parameterized route must come after static /health/* routes
     [urls.healthCategory(':category')]: [Scene.HealthCategoryDetail, 'healthCategoryDetail'],
     [urls.exports()]: [Scene.Exports, 'exports'],
-    [urls.startups()]: [Scene.StartupProgram, 'startupProgram'],
-    [urls.startups(':referrer')]: [Scene.StartupProgram, 'startupProgramWithReferrer'],
-    // The settings navigation's home for this page, next to billing. The /startups routes stay until links move over.
-    [urls.organizationStartups()]: [Scene.StartupProgram, 'organizationStartupProgram'],
-    [urls.organizationStartups(':referrer')]: [Scene.StartupProgram, 'organizationStartupProgramWithReferrer'],
-    [urls.agenticAuthorize()]: [Scene.AgenticAuthorize, 'agenticAuthorize'],
     [urls.oauthAuthorize()]: [Scene.OAuthAuthorize, 'oauthAuthorize'],
     [urls.dataPipelinesNew(':kind' as any)]: [Scene.DataPipelinesNew, 'dataPipelinesNew'],
     [urls.batchExportNew(':service')]: [Scene.BatchExportNew, 'batchExportNew'],
