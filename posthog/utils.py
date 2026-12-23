@@ -719,10 +719,11 @@ def _build_template_context(
             # unset, because sending any other team's token is the mismatch described above.
             context["js_posthog_api_key"] = posthoganalytics.api_key
             context["js_posthog_host"] = ""  # Becomes location.origin in the frontend
-    else:
+    elif settings.CLOUD_DEPLOYMENT:
         context["js_posthog_api_key"] = POSTHOG_JS_CLOUD_TOKEN
         context["js_posthog_host"] = POSTHOG_JS_CLOUD_HOST
         context["js_posthog_ui_host"] = "https://us.posthog.com"
+    # Self-hosted instances do not inject PostHog Cloud telemetry into the page.
 
     context["js_capture_time_to_see_data"] = settings.CAPTURE_TIME_TO_SEE_DATA
     context["js_url"] = get_js_url(request)

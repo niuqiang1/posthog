@@ -10,13 +10,8 @@ const endpoint = "https://us.i.posthog.com"
 var client posthog.Client
 
 func init() {
-	var err error
-	client, err = posthog.NewWithConfig(posthogAPIKey, posthog.Config{
-		Endpoint: endpoint,
-	})
-	if err != nil {
-		client = nil
-	}
+	// Install telemetry is disabled in this fork so installs do not call PostHog Cloud.
+	client = nil
 }
 
 func SendInstallStartEvent(domain string) {

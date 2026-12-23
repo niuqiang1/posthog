@@ -146,6 +146,9 @@ class PostHogConfig(AppConfig):
                     event="development server launched",
                     properties={"git_rev": get_git_commit_short(), "git_branch": get_git_branch()},
                 )
+        elif not settings.CLOUD_DEPLOYMENT:
+            # Self-hosted instances do not send analytics or exceptions to PostHog Cloud.
+            posthoganalytics.disabled = True  # ty: ignore[invalid-assignment]
         # Use HyperCache to provide flag definitions instead of per-process API polling.
         # Falls back to the SDK's emergency API fetch (via personal_api_key) only when
         # the cache is cold. In E2E testing personal_api_key is None, so a cold cache

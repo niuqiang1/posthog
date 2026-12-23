@@ -322,11 +322,17 @@ export function loadPostHogJS(): void {
         loadFeatureFlagsForPage()
     } else {
         posthog.init('fake_token', {
+            // Keep the placeholder instance on the current origin so it never calls PostHog Cloud.
+            api_host: window.location.origin,
             autocapture: false,
             // Pages without a project key only need `posthog` calls to be safe no-ops. Without this,
             // init() fetches remote config and flags for the placeholder token from PostHog Cloud
             // before `loaded` can opt out.
             advanced_disable_flags: true,
+            disable_external_dependency_loading: true,
+            disable_session_recording: true,
+            disable_surveys: true,
+            disable_product_tours: true,
             // `loaded` runs at the end of init(). An event captured before then stays in the request
             // queue, and the queue sends it to PostHog Cloud on page unload even after the opt-out.
             opt_out_capturing_by_default: true,

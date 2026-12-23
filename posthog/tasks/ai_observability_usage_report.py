@@ -39,7 +39,11 @@ def get_ph_client() -> PostHogClient:
     would then resolve no team, report that it cannot verify, and emit without checking.
     """
     return PostHogClient(
-        PH_US_API_KEY, sync_mode=True, max_retries=SYNC_SEND_MAX_RETRIES, timeout=SYNC_SEND_TIMEOUT_SECONDS
+        PH_US_API_KEY,
+        sync_mode=True,
+        max_retries=SYNC_SEND_MAX_RETRIES,
+        timeout=SYNC_SEND_TIMEOUT_SECONDS,
+        disabled=not settings.CLOUD_DEPLOYMENT,
     )
 
 

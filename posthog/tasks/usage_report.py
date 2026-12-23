@@ -663,6 +663,7 @@ def get_org_user_count(organization_id: str) -> int:
 
 @cached(cache={})
 def get_ph_client(*args: Any, **kwargs: Any) -> PostHogClient:
+    kwargs.setdefault("disabled", not settings.CLOUD_DEPLOYMENT)
     return PostHogClient("sTMFPsFhdP1Ssg", *args, **kwargs)
 
 
