@@ -1,11 +1,12 @@
 import { IconX } from '@posthog/icons'
 
 import { Logo } from 'lib/brand'
+import { LOCAL_PLACEHOLDER_IMAGE } from 'lib/utils/externalAssetPlaceholder'
 
 import { CampaignConfig } from './types'
 
-const EVERY_LOGO_BLACK = 'https://res.cloudinary.com/dmukukwp6/image/upload/every_black_d4ba0c3a4d.svg'
-const EVERY_LOGO_WHITE = 'https://res.cloudinary.com/dmukukwp6/image/upload/every_white_438ee9fa45.svg'
+const EVERY_LOGO_BLACK = LOCAL_PLACEHOLDER_IMAGE
+const EVERY_LOGO_WHITE = LOCAL_PLACEHOLDER_IMAGE
 // TODO: Keep this date in sync with EveryGoodieBagStrategy.INVOICE_CUTOFF_DATE in billing.
 const EVERY_CREDIT_ELIGIBILITY_CUTOFF = 'July 14, 2026'
 

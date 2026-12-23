@@ -17,7 +17,7 @@
             "name": "pi",
             "version": "0.87.1",
             "file": "archives/pi-0.87.1.tar.gz",
-            "baseUrl": "https://raw.githubusercontent.com/PostHog/terminal-assets/1668348dce762ca6e86b48b431501c2efadce026",
+            "baseUrl": "/static/terminal-packages",
             "sha256": "79721a95bbeaec1131d0b1c99392eb28785114619b1357a955647e5ff6591a4a",
             "size": 20423132,
             "archiveSize": 76257280,
@@ -30,7 +30,7 @@
             "name": "Doom (Freedoom)",
             "version": "0.13.0-4",
             "file": "archives/doom-0.13.0-4-linux-i386.tar.gz",
-            "baseUrl": "https://raw.githubusercontent.com/PostHog/terminal-assets/c1cea5819fbe981dddbd0bf85513e92f52e178da",
+            "baseUrl": "/static/terminal-packages",
             "sha256": "a12596c8ad98315bcfbda5aec405702f11088ddaf5ff57d504de95c7693a88bb",
             "size": 10553882,
             "archiveSize": 29757440,
@@ -98,10 +98,10 @@
             "commands": {
                 "nvim": "/opt/posthog-packages/neovim-0.11.1-r1/bin/nvim"
             },
-            "baseUrl": "https://raw.githubusercontent.com/PostHog/terminal-assets/b6267668fd1f5cfbb431f19f6b834b79a75265c4"
+            "baseUrl": "/static/terminal-packages"
         }
     },
-    "baseUrl": "https://raw.githubusercontent.com/PostHog/terminal-assets/745b60735f92fd480ff3aaf712b28c99ddd3221d",
+    "baseUrl": "/static/terminal-packages",
     "kernel": {
         "file": "images/linux-fb-bzimage.bin",
         "sha256": "33ca60bd4832f0cf202845fa7ac1a60776c0215e8a20d21a3f07d3722f99e415"

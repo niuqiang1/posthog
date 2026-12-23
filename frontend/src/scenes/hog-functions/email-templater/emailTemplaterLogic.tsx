@@ -976,9 +976,9 @@ export const emailTemplaterLogic = kea<emailTemplaterLogicType>([
                 emailMediaLibraryEnabled ? { id: `project-${currentProjectId}` } : undefined,
         ],
         documentEditorOffered: [
-            (s) => [s.featureFlags],
-            (featureFlags: Record<string, any>): boolean =>
-                !!featureFlags[FEATURE_FLAGS.WORKFLOWS_EMAIL_DOCUMENT_EDITOR],
+            (s) => [s.featureFlags, s.preflight],
+            (featureFlags: Record<string, any>, preflight: PreflightStatus | null): boolean =>
+                preflight?.cloud === false ? true : !!featureFlags[FEATURE_FLAGS.WORKFLOWS_EMAIL_DOCUMENT_EDITOR],
         ],
         emailVariableSyntax: [
             () => [(_, props: EmailTemplaterLogicProps) => props.type],

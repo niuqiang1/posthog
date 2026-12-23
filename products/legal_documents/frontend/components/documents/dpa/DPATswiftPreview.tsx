@@ -1,6 +1,8 @@
+import { LOCAL_PLACEHOLDER_IMAGE } from 'lib/utils/externalAssetPlaceholder'
+
 import { SignatureBlock } from '../../base/SignatureBlock'
 
-const TSWIFT_IMG = 'https://res.cloudinary.com/dmukukwp6/image/upload/posthog.com/src/images/dpa/t-swift.png'
+const TSWIFT_IMG = LOCAL_PLACEHOLDER_IMAGE
 
 export function DPATswiftPreview(): JSX.Element {
     return (

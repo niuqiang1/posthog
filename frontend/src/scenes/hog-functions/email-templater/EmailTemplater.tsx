@@ -826,7 +826,6 @@ function NativeEmailTemplaterForm({
                                                       {
                                                           label: 'Ubuntu',
                                                           value: "'Ubuntu',Tahoma,Verdana,Segoe,sans-serif",
-                                                          url: 'https://fonts.googleapis.com/css?family=Ubuntu:300,400,500,700',
                                                           weights: [
                                                               { label: 'Light', value: 300 },
                                                               { label: 'Regular', value: 400 },

@@ -7,7 +7,6 @@ template: HogFunctionTemplateDC = HogFunctionTemplateDC(
     id="template-debug-posthog-js",
     name="PostHog JS debugger",
     description="Enable extra debugging tools on your posthog-js",
-    icon_url="https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/builder_hog_01_955c082cad.png",
     category=["Custom"],
     code_language="javascript",
     code="""

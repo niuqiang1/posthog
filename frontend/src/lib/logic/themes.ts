@@ -14,11 +14,11 @@ export const themes: Theme[] = [
         dark: false,
         sidebarStyle: {
             background:
-                'linear-gradient(rgba(255,255,255,0.7),rgba(255,255,255,0.7)),url(https://www.shutterstock.com/image-photo/soft-wave-blue-ocean-on-600nw-396969259.jpg)',
+                'linear-gradient(rgba(255,255,255,0.7),rgba(255,255,255,0.7))',
         },
         mainStyle: {
             background:
-                'linear-gradient(rgba(255,255,255,0.7),rgba(255,255,255,0.7)),url(https://pbs.twimg.com/profile_images/1237550450/mstom_400x400.jpg)',
+                'linear-gradient(rgba(255,255,255,0.7),rgba(255,255,255,0.7))',
         },
         boxStyle: {
             background: 'linear-gradient(rgba(255,255,255,0.7),rgba(255,255,255,0.7))',
@@ -30,11 +30,11 @@ export const themes: Theme[] = [
         dark: false,
         sidebarStyle: {
             background:
-                'linear-gradient(rgba(255,255,255,0.7),rgba(255,255,255,0.7)),url(https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOWM2eDhveXRrNTJrdGZ5bmdhaGJrZWNqczFiZzUzMXF5aXc5azljNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/2yuiXIlW8TwY2raAPB/giphy-downsized-large.gif)',
+                'linear-gradient(rgba(255,255,255,0.7),rgba(255,255,255,0.7))',
         },
         mainStyle: {
             background:
-                'linear-gradient(rgba(255,255,255,0.7),rgba(255,255,255,0.7)),url(https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3ljdm5mczV3dnQza3lqY3E1czEyd3J0d3A4ZmtqbGE3a2JybTJlMyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l3q2zbskZp2j8wniE/giphy-downsized-large.gif)',
+                'linear-gradient(rgba(255,255,255,0.7),rgba(255,255,255,0.7))',
         },
         boxStyle: {
             background: 'linear-gradient(rgba(255,255,255,0.7),rgba(255,255,255,0.7))',
@@ -46,11 +46,11 @@ export const themes: Theme[] = [
         dark: false,
         sidebarStyle: {
             background:
-                'linear-gradient(rgba(255,255,255,0.7),rgba(255,255,255,0.7)), repeat url(https://i.imgur.com/okHCBbPl.png)',
+                'linear-gradient(rgba(255,255,255,0.7),rgba(255,255,255,0.7))',
         },
         mainStyle: {
             background:
-                'linear-gradient(rgba(255,255,255,0.7),rgba(255,255,255,0.7)), repeat url(https://i.imgur.com/okHCBbPl.png)',
+                'linear-gradient(rgba(255,255,255,0.7),rgba(255,255,255,0.7))',
         },
         boxStyle: {
             background: 'linear-gradient(rgba(255,255,255,0.7),rgba(255,255,255,0.7))',
@@ -62,7 +62,7 @@ export const themes: Theme[] = [
         dark: false,
         mainStyle: {
             background:
-                'linear-gradient(rgba(255,255,255,0.5),rgba(255,255,255,0.5)), url(https://i.imgur.com/RrGMCR6.jpeg)',
+                'linear-gradient(rgba(255,255,255,0.5),rgba(255,255,255,0.5))',
             backgroundSize: 'contain',
             backgroundPosition: 'center',
             backgroundRepeat: 'repeat',

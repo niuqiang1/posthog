@@ -28,7 +28,6 @@ describe('htmlBlockPreviewDocument', () => {
 
         expect(policy(doc)['img-src']).toEqual([
             'data:',
-            'https://fonts.gstatic.com',
             'https://cdn.example.com',
             'https://images.example.org',
         ])

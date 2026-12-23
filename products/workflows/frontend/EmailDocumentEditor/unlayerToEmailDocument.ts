@@ -1,5 +1,7 @@
 import { JSONContent } from '@tiptap/core'
 
+import { LOCAL_PLACEHOLDER_IMAGE } from 'lib/utils/externalAssetPlaceholder'
+
 import {
     EmailBlockStyle,
     EmailDocument,
@@ -241,7 +243,7 @@ function oldEditorSocialHtml(values: Record<string, any>): string {
             const file = name.toLowerCase().replace(/[^a-z0-9]/g, '')
             const url = String(icon.url ?? '')
             const href = (name === 'Email' && !/^mailto:/i.test(url) ? `mailto:${url}` : url).replace(/"/g, '&quot;')
-            return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="display:inline-table;vertical-align:top;margin:0 ${index === icons.length - 1 ? 0 : spacing}px 0 0"><tr><td><a href="${href}" target="_blank"><img src="https://cdn.tools.unlayer.com/social/icons/${iconType}/${file}.png" alt="${name.replace(/"/g, '&quot;')}" width="${size}" height="${size}" style="display:block;border:0" /></a></td></tr></table>`
+            return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="display:inline-table;vertical-align:top;margin:0 ${index === icons.length - 1 ? 0 : spacing}px 0 0"><tr><td><a href="${href}" target="_blank"><img src="${LOCAL_PLACEHOLDER_IMAGE}" alt="${name.replace(/"/g, '&quot;')}" width="${size}" height="${size}" style="display:block;border:0" /></a></td></tr></table>`
         })
         // Each icon is its own inline table so they wrap on a narrow screen, as in the old editor. Outlook on Windows
         // ignores inline tables, so it gets one row of cells.

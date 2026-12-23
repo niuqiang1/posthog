@@ -31,7 +31,7 @@ import { EmailStylePanel } from './components/EmailStylePanel'
 import { blockOptionsFor } from './emailBlockCatalog'
 import { EmailBlockKeymap, EmailLiquidHighlight, EmailVisibilityBadges } from './emailCanvasPlugins'
 import { AUTOMATIC_CHANGE_META, hasUnsubscribeLink, insertBlock } from './emailCommands'
-import { EmailBackgroundImage, emailDocumentFromValue, emailFontUrls, resolvePageStyle } from './emailDocument'
+import { EmailBackgroundImage, emailDocumentFromValue, resolvePageStyle } from './emailDocument'
 import { EmailDragSource } from './emailDragDrop'
 import { createEmailEditorAdapter, isDocumentEdit, sentDoc } from './emailEditorAdapter'
 import { EmailEditorContext, EmailEditorContextValue } from './emailEditorContext'
@@ -564,12 +564,6 @@ export function EmailDocumentEditor(): JSX.Element {
                                     }
                                 >
                                     <style>{`.EmailDocumentCanvas .ProseMirror h1{font-size:${page.h1Size}px}.EmailDocumentCanvas .ProseMirror h2{font-size:${page.h2Size}px}.EmailDocumentCanvas .ProseMirror h3{font-size:${page.h3Size}px}`}</style>
-                                    {/* Only Google Fonts loads in the app page. The email itself can use any stylesheet. */}
-                                    {emailFontUrls(doc)
-                                        .filter((url) => url.startsWith('https://fonts.googleapis.com/'))
-                                        .map((url) => (
-                                            <link key={url} rel="stylesheet" href={url} />
-                                        ))}
                                     <EditorContent editor={editor} />
                                 </div>
                             </div>

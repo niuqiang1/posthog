@@ -6,9 +6,6 @@ const MAX_UPLOADED_IMAGE_BYTES = 5 * 1024 * 1024
 const MAX_UPLOADED_IMAGES = 20
 // Each place the html names an image gets its own copy, so repeating one url can't build a string too long to render.
 const MAX_INLINED_IMAGE_BYTES = 20 * 1024 * 1024
-// Google Fonts stylesheets load their font files from this host, which the html itself never names.
-const GOOGLE_FONT_FILES = 'https://fonts.gstatic.com'
-
 /** The last two labels of a host name, which is enough to tell PostHog's own hosts from an image host. */
 function siteOf(hostname: string): string {
     return hostname.split('.').slice(-2).join('.')
@@ -21,7 +18,7 @@ function siteOf(hostname: string): string {
  */
 function previewSources(html: string, appOrigin: string): string {
     const appSite = siteOf(new URL(appOrigin).hostname)
-    const origins = new Set<string>([GOOGLE_FONT_FILES])
+    const origins = new Set<string>()
     for (const [match] of html.matchAll(ABSOLUTE_HTTPS_URL)) {
         let url: URL
         try {

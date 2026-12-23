@@ -111,13 +111,7 @@ export function SlackIntegration({
                                 disableClientSideRouting
                                 onClick={handleConnectClick}
                             >
-                                <img
-                                    alt="Connect to Slack workspace"
-                                    height="40"
-                                    width="139"
-                                    src="https://platform.slack-edge.com/img/add_to_slack.png"
-                                    srcSet="https://platform.slack-edge.com/img/add_to_slack.png 1x, https://platform.slack-edge.com/img/add_to_slack@2x.png 2x"
-                                />
+                                <span className="inline-flex h-10 items-center justify-center rounded bg-[#4A154B] px-4 text-sm font-semibold text-white">Add to Slack</span>
                             </Link>
                             <p
                                 className={

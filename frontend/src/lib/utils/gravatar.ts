@@ -1,11 +1,10 @@
-import md5 from 'md5'
+import { LOCAL_PLACEHOLDER_IMAGE } from 'lib/utils/externalAssetPlaceholder'
 
 export const GRAVATAR_MANAGE_URL = 'https://gravatar.com/profile/avatars'
 
-export function gravatarUrl(identifier: string, refreshKey?: number): string {
-    const hash = md5(identifier.trim().toLowerCase())
-    const url = `https://www.gravatar.com/avatar/${hash}?s=96&d=404`
-    return refreshKey ? `${url}&_=${refreshKey}` : url
+// Gravatar is an external service; return a local avatar so no request leaves the instance.
+export function gravatarUrl(_identifier: string, _refreshKey?: number): string {
+    return LOCAL_PLACEHOLDER_IMAGE
 }
 
 export function probeImage(url: string): Promise<boolean> {

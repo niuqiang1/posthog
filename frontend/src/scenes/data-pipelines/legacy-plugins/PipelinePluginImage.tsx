@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react'
 
 import { IconTerminal } from '@posthog/icons'
 
-import { parseGithubRepoURL } from 'lib/utils/url'
-
 import { PluginType } from '~/types'
 
 import imgPluginDefault from 'public/plugin-default.svg'
@@ -38,14 +36,6 @@ export function PluginImage({
             setState((state) => ({ ...state, image: imageOverride }))
         } else if (icon) {
             setState((state) => ({ ...state, image: icon }))
-        } else if (url?.includes('github.com')) {
-            const { user, repo, path } = parseGithubRepoURL(url)
-
-            // oxlint-disable-next-line react-doctor/rerender-functional-setstate
-            setState({
-                ...state,
-                image: `https://raw.githubusercontent.com/${user}/${repo}/${path || 'main'}/logo.png`,
-            })
         }
     }, [url]) // oxlint-disable-line react-hooks/exhaustive-deps
 

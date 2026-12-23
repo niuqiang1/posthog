@@ -1,17 +1,18 @@
 import { useValues } from 'kea'
 
+import { LOCAL_PLACEHOLDER_IMAGE } from 'lib/utils/externalAssetPlaceholder'
+
 import { FIELD_IDS } from '../../../scenes/legalDocumentsConstants'
 import { legalDocumentsLogic } from '../../../scenes/legalDocumentsLogic'
 import { Placeholder } from '../../base/Placeholder'
 import { SignatureBlock } from '../../base/SignatureBlock'
 
-const CLOUDINARY_BASE = 'https://res.cloudinary.com/dmukukwp6/image/upload'
 const FAIRYTALE_IMG = {
-    map: `${CLOUDINARY_BASE}/posthog.com/src/images/dpa/map.png`,
-    sword: `${CLOUDINARY_BASE}/posthog.com/src/images/dpa/sword.png`,
-    wizard: `${CLOUDINARY_BASE}/posthog.com/src/images/dpa/wizard.png`,
-    gnomes: `${CLOUDINARY_BASE}/posthog.com/src/images/dpa/gnomes.png`,
-    porridge: `${CLOUDINARY_BASE}/posthog.com/src/images/dpa/porridge.png`,
+    map: LOCAL_PLACEHOLDER_IMAGE,
+    sword: LOCAL_PLACEHOLDER_IMAGE,
+    wizard: LOCAL_PLACEHOLDER_IMAGE,
+    gnomes: LOCAL_PLACEHOLDER_IMAGE,
+    porridge: LOCAL_PLACEHOLDER_IMAGE,
 } as const
 
 export function DPAFairytalePreview(): JSX.Element {

@@ -5,6 +5,7 @@ import { getMissingScopes } from 'lib/integrations/integrationScopes'
 import { IntegrationScopesWarning } from 'lib/integrations/IntegrationScopesWarning'
 import { OAUTH_INTEGRATION_ID_PARAM } from 'lib/integrations/integrationsLogic'
 import { ICONS } from 'lib/integrations/utils'
+import { LOCAL_PLACEHOLDER_IMAGE } from 'lib/utils/externalAssetPlaceholder'
 import { urls } from 'scenes/urls'
 
 import { IntegrationType } from '~/types'
@@ -71,7 +72,7 @@ export const Slack = defineIntegration(
         kind: 'slack',
         name: 'Slack',
         logo: ICONS.slack,
-        banner: 'https://res.cloudinary.com/dmukukwp6/image/upload/slack_app_update_docs_f0c917f70a',
+        banner: LOCAL_PLACEHOLDER_IMAGE,
         subtitle: 'Bring PostHog into Slack — from scheduled reports to an AI agent that ships code',
         description:
             'Tag @PostHog in any Slack thread to draft pull requests, ship code changes, ask data questions, and run SQL — all without leaving Slack. You also get insights, dashboards, and alerts delivered straight to your channels.',

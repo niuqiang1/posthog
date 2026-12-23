@@ -59,6 +59,6 @@ describe('emailDocument', () => {
         const ubuntu = fontOptions(value).filter((font) => font.label === 'Ubuntu')
 
         expect(ubuntu.map((font) => font.value)).toEqual([value])
-        expect(fontUrlFor(value)).toBe('https://fonts.googleapis.com/css?family=Ubuntu:300,400,500,700')
+        expect(fontUrlFor(value)).toBeUndefined()
     })
 })

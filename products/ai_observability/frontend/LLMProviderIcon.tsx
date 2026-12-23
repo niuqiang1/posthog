@@ -4,6 +4,7 @@ import { AnthropicLogo } from 'lib/onboarding/logos/AnthropicLogo'
 import geminiImage from 'lib/onboarding/logos/gemini.svg'
 import { OpenAILogo } from 'lib/onboarding/logos/OpenAILogo'
 import { OpenRouterLogo } from 'lib/onboarding/logos/OpenRouterLogo'
+import { LOCAL_PLACEHOLDER_IMAGE } from 'lib/utils/externalAssetPlaceholder'
 
 import azureImage from 'public/services/azure.png'
 
@@ -11,9 +12,9 @@ import { LLMProvider, LLM_PROVIDER_LABELS } from './settings/llmProviderKeysLogi
 
 const PROVIDER_IMAGES: Partial<Record<LLMProvider, string>> = {
     gemini: geminiImage,
-    together_ai: 'https://res.cloudinary.com/dmukukwp6/image/upload/together_ai_49ac1a57fb.svg',
-    fireworks: 'https://res.cloudinary.com/dmukukwp6/image/upload/fireworks_ai_a3d8a59e96.svg',
-    minimax: 'https://res.cloudinary.com/dmukukwp6/image/upload/minimax_8fc73dbf8b.svg',
+    together_ai: LOCAL_PLACEHOLDER_IMAGE,
+    fireworks: LOCAL_PLACEHOLDER_IMAGE,
+    minimax: LOCAL_PLACEHOLDER_IMAGE,
     azure_openai: azureImage,
 }
 

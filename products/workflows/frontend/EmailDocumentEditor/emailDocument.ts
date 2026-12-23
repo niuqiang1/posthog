@@ -151,8 +151,6 @@ export interface EmailPageStyle {
     backgroundImage: EmailBackgroundImage | null
 }
 
-const GOOGLE_FONTS = 'https://fonts.googleapis.com/css2?display=swap&family='
-
 /** Web fonts fall back to the listed sans-serif or serif in email apps that don't load them, such as Outlook and Gmail. */
 export const EMAIL_FONTS: { label: string; value: string; url?: string }[] = [
     { label: 'System', value: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" },
@@ -161,29 +159,25 @@ export const EMAIL_FONTS: { label: string; value: string; url?: string }[] = [
     { label: 'Tahoma', value: 'Tahoma, Verdana, Segoe, sans-serif' },
     { label: 'Trebuchet MS', value: "'Trebuchet MS', Helvetica, sans-serif" },
     { label: 'Courier New', value: "'Courier New', Courier, monospace" },
-    { label: 'Inter', value: 'Inter, Helvetica, Arial, sans-serif', url: `${GOOGLE_FONTS}Inter:wght@400;600;700` },
-    { label: 'Lato', value: 'Lato, Helvetica, Arial, sans-serif', url: `${GOOGLE_FONTS}Lato:wght@400;700` },
+    { label: 'Inter', value: 'Inter, Helvetica, Arial, sans-serif' },
+    { label: 'Lato', value: 'Lato, Helvetica, Arial, sans-serif' },
     {
         label: 'Montserrat',
         value: 'Montserrat, Helvetica, Arial, sans-serif',
-        url: `${GOOGLE_FONTS}Montserrat:wght@400;600;700`,
     },
     {
         label: 'Open Sans',
         value: "'Open Sans', Helvetica, Arial, sans-serif",
-        url: `${GOOGLE_FONTS}Open+Sans:wght@400;600;700`,
     },
     {
         label: 'Playfair Display',
         value: "'Playfair Display', Georgia, serif",
-        url: `${GOOGLE_FONTS}Playfair+Display:wght@400;700`,
     },
-    { label: 'Roboto', value: 'Roboto, Helvetica, Arial, sans-serif', url: `${GOOGLE_FONTS}Roboto:wght@400;500;700` },
+    { label: 'Roboto', value: 'Roboto, Helvetica, Arial, sans-serif' },
     {
         label: 'Ubuntu',
-        // The value and url the old editor stores, so a converted email and a new pick share one option and one stylesheet.
+        // The value the old editor stores, so a converted email and a new pick share one option.
         value: "'Ubuntu',Tahoma,Verdana,Segoe,sans-serif",
-        url: 'https://fonts.googleapis.com/css?family=Ubuntu:300,400,500,700',
     },
 ]
 

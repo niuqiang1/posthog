@@ -1,21 +1,23 @@
 import { useValues } from 'kea'
 import type { ReactNode } from 'react'
 
+import { LOCAL_TRANSPARENT_IMAGE } from 'lib/utils/externalAssetPlaceholder'
+
 import { themeLogic } from '~/layout/navigation-3000/themeLogic'
 
 const KEYBOARD_GARDEN = {
     light: {
         baseColor: '#eeefe9',
-        texture: 'https://res.cloudinary.com/dmukukwp6/image/upload/keyboard_garden_bg_light_03a349af5c.png',
+        texture: LOCAL_TRANSPARENT_IMAGE,
         textureSize: '100px 100px',
         illustration:
-            'https://res.cloudinary.com/dmukukwp6/image/upload/keyboard_garden_light_opt_compressed_5094746caf.png',
+            LOCAL_TRANSPARENT_IMAGE,
     },
     dark: {
         baseColor: '#1d1f27',
-        texture: 'https://res.cloudinary.com/dmukukwp6/image/upload/keyboard_garden_bg_dark_9ab088797a.png',
+        texture: LOCAL_TRANSPARENT_IMAGE,
         textureSize: '200px 200px',
-        illustration: 'https://res.cloudinary.com/dmukukwp6/image/upload/keyboard_garden_dark_opt_15e213413c.png',
+        illustration: LOCAL_TRANSPARENT_IMAGE,
     },
 }
 

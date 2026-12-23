@@ -1,3 +1,5 @@
+import { LOCAL_PLACEHOLDER_IMAGE } from 'lib/utils/externalAssetPlaceholder'
+
 import { AccessControlLevel, UserBasicType } from '~/types'
 
 import { NotebookType } from '../types'
@@ -317,7 +319,7 @@ export const LOCAL_NOTEBOOK_TEMPLATES: NotebookType[] = [
                         __init: null,
                         children: null,
                         file: null,
-                        src: 'https://us.posthog.com/uploaded_media/018c494d-132b-0000-2004-8861f35c13b5',
+                        src: LOCAL_PLACEHOLDER_IMAGE,
                     },
                 },
                 {
@@ -340,7 +342,7 @@ export const LOCAL_NOTEBOOK_TEMPLATES: NotebookType[] = [
                         nodeId: '421818d3-65c7-4a14-a22e-924e8c4ee04f',
                         __init: null,
                         children: null,
-                        src: 'https://www.youtube.com/embed/2N2cvCmv4us?si=5cFwH3fHX8D-Yh1v',
+                        src: 'about:blank',
                         width: null,
                     },
                 },
@@ -647,7 +649,7 @@ export const LOCAL_NOTEBOOK_TEMPLATES: NotebookType[] = [
                         __init: null,
                         children: null,
                         file: null,
-                        src: 'https://us.posthog.com/uploaded_media/018c496c-d79a-0000-bbc8-fdb0c77ec46f',
+                        src: LOCAL_PLACEHOLDER_IMAGE,
                     },
                 },
                 {
