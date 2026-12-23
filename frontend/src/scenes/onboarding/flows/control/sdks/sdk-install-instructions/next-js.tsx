@@ -196,14 +196,14 @@ export function SDKInstallNextJSInstructions({ hideWizard }: { hideWizard?: bool
                 <>
                     <p>
                         If your Next.js app uses the{' '}
-                        <Link to="https://nextjs.org/docs/app" target="_blank">
+                        <Link to="#" target="_blank">
                             app router
                         </Link>
                         , you can integrate PostHog by creating a <code>providers</code> file in your <code>app</code>{' '}
                         folder. This is because the <code>posthog-js</code> library needs to be initialized on the
                         client-side using the Next.js{' '}
                         <Link
-                            to="https://nextjs.org/docs/getting-started/react-essentials#client-components"
+                            to="#"
                             target="_blank"
                         >
                             <code>'use client'</code> directive
@@ -222,7 +222,7 @@ export function SDKInstallNextJSInstructions({ hideWizard }: { hideWizard?: bool
                 <>
                     <p>
                         If your Next.js app uses the{' '}
-                        <Link to="https://nextjs.org/docs/pages" target="_blank">
+                        <Link to="#" target="_blank">
                             pages router
                         </Link>
                         , you can integrate PostHog at the root of your app.

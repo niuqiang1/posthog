@@ -167,14 +167,14 @@ export function AIObservabilityEvaluationsScene(): JSX.Element {
                             <Button
                                 variant="outline"
                                 render={
-                                    <LinkPrimitive to="https://posthog.com/docs/ai-evals/evaluations" target="_blank" />
+                                    <LinkPrimitive to="#" target="_blank" />
                                 }
                             >
                                 Documentation
                             </Button>
                         ) : (
                             <LemonButton
-                                to="https://posthog.com/docs/ai-evals/evaluations"
+                                to="#"
                                 type="secondary"
                                 targetBlank
                                 size="small"

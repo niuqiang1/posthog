@@ -31,7 +31,7 @@ export function DatasetRetentionNotice(): JSX.Element | null {
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span>{warning}</span>
                     <Link
-                        to="https://posthog.com/docs/ai-evals/datasets#data-retention"
+                        to="#"
                         target="_blank"
                         title="Dataset data retention"
                         data-attr="dataset-retention-docs"

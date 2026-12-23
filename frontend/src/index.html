@@ -56,7 +56,6 @@
             const tags = [
                 '{% if debug %}DEBUG mode{% elif region %}Region: {{ region }}{% else %}Hobby deployment{% endif %}',
                 '{% if debug %}Branch: {{ git_branch|default:"unknown" }}{% else %}Commit: {{ git_rev|default:"unknown" }}{% endif %}',
-                'Join us! https://posthog.com/careers',
             ]
             console.info(
                 `%c %cPostHog %c— %cIn data we trust\n%c${tags.join('%c %c')}`,
@@ -81,7 +80,7 @@
         </script>
         {# translate="no" stops Chrome/Edge page translation swapping React's text nodes for <font> #}
         {# elements, which makes React lose nodes it owns and throw NotFoundError on removeChild / #}
-        {# insertBefore, blanking the scene. See https://github.com/facebook/react/issues/11538 #}
+        {# insertBefore, blanking the scene. See react issue #11538 #}
         <div id="root" translate="no"></div>
     </body>
 </html>

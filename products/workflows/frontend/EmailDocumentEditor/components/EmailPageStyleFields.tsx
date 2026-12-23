@@ -34,7 +34,7 @@ export function EmailPageStyleFields({ editor }: { editor: Editor }): JSX.Elemen
                 <LemonInput
                     size="small"
                     fullWidth
-                    placeholder="https://example.com/background.png"
+                    placeholder=""
                     // The saved value, so a link that isn't complete yet doesn't disappear while it's typed.
                     value={String(editor.state.doc.attrs.page?.backgroundImage?.url ?? '')}
                     onChange={(url) =>

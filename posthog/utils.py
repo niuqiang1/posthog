@@ -699,8 +699,8 @@ def _build_template_context(
     if settings.E2E_TESTING:
         context["e2e_testing"] = True
         context["js_posthog_api_key"] = "phc_ex7Mnvi4DqeB6xSQoXU1UVPzAmUIpiciRKQQXGGTYQO"
-        context["js_posthog_host"] = "https://internal-cf.posthog.com"
-        context["js_posthog_ui_host"] = "https://us.posthog.com"
+        context["js_posthog_host"] = ""
+        context["js_posthog_ui_host"] = ""
 
     elif settings.SELF_CAPTURE:
         # posthog-js uses this token to evaluate PostHog's own gating flags, so it must point at the
@@ -722,7 +722,7 @@ def _build_template_context(
     elif settings.CLOUD_DEPLOYMENT:
         context["js_posthog_api_key"] = POSTHOG_JS_CLOUD_TOKEN
         context["js_posthog_host"] = POSTHOG_JS_CLOUD_HOST
-        context["js_posthog_ui_host"] = "https://us.posthog.com"
+        context["js_posthog_ui_host"] = ""
     # Self-hosted instances do not inject PostHog Cloud telemetry into the page.
 
     context["js_capture_time_to_see_data"] = settings.CAPTURE_TIME_TO_SEE_DATA

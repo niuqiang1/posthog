@@ -50,8 +50,8 @@ import {
 } from './aiObservabilitySelfDrivingLogic'
 import { SelfDrivingSignalSourceToggle } from './SelfDrivingSignalSourceToggle'
 
-const SCOUTS_DOCS_URL = 'https://posthog.com/docs/ai-observability/self-driving'
-const SELF_DRIVING_DOCS_URL = 'https://posthog.com/docs/self-driving'
+const SCOUTS_DOCS_URL = ''
+const SELF_DRIVING_DOCS_URL = ''
 const SIGNALS_DOCS_URL = `${SELF_DRIVING_DOCS_URL}/signals`
 const EVAL_REPORTS_DOCS_URL = `${SCOUTS_DOCS_URL}#eval-reports`
 const ANOMALY_INVESTIGATIONS_DOCS_URL = `${SCOUTS_DOCS_URL}#anomaly-investigations`

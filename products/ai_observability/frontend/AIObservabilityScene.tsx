@@ -481,16 +481,16 @@ function toGenerationRowIds(result: unknown, columns: string[]): GenerationRowId
     return null
 }
 
-const DEFAULT_DOCS_URL = 'https://posthog.com/docs/ai-observability/installation'
+const DEFAULT_DOCS_URL = ''
 const DOCS_URLS_BY_TAB: Record<string, string> = {
-    'self-driving': 'https://posthog.com/docs/self-driving/scouts',
-    traces: 'https://posthog.com/docs/ai-observability/traces',
-    reviews: 'https://posthog.com/docs/ai-observability/trace-reviews',
-    generations: 'https://posthog.com/docs/ai-observability/generations',
-    sessions: 'https://posthog.com/docs/ai-observability/sessions',
-    errors: 'https://posthog.com/docs/ai-observability/errors',
-    tools: 'https://posthog.com/docs/ai-observability/tools',
-    sentiment: 'https://posthog.com/docs/ai-observability/sentiment',
+    'self-driving': '',
+    traces: '',
+    reviews: '',
+    generations: '',
+    sessions: '',
+    errors: '',
+    tools: '',
+    sentiment: '',
 }
 
 const TAB_DESCRIPTIONS: Record<string, string> = {

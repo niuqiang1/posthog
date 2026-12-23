@@ -168,7 +168,7 @@ EMBEDDABLE_PATHS = frozenset({"/render_query", "/exporter"})
 # The cloud hosts a local app signs in against. Keep in sync with `OAUTH_REGIONS` in
 # `frontend/src/lib/utils/oauthClient.ts`, which exchanges the code at the region's `/oauth/token/`
 # and then sends every API call to that host.
-CLOUD_OAUTH_REGION_HOSTS = ("https://us.posthog.com", "https://eu.posthog.com")
+CLOUD_OAUTH_REGION_HOSTS = ()
 
 
 def is_embeddable_document(path: str) -> bool:
@@ -206,11 +206,7 @@ def app_frame_ancestor_sources() -> list[str]:
     A frame the app embeds has these origins in its ancestor chain too, so its own policy must
     admit them.
     """
-    sources = ["https://posthog.com", "https://preview.posthog.com"]
-    if not (settings.DEBUG or settings.TEST) and settings.SITE_URL.endswith(".dev.posthog.dev"):
-        # The posthog.com dev server frames the dev app.
-        sources.append("http://localhost:8001")
-    return sources
+    return []
 
 
 def app_csp_header_name(path: str) -> str:
@@ -219,7 +215,7 @@ def app_csp_header_name(path: str) -> str:
     return "Content-Security-Policy"
 
 
-_WILDCARD_SOURCES = frozenset({"https://*.posthog.com", "https://*.i.posthog.com"})
+_WILDCARD_SOURCES = frozenset()
 # The wildcard app policy and the admin policy report as v=2, through the default endpoint above. Reports
 # tagged v=3 came from a report-only shadow of the narrowed policy, so reusing 3 would mix the two in one query.
 NARROWED_APP_POLICY_REPORT_VERSION = "4"
@@ -351,7 +347,7 @@ class CSPMiddleware:
                 "default-src 'self'",
                 f"style-src 'self' 'unsafe-inline' {admin_bundle_origin}".rstrip(),
                 f"script-src 'self' 'nonce-{nonce}' {admin_bundle_origin}".rstrip(),
-                "font-src data: https://fonts.gstatic.com",
+                "font-src data:",
                 # Without this the directive falls back to `default-src 'self'`, which drops the
                 # `data:` icons Django admin and our own admin pages render, and the `blob:` images
                 # the admin tools build client-side. Neither can execute, and this policy is
@@ -363,8 +359,7 @@ class CSPMiddleware:
                 "object-src 'none'",
                 "frame-ancestors 'none'",
                 "manifest-src 'none'",
-                # used by the error page
-                "frame-src https://posthog.com",
+                "frame-src 'self'",
                 "base-uri 'self'",
             ]
             if admin_bundle_origin and settings.DEBUG:
@@ -394,147 +389,30 @@ class CSPMiddleware:
             # violation of a policy we chose not to apply.
             return response
         else:
-            resource_url = "https://*.posthog.com"
-            # Enforced even where the rest of the policy is report-only, because this directive is
-            # what admits these origins: a frame-ancestors directive makes browsers ignore
-            # X-Frame-Options, which names only our own origin.
-            # `'self'` lets the app show one of its own pages in a frame, such as a PostHog object
-            # cited in a task's Artifacts tab. It stays out of app_frame_ancestor_sources(), because
-            # the canvas sandbox document on the user-content origin shares that list.
             frame_ancestors = f"frame-ancestors 'self' {' '.join(app_frame_ancestor_sources())}"
             bundle_origin = app_bundle_origin()
-            if settings.DEBUG or settings.TEST:
-                # A devbox serves Vite from its Coder host, not localhost, so JS_URL names it.
-                resource_url = " ".join(dict.fromkeys(filter(None, ["http://localhost:8234", bundle_origin])))
-            elif settings.SITE_URL.endswith(".dev.posthog.dev"):
-                resource_url = "https://*.dev.posthog.dev"
-
+            bundle_sources = f" {bundle_origin}" if bundle_origin else ""
             connect_debug_url = " ".join(dev_connect_sources())
             object_storage_source = object_storage_upload_source()
-            # The image exporter renders replay exports in the bare /exporter document, and a frame of
-            # that render calls eval. 'report-sample' puts the first 40 characters of the evaluated
-            # code in each script-src report, which identifies the code behind those reports. A sample
-            # can carry page code to the report endpoint, so no other document asks for one, and that
-            # includes the shared page at /exporter/<token>.
+            connect_sources = " ".join(filter(None, ["'self'", connect_debug_url, object_storage_source]))
             report_sample = " 'report-sample'" if request.path == "/exporter" else ""
-            # Only the auth documents run the WorkOS Radar signals script, which posts to the WorkOS
-            # API from our page. WorkOS serves the script itself, so no other document trusts it.
-            is_radar_document = bool(RADAR_SIGNALS_DOCUMENT_PATHS.fullmatch(request.path))
-            radar_script_src = " https://js.workos.com/radar/" if is_radar_document else ""
-            radar_connect_src = " https://api.workos.com" if is_radar_document else ""
             csp_parts = [
-                # Firefox checks <link rel="modulepreload"> against default-src instead of script-src,
-                # so without the bundle host it refuses the preloads index.html emits for the boot
-                # chain. Every preload href starts with JS_URL, so its origin is the one host needed.
-                # The fetch directives below each set their own sources, so only a load a browser
-                # cannot map to one of them falls back to this list.
-                f"default-src 'self' {bundle_origin}".rstrip(),
-                f"style-src 'self' 'unsafe-inline' {resource_url} https://fonts.googleapis.com",
-                # 'wasm-unsafe-eval' permits WebAssembly compilation and nothing else. It is not
-                # 'unsafe-eval': it does not permit eval() or the Function constructor. Compiling a
-                # module still requires calling WebAssembly.instantiate from JavaScript, so it grants
-                # nothing to an attacker who cannot already run script, and nothing further to one who
-                # can. Session replay decompresses snapshots with snappy-wasm and the HogQL editor
-                # parses with a WebAssembly build, so both break without it.
-                #
-                # Stripe, Turnstile and Unlayer are the scripts we cannot serve ourselves: each vendor
-                # requires the file to load from their own origin, so the flag-font trick of shipping
-                # a copy does not apply. `loadStripe` injects js.stripe.com for the payment entry
-                # modal, the signup captcha loads the Turnstile API, and `react-email-editor` injects
-                # editor.unlayer.com/embed.js for the email templater. `frame-src 'self' https:`
-                # already admits the iframes each one opens, and none produced a connect-src
-                # violation while this policy was report-only, so their API calls run inside those
-                # frames rather than from our page. Unlayer bears that out: embed.js is the only
-                # unlayer URL this policy has ever reported, because the editor itself runs in a
-                # frame that carries its own policy rather than ours.
-                #
-                # Unlayer is pinned to a path rather than the host, because react-email-editor
-                # hardcodes that one URL and we do not pass its `scriptUrl` prop. A source path is
-                # matched against the URL path alone, so the `?2` the library appends does not
-                # defeat it. The cost is that a version bump which moves the file needs this line
-                # updated, or the editor stops loading.
-                f"script-src 'self' 'nonce-{nonce}' 'wasm-unsafe-eval'{report_sample} {resource_url} https://*.i.posthog.com https://js.stripe.com https://challenges.cloudflare.com https://editor.unlayer.com/embed.js{radar_script_src}",
-                # A data: font cannot execute script, and this directive governs font loading only,
-                # so the token widens nothing else. It also carries nothing out: a data: URL makes
-                # no request, which is what the CSS-injection attacks on this directive need. The
-                # `data:` refusal in the worker-src note below is a different case, because a
-                # worker body is code.
-                f"font-src 'self' data: {resource_url} https://app-static.eu.posthog.com https://app-static-prod.posthog.com https://fonts.gstatic.com",
-                # `blob:` grants nothing to an attacker who cannot already run script, because only
-                # script can mint a blob URL, and a worker started from one inherits this policy
-                # rather than escaping it. The ServiceWorker spec rejects `blob:` on its own, so
-                # this cannot register a persistent worker either.
-                #
-                # The reasoning holds only while every blob worker body is a compile-time constant.
-                # `no-dynamic-worker-body` in .semgrep/rules/security checks first-party code for
-                # that. It follows an object URL or a `data:` URL into a worker constructor through
-                # the assignments in one function, so it catches the shapes we write rather than
-                # every possible one.
-                #
-                # posthog-js builds its rrweb recorder worker from a blob, and PixiJS builds two
-                # ImageBitmap workers the same way. Do not add `data:`: the recorder falls back to a
-                # data URL only when blob fails, so allowing blob stops those attempts.
+                f"default-src 'self'{bundle_sources}",
+                "style-src 'self' 'unsafe-inline'" + bundle_sources,
+                f"script-src 'self' 'nonce-{nonce}' 'wasm-unsafe-eval'{report_sample}{bundle_sources}",
+                "font-src 'self' data:" + bundle_sources,
                 "worker-src 'self' blob:",
                 "child-src 'none'",
                 "object-src 'none'",
-                # `'self'` carries the PostHog AI onboarding videos under /static/. Max hands-free
-                # needs the other two: it primes playback with a silent `data:` clip, then plays
-                # the TTS response from a blob URL. None of the three can execute, because
-                # media-src governs <audio> and <video> only.
-                "media-src 'self' data: blob: https://res.cloudinary.com",
-                # `https:` is here for the OAuth authorize page, which renders an application's icon
-                # from a URL its registrant supplied. There is no allowlist that covers those, so
-                # until we serve them ourselves the directive has to accept any host.
-                #
-                # The named origins below are the set we actually load images from, and `https:`
-                # makes them redundant. They stay so that removing `https:` is a one-line change
-                # rather than an archaeology exercise. On cloud, the v=7 report-only policy below
-                # reports each image that only `https:` or the PostHog wildcard admits.
-                #
-                # Do not promote this to an enforced header as-is. An open `img-src` is an
-                # exfiltration channel: an attacker who injects markup but cannot run script still
-                # gets a beacon out through an image URL.
-                # `blob:` is not part of that exfiltration surface: only script already running on
-                # the page can mint a blob URL, and an image cannot execute, so it grants strictly
-                # less than the `worker-src blob:` note below. Image upload previews, replay and the
-                # SQL editor all render blob URLs, so they lose their images without it.
-                f"img-src 'self' data: blob: https: {resource_url} https://posthog.com https://www.gravatar.com https://res.cloudinary.com https://platform.slack-edge.com https://raw.githubusercontent.com",
+                "media-src 'self' data: blob:",
+                "img-src 'self' data: blob:",
                 frame_ancestors,
-                f"connect-src 'self' https://www.posthogstatus.com {resource_url} {connect_debug_url} https://raw.githubusercontent.com/PostHog/terminal-assets/ {object_storage_source}{radar_connect_src}",
-                # https: lets heatmaps frame a customer's site. 'self' is for the replay player
-                # frame, whose document is same-origin: an http origin does not match https:.
-                "frame-src 'self' https:",
+                f"connect-src {connect_sources}",
+                "frame-src 'self'",
                 "manifest-src 'self'",
                 "base-uri 'self'",
-                # form-action has no default-src fallback, so leaving it unset lets an injected
-                # form post anywhere. Every form we serve targets a same-origin path, but Chromium
-                # judges each hop of the redirect chain too, and reports the original action rather
-                # than the hop that failed. Exiting impersonation posts to /logout, which redirects
-                # into /admin/, and AdminOAuth2Middleware sends that on to Google because
-                # restore_original_login() flushes the session holding the admin verification. So
-                # without this origin a staff logout is cancelled with nothing shown to the user.
-                "form-action 'self' https://accounts.google.com",
+                "form-action 'self'",
             ]
-            if not is_cloud() and not settings.DEBUG and not settings.TEST and not settings.SITE_URL.endswith(".dev.posthog.dev"):
-                # Self-hosted deployments must not load resources from external hosts.
-                bundle_sources = f" {bundle_origin}" if bundle_origin else ""
-                csp_parts = [
-                    f"default-src 'self'{bundle_sources}",
-                    "style-src 'self' 'unsafe-inline'" + bundle_sources,
-                    f"script-src 'self' 'nonce-{nonce}' 'wasm-unsafe-eval'{report_sample}{bundle_sources}",
-                    "font-src 'self' data:" + bundle_sources,
-                    "worker-src 'self' blob:",
-                    "child-src 'none'",
-                    "object-src 'none'",
-                    "media-src 'self' data: blob:",
-                    "img-src 'self' data: blob:",
-                    frame_ancestors,
-                    f"connect-src 'self' {object_storage_source}".rstrip(),
-                    "frame-src 'self'",
-                    "manifest-src 'self'",
-                    "base-uri 'self'",
-                    "form-action 'self'",
-                ]
             if is_embeddable_document(request.path):
                 # Customers frame these documents on their own sites, and no list of ancestors can
                 # name every such site. In an enforced policy the directive stops the document from
@@ -546,7 +424,7 @@ class CSPMiddleware:
             # The hosts and the config token below belong to PostHog Cloud, so self-hosted installs, E2E
             # runs and the dev environment keep the wildcards. A load from a PostHog host that is not
             # listed here therefore fails only in production.
-            narrowed = is_cloud() and resource_url == "https://*.posthog.com" and not settings.E2E_TESTING
+            narrowed = False
             shadows: dict[str, list[str]] = {}
             if narrowed:
                 bundle = [bundle_origin] if bundle_origin else []

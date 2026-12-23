@@ -138,7 +138,7 @@ export function QuillSlackChannelPicker({
                                     nativeButton={false}
                                     render={
                                         <LinkPrimitive
-                                            to="https://posthog.com/docs/cdp/destinations/slack"
+                                            to="#"
                                             target="_blank"
                                         />
                                     }

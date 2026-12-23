@@ -21,7 +21,7 @@ function hrefSelector(step: ActionStepForm): string | null {
     if (!step.href) {
         return null
     }
-    // see https://developer.mozilla.org/en-US/docs/Web/CSS/Attribute_selectors#links
+    // see ''
     const matchOperator = {
         // Link whose value is exactly step.href.
         ['exact']: '=',

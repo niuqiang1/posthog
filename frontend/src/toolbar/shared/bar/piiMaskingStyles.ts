@@ -145,7 +145,7 @@ export const getPiiMaskingWarnings = (posthog: PostHog): string[] => {
             typeof posthog.config.session_recording?.blockClass !== 'string'
         ) {
             warnings.push(
-                "The toolbar's PII masking tool doesn't support non-string `session_recording.blockClass`. If you want to use PII masking, please set it to a string, or file a feature request at https://posthog.com/roadmap."
+                "The toolbar's PII masking tool doesn't support non-string `session_recording.blockClass`. If you want to use PII masking, please set it to a string."
             )
         }
         if (
@@ -153,7 +153,7 @@ export const getPiiMaskingWarnings = (posthog: PostHog): string[] => {
             typeof posthog.config.session_recording?.maskTextClass !== 'string'
         ) {
             warnings.push(
-                "The toolbar's PII masking tool doesn't support non-string `session_recording.maskTextClass`. If you want to use PII masking, please set it to a string, or file a feature request at https://posthog.com/roadmap."
+                "The toolbar's PII masking tool doesn't support non-string `session_recording.maskTextClass`. If you want to use PII masking, please set it to a string."
             )
         }
         if (
@@ -161,7 +161,7 @@ export const getPiiMaskingWarnings = (posthog: PostHog): string[] => {
             typeof posthog.config.session_recording?.maskTextSelector !== 'string'
         ) {
             warnings.push(
-                "The toolbar's PII masking tool doesn't support non-string `session_recording.maskTextSelector`. If you want to use PII masking, please set it to a string, or file a feature request at https://posthog.com/roadmap."
+                "The toolbar's PII masking tool doesn't support non-string `session_recording.maskTextSelector`. If you want to use PII masking, please set it to a string."
             )
         }
     }

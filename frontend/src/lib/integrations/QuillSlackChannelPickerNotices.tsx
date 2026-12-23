@@ -64,7 +64,7 @@ export function QuillSlackChannelPickerNotices({
                                 variant="link"
                                 size="inline"
                                 nativeButton={false}
-                                render={<LinkPrimitive to="https://posthog.com/docs/webhooks/slack" target="_blank" />}
+                                render={<LinkPrimitive to="#" target="_blank" />}
                             >
                                 See the docs for more information
                             </Button>

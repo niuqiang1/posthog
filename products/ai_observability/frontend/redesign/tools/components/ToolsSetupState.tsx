@@ -6,7 +6,7 @@ import type { CellLoads } from '../../shared/cellLoads'
 import { SetupState } from '../../shared/components/SetupState'
 import { toolsTableColumns } from './ToolsTableColumns'
 
-const TOOLS_DOCS_URL = 'https://posthog.com/docs/ai-observability/tools'
+const TOOLS_DOCS_URL = ''
 
 export interface ToolsSetupStateProps {
     tracesHref: string

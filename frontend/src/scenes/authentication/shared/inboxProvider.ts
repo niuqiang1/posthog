@@ -7,20 +7,13 @@ type InboxProviderLink = {
     url: (email: string | null) => string
 }
 
-// Searches every folder, spam included. `authuser` picks the account the code went to.
-const GMAIL_RECENT_MAIL_SEARCH = '#search/in%3Aanywhere+newer_than%3A1h'
-
 const INBOX_PROVIDER_LINKS: Record<InboxProvider, InboxProviderLink> = {
-    gmail: {
-        name: 'Gmail',
-        url: (email) =>
-            `https://mail.google.com/mail/${email ? `?authuser=${encodeURIComponent(email)}` : ''}${GMAIL_RECENT_MAIL_SEARCH}`,
-    },
-    outlook: { name: 'Outlook', url: () => 'https://outlook.live.com/mail/0/' },
-    microsoft_365: { name: 'Outlook', url: () => 'https://outlook.office.com/mail/' },
-    yahoo: { name: 'Yahoo Mail', url: () => 'https://mail.yahoo.com/' },
-    icloud: { name: 'iCloud Mail', url: () => 'https://www.icloud.com/mail/' },
-    proton: { name: 'Proton Mail', url: () => 'https://mail.proton.me/u/0/inbox' },
+    gmail: { name: 'Gmail', url: () => '' },
+    outlook: { name: 'Outlook', url: () => '' },
+    microsoft_365: { name: 'Outlook', url: () => '' },
+    yahoo: { name: 'Yahoo Mail', url: () => '' },
+    icloud: { name: 'iCloud Mail', url: () => '' },
+    proton: { name: 'Proton Mail', url: () => '' },
 }
 
 export function parseInboxProvider(value: unknown): InboxProvider | null {

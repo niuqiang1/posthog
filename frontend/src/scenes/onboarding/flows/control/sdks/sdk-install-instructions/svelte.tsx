@@ -57,7 +57,7 @@ export function SDKInstallSvelteJSInstructions({ hideWizard }: { hideWizard?: bo
             <h3>Initialize</h3>
             <p>
                 If you haven't created a root{' '}
-                <Link to="https://kit.svelte.dev/docs/routing#layout" target="_blank">
+                <Link to="#" target="_blank">
                     layout
                 </Link>{' '}
                 already, create a new file called <code>+layout.js</code> in your <code>src/routes</code> folder. In

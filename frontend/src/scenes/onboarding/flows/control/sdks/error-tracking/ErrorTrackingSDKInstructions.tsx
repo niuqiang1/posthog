@@ -45,7 +45,7 @@ const PYTHON_SNIPPETS = {
 }
 
 export const ErrorTrackingSDKDocsLinkOverrides: SDKDocsLinkOverrides = {
-    [SDKKey.CONVEX]: 'https://posthog.com/docs/libraries/convex',
+    [SDKKey.CONVEX]: '',
 }
 
 const ErrorTrackingReactRouterInstructionsWrapper = withOnboardingDocsWrapper({

@@ -2110,8 +2110,8 @@ CLOUD_REGION_TO_TEAM_ID = {
     "US": 2,
 }
 CLOUD_REGION_TO_URL = {
-    "EU": "https://eu.posthog.com",
-    "US": "https://us.posthog.com",
+    "EU": "",
+    "US": "",
 }
 
 

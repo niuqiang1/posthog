@@ -586,9 +586,7 @@ if get_from_env("POSTHOG_REPLAY_VISION_REDIS_HOST", ""):
 
 if not REDIS_URL:
     raise ImproperlyConfigured(
-        "Env var REDIS_URL or POSTHOG_REDIS_HOST is absolutely required to run this software.\n"
-        "If upgrading from PostHog 1.0.10 or earlier, see here: "
-        "https://posthog.com/docs/deployment/upgrading-posthog#upgrading-from-before-1011"
+        "Env var REDIS_URL or POSTHOG_REDIS_HOST is absolutely required to run this software."
     )
 
 # Socket timeouts for the central Redis clients (posthog/redis.py). The connect timeout is kept

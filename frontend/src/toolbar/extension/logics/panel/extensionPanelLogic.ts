@@ -31,7 +31,7 @@ import {
     openableAuthorizedUrls,
 } from './extensionPanelState'
 
-const DEFAULT_UI_HOST = 'https://us.posthog.com'
+const DEFAULT_UI_HOST = 'http://localhost:8000'
 
 // The project setting's default, used until the project loads.
 const DEFAULT_DATA_ATTRIBUTES = ['data-attr']

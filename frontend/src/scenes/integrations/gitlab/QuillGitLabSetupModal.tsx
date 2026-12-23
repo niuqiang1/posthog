@@ -55,7 +55,7 @@ export function QuillGitLabSetupModal({
                                         <Input
                                             id={id}
                                             type="text"
-                                            placeholder="https://gitlab.com"
+                                            placeholder=""
                                             value={value ?? ''}
                                             onChange={(event) => onChange(event.target.value)}
                                         />
@@ -83,7 +83,7 @@ export function QuillGitLabSetupModal({
                                                 nativeButton={false}
                                                 render={
                                                     <LinkPrimitive
-                                                        to="https://docs.gitlab.com/user/project/working_with_projects/#find-the-project-id"
+                                                        to="#"
                                                         target="_blank"
                                                     />
                                                 }
@@ -115,7 +115,7 @@ export function QuillGitLabSetupModal({
                                                 nativeButton={false}
                                                 render={
                                                     <LinkPrimitive
-                                                        to="https://docs.gitlab.com/user/project/settings/project_access_tokens"
+                                                        to="#"
                                                         target="_blank"
                                                     />
                                                 }

@@ -101,11 +101,11 @@ export function EvaluationLevelDiagram({ level }: { level: EvaluationTarget }): 
             </div>
             <span className="text-xs text-secondary">
                 Learn about{' '}
-                <Link to="https://posthog.com/docs/ai-observability/traces" target="_blank">
+                <Link to="#" target="_blank">
                     traces
                 </Link>{' '}
                 and{' '}
-                <Link to="https://posthog.com/docs/ai-observability/sessions" target="_blank">
+                <Link to="#" target="_blank">
                     sessions
                 </Link>
                 .

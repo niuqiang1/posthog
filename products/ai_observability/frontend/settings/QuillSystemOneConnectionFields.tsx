@@ -26,7 +26,7 @@ export function QuillSystemOneConnectionFields({
                     value={baseUrl}
                     onChange={(event) => onBaseUrlChange(event.target.value)}
                     disabled={loading}
-                    placeholder="https://decisions.example.com/v1"
+                    placeholder=""
                     data-attr="system-one-base-url"
                     aria-invalid={!!baseUrlError || undefined}
                 />

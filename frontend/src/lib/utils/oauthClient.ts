@@ -20,14 +20,14 @@ export const OAUTH_REGIONS: Record<Region.US | Region.EU, OAuthRegionConfig> = {
         key: Region.US,
         label: 'US Cloud',
         flag: '🇺🇸',
-        host: 'https://us.posthog.com',
+        host: '',
         clientId: '47rGkjTTMRvkbfU1sdSXsqOGLyJBlbMneRkFKhmO',
     },
     [Region.EU]: {
         key: Region.EU,
         label: 'EU Cloud',
         flag: '🇪🇺',
-        host: 'https://eu.posthog.com',
+        host: '',
         clientId: 'VCRpJggenuNKqALWy2Um35S4mHbUcIPPg5hiA03K',
     },
 }

@@ -55,7 +55,7 @@ export function ClustersWaitingForData({ onDocs }: { onDocs: () => void }): JSX.
                     <LemonButton
                         type="tertiary"
                         icon={<IconBook />}
-                        to="https://posthog.com/docs/ai-observability/clusters"
+                        to="#"
                         targetBlank
                         onClick={onDocs}
                         data-attr="product-empty-state-docs"

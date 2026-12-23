@@ -5,7 +5,6 @@ import { useState } from 'react'
 import { IconCheckCircle } from '@posthog/icons'
 import { LemonLabel, LemonModal, LemonSelect, LemonSelectOptions } from '@posthog/lemon-ui'
 
-import { CLOUD_HOSTNAMES } from 'lib/constants'
 import { preflightLogic } from 'lib/logic/preflightLogic'
 import { countryCodeToFlag } from 'lib/utils/country'
 import { pendingOAuthConnectionLogic } from 'scenes/authentication/shared/pendingOAuthConnectionLogic'
@@ -101,7 +100,7 @@ export function RegionField(): JSX.Element | null {
         }
         if (preflight?.cloud) {
             const { pathname, search, hash } = router.values.currentLocation
-            window.location.href = `https://${CLOUD_HOSTNAMES[region]}${pathname}${search}${hash}`
+            window.location.href = `${pathname}${search}${hash}`
             return
         }
         setDevRegion(region)

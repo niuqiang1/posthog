@@ -144,7 +144,7 @@ export function QuillAddKeyDialog({
                                         id={`${id}-azure-endpoint`}
                                         value={azureEndpoint}
                                         onChange={(event) => onAzureEndpointChange(event.target.value)}
-                                        placeholder="https://my-resource.openai.azure.com/"
+                                        placeholder=""
                                         aria-invalid={endpointInvalid || undefined}
                                     />
                                     {endpointInvalid ? (
@@ -191,7 +191,7 @@ export function QuillAddKeyDialog({
                                     id={`${id}-base-url`}
                                     value={baseUrl}
                                     onChange={(event) => onBaseUrlChange(event.target.value)}
-                                    placeholder="https://api.example.com/v1"
+                                    placeholder=""
                                     aria-invalid={endpointInvalid || undefined}
                                 />
                                 {endpointInvalid ? (

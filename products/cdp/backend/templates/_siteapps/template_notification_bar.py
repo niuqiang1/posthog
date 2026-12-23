@@ -100,7 +100,7 @@ function createShadowRoot(style) {
             "key": "notification",
             "label": "HTML to show in the notification bar",
             "type": "string",
-            "default": "🚀 <strong>Product 2.0!</strong> is out! <a href='https://google.com'>Click here</a> to learn more.",
+            "default": "🚀 <strong>Product 2.0!</strong> is out!",
             "required": True,
         },
         {

@@ -75,7 +75,7 @@ export const GoogleCloudServiceAccountSetupModal = (
                                 name="projectId"
                                 label="Project ID"
                                 help={
-                                    <Link target="_blank" to="https://support.google.com/googleapi/answer/7014113">
+                                    <Link target="_blank" to="#">
                                         {' '}
                                         How do I find my Google Cloud Project ID?{' '}
                                     </Link>

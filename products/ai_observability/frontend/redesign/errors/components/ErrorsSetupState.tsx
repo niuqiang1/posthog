@@ -7,7 +7,7 @@ import { SetupState } from '../../shared/components/SetupState'
 import type { FirstSeen } from '../../shared/firstSeen'
 import { errorsTableColumns } from './ErrorsTableColumns'
 
-const ERRORS_DOCS_URL = 'https://posthog.com/docs/ai-observability/errors'
+const ERRORS_DOCS_URL = ''
 
 export interface ErrorsSetupStateProps {
     tracesHref: string

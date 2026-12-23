@@ -76,7 +76,7 @@ export function SDKInstallAstroInstructions({ hideWizard }: { hideWizard?: boole
             <p>
                 In this file, add your PostHog web snippet. Be sure to include the <code>is:inline</code> directive{' '}
                 <Link
-                    to="https://docs.astro.build/en/guides/client-side-scripts/#opting-out-of-processing"
+                    to="#"
                     target="_blank"
                 >
                     to prevent Astro from processing it

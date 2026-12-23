@@ -81,7 +81,7 @@ export function LLMASessionFeedbackDisplay({ sessionId }: LLMASessionFeedbackDis
                     {sessionSupportTickets.map((ticket: { ticketId: string }, index: number) => (
                         <Link
                             key={`ticket-${index}`}
-                            to={`https://posthoghelp.zendesk.com/agent/tickets/${ticket.ticketId}`}
+                            to={''}
                             target="_blank"
                             className="flex"
                         >

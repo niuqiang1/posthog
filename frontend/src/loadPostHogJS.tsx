@@ -216,7 +216,7 @@ export function loadPostHogJS(): void {
                             visibilityTrigger: 'is_visible' | 'went_invisible' | 'went_visible'
                         ): void => {
                             // this is deprecated and not available in all browsers,
-                            // but the supposed standard at https://developer.mozilla.org/en-US/docs/Web/API/Performance/measureUserAgentSpecificMemory
+                            // but the supposed standard at ''
                             // isn't available in Chrome even so 🤷
                             const memory = (window.performance as any).memory
                             if (memory && memory.usedJSHeapSize) {

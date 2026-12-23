@@ -19,10 +19,10 @@ from posthog.cloud_utils import is_cloud, is_hobby
 from posthog.utils import get_instance_region
 
 PH_US_API_KEY = "sTMFPsFhdP1Ssg"
-PH_US_HOST = "https://us.i.posthog.com"
+PH_US_HOST = ""
 
 PH_EU_API_KEY = "phc_dZ4GK1LRjhB97XozMSkEwPXx7OVANaJEwLErkY1phUF"
-PH_EU_HOST = "https://eu.i.posthog.com"
+PH_EU_HOST = ""
 
 # A `sync_mode` client sends, and retries, in the calling thread. One retry recovers a send whose
 # connection dropped, and the short timeout keeps both tries under the SDK's default wait for one.

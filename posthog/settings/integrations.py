@@ -31,14 +31,14 @@ INTERCOM_APP_CLIENT_SECRET = get_from_env("INTERCOM_APP_CLIENT_SECRET", "")
 # keep the app importable and the OAuth auth method dormant until the client is provisioned.
 RESEND_APP_CLIENT_ID = get_from_env("RESEND_APP_CLIENT_ID", "")
 RESEND_APP_CLIENT_SECRET = get_from_env("RESEND_APP_CLIENT_SECRET", "")
-MESSAGING_RESEND_API_URL = get_from_env("MESSAGING_RESEND_API_URL", "https://api.resend.com")
-MESSAGING_POSTMARK_API_URL = get_from_env("MESSAGING_POSTMARK_API_URL", "https://api.postmarkapp.com")
-MESSAGING_SENDGRID_API_URL = get_from_env("MESSAGING_SENDGRID_API_URL", "https://api.sendgrid.com")
-MESSAGING_SENDGRID_EU_API_URL = get_from_env("MESSAGING_SENDGRID_EU_API_URL", "https://api.eu.sendgrid.com")
-MESSAGING_MAILGUN_US_API_URL = get_from_env("MESSAGING_MAILGUN_US_API_URL", "https://api.mailgun.net")
-MESSAGING_MAILGUN_EU_API_URL = get_from_env("MESSAGING_MAILGUN_EU_API_URL", "https://api.eu.mailgun.net")
+MESSAGING_RESEND_API_URL = get_from_env("MESSAGING_RESEND_API_URL", "")
+MESSAGING_POSTMARK_API_URL = get_from_env("MESSAGING_POSTMARK_API_URL", "")
+MESSAGING_SENDGRID_API_URL = get_from_env("MESSAGING_SENDGRID_API_URL", "")
+MESSAGING_SENDGRID_EU_API_URL = get_from_env("MESSAGING_SENDGRID_EU_API_URL", "")
+MESSAGING_MAILGUN_US_API_URL = get_from_env("MESSAGING_MAILGUN_US_API_URL", "")
+MESSAGING_MAILGUN_EU_API_URL = get_from_env("MESSAGING_MAILGUN_EU_API_URL", "")
 # `{dc}` is the data center from the end of the customer's key, such as us21.
-MESSAGING_MAILCHIMP_API_URL = get_from_env("MESSAGING_MAILCHIMP_API_URL", "https://{dc}.api.mailchimp.com")
+MESSAGING_MAILCHIMP_API_URL = get_from_env("MESSAGING_MAILCHIMP_API_URL", "")
 
 # Apple Ads service provider OAuth. Apple issues no static client secret: the client secret is an
 # ES256 JWT this app signs per token request with the private key whose public half was registered
@@ -241,7 +241,7 @@ CLOUDFLARE_TURNSTILE_SITE_KEY = get_from_env("CLOUDFLARE_TURNSTILE_SITE_KEY", ""
 # PandaDoc (for legal documents: BAA/DPA). One template per document variant.
 # Each call needs the matching template id, so we keep them as separate env vars —
 # rotating one (e.g., when Legal updates the DPA copy) doesn't touch the others.
-PANDADOC_API_BASE_URL = get_from_env("PANDADOC_API_BASE_URL", "https://api.pandadoc.com")
+PANDADOC_API_BASE_URL = get_from_env("PANDADOC_API_BASE_URL", "")
 PANDADOC_API_KEY = get_from_env("PANDADOC_API_KEY", "")
 PANDADOC_WEBHOOK_SECRET = get_from_env("PANDADOC_WEBHOOK_SECRET", "")
 PANDADOC_BAA_TEMPLATE_ID = get_from_env("PANDADOC_BAA_TEMPLATE_ID", "")
@@ -249,7 +249,7 @@ PANDADOC_DPA_TEMPLATE_ID = get_from_env("PANDADOC_DPA_TEMPLATE_ID", "")
 
 # Unlayer (server-side email design → HTML rendering for message templates)
 UNLAYER_API_KEY = get_from_env("UNLAYER_API_KEY", "")
-UNLAYER_API_BASE_URL = get_from_env("UNLAYER_API_BASE_URL", "https://api.unlayer.com")
+UNLAYER_API_BASE_URL = get_from_env("UNLAYER_API_BASE_URL", "")
 
 # Outbound budget for one Browserless fleet, shared by every caller pointed at it. Browserless
 # meters concurrent sessions, and a session is held for the whole page load, so these count
@@ -307,6 +307,6 @@ POSTHOG_CONNECT_OAUTH_CLIENT_ID_DEV = get_from_env("POSTHOG_CONNECT_OAUTH_CLIENT
 POSTHOG_CONNECT_OAUTH_CLIENT_SECRET_DEV = get_from_env("POSTHOG_CONNECT_OAUTH_CLIENT_SECRET_DEV", "")
 # Public base URL of each target cell's OAuth server. DEV points at the local instance so the flow
 # is exercisable end to end against a single dev stack; override via env for a custom dev host.
-POSTHOG_CONNECT_BASE_URL_US = get_from_env("POSTHOG_CONNECT_BASE_URL_US", "https://us.posthog.com")
-POSTHOG_CONNECT_BASE_URL_EU = get_from_env("POSTHOG_CONNECT_BASE_URL_EU", "https://eu.posthog.com")
+POSTHOG_CONNECT_BASE_URL_US = get_from_env("POSTHOG_CONNECT_BASE_URL_US", "")
+POSTHOG_CONNECT_BASE_URL_EU = get_from_env("POSTHOG_CONNECT_BASE_URL_EU", "")
 POSTHOG_CONNECT_BASE_URL_DEV = get_from_env("POSTHOG_CONNECT_BASE_URL_DEV", "http://localhost:8000")

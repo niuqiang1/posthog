@@ -299,7 +299,7 @@ export function AddKeyModal(): JSX.Element {
                             <LemonInput
                                 value={azureEndpoint}
                                 onChange={setAzureEndpoint}
-                                placeholder="https://my-resource.openai.azure.com/"
+                                placeholder=""
                                 className="mt-1"
                                 fullWidth
                                 status={endpointErrorField === 'endpoint' ? 'danger' : undefined}
@@ -348,7 +348,7 @@ export function AddKeyModal(): JSX.Element {
                         <LemonInput
                             value={baseUrl}
                             onChange={handleEndpointChange(setBaseUrl)}
-                            placeholder="https://api.example.com/v1"
+                            placeholder=""
                             className="mt-1"
                             fullWidth
                             status={endpointErrorField === 'endpoint' ? 'danger' : undefined}

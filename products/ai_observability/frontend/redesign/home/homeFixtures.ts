@@ -20,7 +20,7 @@ import {
 import { makeTraceListItem } from '../traces/testFixtures'
 
 const DAYS = 7
-const DOCS_URL = 'https://posthog.com/docs/ai-observability'
+const DOCS_URL = ''
 
 function trend(base: number, step: number): number[] {
     return Array.from({ length: DAYS }, (_, index) => base + step * index + (index % 2) * step)
@@ -176,7 +176,7 @@ export const TILE_LINKS: Partial<Record<TraceMetricKeyApi, string>> = {
     [TraceMetricKeyApi.ErrorRate]: '/ai-observability/errors',
 }
 
-const CHECKLIST_DOCS_URL = 'https://posthog.com/docs/ai-observability/installation'
+const CHECKLIST_DOCS_URL = ''
 
 function check(
     key: AIObservabilityInstrumentationCheckEnumApi,
@@ -205,7 +205,7 @@ export const CHECKLIST_ALL_OK: InstrumentationChecklistApi = {
 
 export const CHECKLIST_WARNING: InstrumentationChecklistApi = {
     window_days: 30,
-    agent_prompt: 'Add a session id to every generation. Docs: https://posthog.com/docs/ai-observability/installation',
+    agent_prompt: 'Add a session id to every generation.',
     passing: 3,
     total: 4,
     checks: [

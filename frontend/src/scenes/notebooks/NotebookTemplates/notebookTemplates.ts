@@ -694,7 +694,7 @@ export const LOCAL_NOTEBOOK_TEMPLATES: NotebookType[] = [
                                 {
                                     type: 'link',
                                     attrs: {
-                                        href: 'https://github.com/PostHog/posthog/issues/15680 ',
+                                        href: '',
                                     },
                                 },
                                 {
@@ -730,7 +730,7 @@ export const LOCAL_NOTEBOOK_TEMPLATES: NotebookType[] = [
                                 {
                                     type: 'link',
                                     attrs: {
-                                        href: 'https://posthog.com/blog/posthog-as-a-dev-tool',
+                                        href: '',
                                     },
                                 },
                                 {

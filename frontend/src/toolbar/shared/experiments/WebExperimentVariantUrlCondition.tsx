@@ -42,7 +42,7 @@ export function WebExperimentVariantUrlCondition({ variant }: WebExperimentVaria
                     className="flex-1 min-w-40"
                     value={url}
                     onChange={(newUrl) => setVariantUrlCondition(variant, newUrl, urlMatchType)}
-                    placeholder="https://example.com/pricing"
+                    placeholder=""
                     data-attr="web-experiment-variant-url"
                 />
             </div>

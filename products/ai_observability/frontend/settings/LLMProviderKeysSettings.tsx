@@ -361,7 +361,7 @@ function EditKeyModal({
                             label="Azure endpoint"
                             value={azureEndpoint}
                             onChange={withFieldErrorCleared('azure_endpoint', setAzureEndpoint)}
-                            placeholder="https://my-resource.openai.azure.com/"
+                            placeholder=""
                             error={azureEndpointError}
                         />
                         <TextField
@@ -387,7 +387,7 @@ function EditKeyModal({
                         label="Base URL"
                         value={baseUrl}
                         onChange={withFieldErrorCleared('base_url', handleEndpointChange(setBaseUrl))}
-                        placeholder="https://api.example.com/v1"
+                        placeholder=""
                         error={baseUrlError}
                     />
                 )}

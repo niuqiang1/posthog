@@ -156,7 +156,7 @@ export function QuillEditKeyDialog({
                                     label="Azure endpoint"
                                     value={azureEndpoint}
                                     onChange={onAzureEndpointChange}
-                                    placeholder="https://my-resource.openai.azure.com/"
+                                    placeholder=""
                                     error={azureEndpointError}
                                 />
                                 <QuillTextField
@@ -182,7 +182,7 @@ export function QuillEditKeyDialog({
                                 label="Base URL"
                                 value={baseUrl}
                                 onChange={onBaseUrlChange}
-                                placeholder="https://api.example.com/v1"
+                                placeholder=""
                                 error={baseUrlError}
                             />
                         )}

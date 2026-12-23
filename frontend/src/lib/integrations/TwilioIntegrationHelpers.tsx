@@ -91,7 +91,7 @@ export function TwilioPhoneNumberPicker({
                 emptyStateComponent={
                     <p className="text-secondary italic p-1">
                         No phone numbers found. Make sure your Twilio account has phone numbers configured.{' '}
-                        <Link to="https://posthog.com/docs/cdp/destinations/twilio" target="_blank">
+                        <Link to="#" target="_blank">
                             See the docs for more information.
                         </Link>
                     </p>

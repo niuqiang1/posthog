@@ -66,7 +66,7 @@ export function QuillSlackIntegration({
                                     variant="link"
                                     size="inline"
                                     nativeButton={false}
-                                    render={<LinkPrimitive to="https://api.slack.com/apps" target="_blank" />}
+                                    render={<LinkPrimitive to="#" target="_blank" />}
                                 >
                                     Slack Apps
                                 </Button>

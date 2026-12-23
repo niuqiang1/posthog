@@ -6,7 +6,7 @@
 
 export type NormalizedStatus = 'operational' | 'degraded_performance' | 'partial_outage' | 'major_outage'
 
-export const STATUS_PAGE_BASE = 'https://www.posthogstatus.com'
+export const STATUS_PAGE_BASE = ''
 
 export const DEFAULT_STATUS: NormalizedStatus = 'operational'
 

@@ -60,8 +60,7 @@ export function MapComponent({ center, markers, className }: MapProps): JSX.Elem
                     protomaps: {
                         type: 'vector',
                         url: PMTILES_URL,
-                        attribution:
-                            '<a href="https://protomaps.com">Protomaps</a> © <a href="https://openstreetmap.org">OpenStreetMap</a>',
+                        attribution: 'Protomaps © OpenStreetMap',
                     },
                 },
                 layers: layers('protomaps', isDarkModeOn ? DARK : LIGHT),

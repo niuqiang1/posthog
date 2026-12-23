@@ -93,8 +93,8 @@ SCIM_SERVICE_PROVIDER = {
             "type": "oauthbearertoken",
             "name": "OAuth Bearer Token",
             "description": "Authentication scheme using the OAuth Bearer Token Standard",
-            "specUri": "https://www.rfc-editor.org/rfc/rfc6750.txt",
-            "documentationUri": "https://posthog.com/docs/settings/scim",
+            "specUri": "",
+            "documentationUri": "",
         }
     ],
     "GROUP_MODEL": "products.access_control.backend.models.role.Role",
@@ -121,12 +121,7 @@ DISABLE_MMDB: bool = get_from_env(
     "DISABLE_MMDB", TEST, type_cast=str_to_bool
 )  # plugin server setting disabling GeoIP feature
 PLUGINS_PREINSTALLED_URLS: list[str] = (
-    os.getenv(
-        "PLUGINS_PREINSTALLED_URLS",
-        "https://www.npmjs.com/package/@posthog/geoip-plugin",
-    ).split(",")
-    if not DISABLE_MMDB
-    else []
+    [url for url in os.getenv("PLUGINS_PREINSTALLED_URLS", "").split(",") if url] if not DISABLE_MMDB else []
 )
 
 # Tokens used when installing plugins, for example to get the latest commit SHA or to download private repositories.

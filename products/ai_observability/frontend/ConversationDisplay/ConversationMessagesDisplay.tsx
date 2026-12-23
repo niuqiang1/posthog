@@ -292,7 +292,7 @@ export function ConversationMessagesDisplay({
                                     <div className="mt-1 text-xs" data-attr="ai-empty-output-explanation">
                                         {emptyOutputExplanation}{' '}
                                         <Link
-                                            to="https://posthog.com/docs/ai-observability/troubleshooting#why-does-my-generation-show-no-output"
+                                            to="#"
                                             target="_blank"
                                         >
                                             Learn more

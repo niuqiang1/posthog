@@ -227,7 +227,7 @@ export function EmailImagePickerModal({
                             >
                                 <LemonInput
                                     className="flex-1"
-                                    placeholder="https://example.com/image.png"
+                                    placeholder=""
                                     value={url}
                                     onChange={setUrl}
                                     autoFocus

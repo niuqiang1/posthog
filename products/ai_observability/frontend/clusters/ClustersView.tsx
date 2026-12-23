@@ -151,7 +151,7 @@ export function ClustersView(): JSX.Element {
                                 <span>Drag to zoom · Double-click to reset</span>
                                 <Tooltip
                                     title="Each dot is an item. Similar items sit near each other. Hover a cluster row to highlight its dots, or click a dot to open its conversation."
-                                    docLink="https://posthog.com/docs/ai-observability/clusters"
+                                    docLink=""
                                 >
                                     <span
                                         className="inline-flex items-center gap-1"

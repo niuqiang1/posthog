@@ -1,5 +1,4 @@
 import { SSO_PROVIDER_NAMES } from 'lib/constants'
-import { Link } from 'lib/lemon-ui/Link'
 
 import { SSOProvider } from '~/types'
 
@@ -7,25 +6,10 @@ import { SSOProvider } from '~/types'
 export const ERROR_MESSAGES: Record<string, string | JSX.Element> = {
     no_new_organizations:
         'Your email address is not associated with an account. Please ask your administrator for an invite.',
-    invalid_sso_provider: (
-        <>
-            The SSO provider you specified is invalid. Visit{' '}
-            <Link to="https://posthog.com/sso" target="_blank">
-                https://posthog.com/sso
-            </Link>{' '}
-            for details.
-        </>
-    ),
-    improperly_configured_sso: (
-        <>
-            Cannot login with SSO provider because the provider is not configured, or your instance does not have the
-            required license. Please visit{' '}
-            <Link to="https://posthog.com/sso" target="_blank">
-                https://posthog.com/sso
-            </Link>{' '}
-            for details.
-        </>
-    ),
+    invalid_sso_provider:
+        'The SSO provider you specified is invalid. Please check your SSO configuration.',
+    improperly_configured_sso:
+        'Cannot login with SSO provider because the provider is not configured, or your instance does not have the required license.',
     sso_verification_email_failed:
         "We couldn't send a verification email. Try again later, or contact your administrator if this keeps happening.",
     jit_not_enabled:

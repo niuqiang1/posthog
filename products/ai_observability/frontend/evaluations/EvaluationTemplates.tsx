@@ -188,7 +188,7 @@ export function EvaluationTemplatesEmptyState(): JSX.Element {
     return (
         <TemplatePicker
             title="Create your first evaluation"
-            learnMoreUrl="https://posthog.com/docs/ai-evals/evaluations"
+            learnMoreUrl=""
         />
     )
 }

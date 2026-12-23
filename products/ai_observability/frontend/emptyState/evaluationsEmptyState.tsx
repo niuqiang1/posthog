@@ -34,7 +34,7 @@ export const evaluationsEmptyState: SceneProductEmptyState = {
         // Owns the primary-action slot so the shared fallback button doesn't come back; the quick start below is the only CTA.
         PrimaryAction: () => null,
         SetupActions: EvaluationQuickStart,
-        docsUrl: 'https://posthog.com/docs/ai-evals/evaluations',
+        docsUrl: '',
         skippable: false,
         previewLabel: 'Example: how your evaluations will score',
         Preview: EvaluationsPreview,

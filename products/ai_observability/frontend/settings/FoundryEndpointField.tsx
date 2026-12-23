@@ -36,7 +36,7 @@ export function FoundryEndpointField({
             <LemonInput
                 value={value}
                 onChange={onChange}
-                placeholder="https://my-resource.services.ai.azure.com/"
+                placeholder=""
                 className="mt-1"
                 fullWidth
                 status={errorMessage ? 'danger' : undefined}

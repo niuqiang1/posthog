@@ -940,7 +940,7 @@ function ToolsButton({ promptId }: { promptId: string }): JSX.Element {
                         <div className="text-xs text-muted">
                             A JSON array of tool definitions following the{' '}
                             <Link
-                                to="https://developers.openai.com/api/docs/guides/function-calling"
+                                to="#"
                                 target="_blank"
                                 className="text-xs"
                             >

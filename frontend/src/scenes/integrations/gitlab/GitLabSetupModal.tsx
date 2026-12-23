@@ -40,7 +40,7 @@ export const GitLabSetupModal = (props: GitLabSetupModalLogicProps): JSX.Element
             <Form logic={gitlabSetupModalLogic} props={props} formKey="gitlabIntegration">
                 <div className="gap-4 flex flex-col">
                     <LemonField name="hostname" label="Hostname">
-                        <LemonInput type="text" placeholder="https://gitlab.com" />
+                        <LemonInput type="text" placeholder="" />
                     </LemonField>
                     <LemonField
                         name="projectId"
@@ -48,7 +48,7 @@ export const GitLabSetupModal = (props: GitLabSetupModalLogicProps): JSX.Element
                         help={
                             <Link
                                 target="_blank"
-                                to="https://docs.gitlab.com/user/project/working_with_projects/#find-the-project-id"
+                                to="#"
                             >
                                 Find your Project ID
                             </Link>
@@ -64,7 +64,7 @@ export const GitLabSetupModal = (props: GitLabSetupModalLogicProps): JSX.Element
                                 Learn how to{' '}
                                 <Link
                                     target="_blank"
-                                    to="https://docs.gitlab.com/user/project/settings/project_access_tokens"
+                                    to="#"
                                 >
                                     create a project access token
                                 </Link>

@@ -24,7 +24,7 @@ export function QuillFoundryEndpointField({
                 id={id}
                 value={value}
                 onChange={(event) => onChange(event.target.value)}
-                placeholder="https://my-resource.services.ai.azure.com/"
+                placeholder=""
                 aria-invalid={!!errorMessage || undefined}
             />
             {errorMessage ? (

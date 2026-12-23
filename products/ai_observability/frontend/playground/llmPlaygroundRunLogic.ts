@@ -91,7 +91,7 @@ export function appendToolCallChunk(state: AggregatedToolCall[], toolCall: ToolC
 /** Neutralize markdown syntax in a value we did not author.
  *
  * A result card renders its text with `LemonMarkdown`, images included, so a model id taken from
- * an ingested `$ai_model` property would otherwise turn `![x](https://…)` into a live request off
+ * an ingested `$ai_model` property would otherwise turn `![x]('')` into a live request off
  * an analyst's browser. CommonMark treats a backslash before any ASCII punctuation as a literal,
  * so escaping the whole punctuation range covers link, image, and emphasis syntax at once.
  */

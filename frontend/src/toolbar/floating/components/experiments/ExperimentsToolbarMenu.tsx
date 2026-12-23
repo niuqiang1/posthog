@@ -52,7 +52,7 @@ const ExperimentsListToolbarMenu = (): JSX.Element => {
                                 <Link
                                     target="_blank"
                                     targetBlankIcon
-                                    to="https://posthog.com/docs/experiments/no-code-web-experiments"
+                                    to="#"
                                 >
                                     Learn more
                                 </Link>

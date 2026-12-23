@@ -40,7 +40,7 @@ export interface ShellLocation {
     scope: ShellScopeId | null
 }
 
-const DOCS_URL = 'https://posthog.com/docs/ai-observability'
+const DOCS_URL = ''
 const DEFAULT_DOCS_URL = `${DOCS_URL}/installation`
 
 const SESSIONS: ShellScope = {

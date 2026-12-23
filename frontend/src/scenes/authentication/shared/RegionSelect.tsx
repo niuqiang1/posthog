@@ -6,7 +6,6 @@ import { useState } from 'react'
 import { IconCheckCircle } from '@posthog/icons'
 import { LemonModal, LemonSelect, LemonTag } from '@posthog/lemon-ui'
 
-import { CLOUD_HOSTNAMES } from 'lib/constants'
 import { LemonField } from 'lib/lemon-ui/LemonField'
 import { preflightLogic } from 'lib/logic/preflightLogic'
 import { oauthLogic } from 'lib/oauth/oauthLogic'
@@ -117,8 +116,7 @@ export default function RegionSelect(): JSX.Element | null {
                             return
                         }
                         const { pathname, search, hash } = router.values.currentLocation
-                        const newUrl = `https://${CLOUD_HOSTNAMES[region]}${pathname}${search}${hash}`
-                        window.location.href = newUrl
+                        window.location.href = `${pathname}${search}${hash}`
                     }}
                     value={preflight?.region}
                     options={[

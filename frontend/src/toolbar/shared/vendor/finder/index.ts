@@ -1,4 +1,4 @@
-// Vendored from @medv/finder@4.0.2 — https://github.com/antonmedv/finder
+// Vendored from @medv/finder@4.0.2 — ''
 // Ported in place (TypeScript, no formatting reflow) so we can carry a fix that
 // is still unmerged upstream.
 //

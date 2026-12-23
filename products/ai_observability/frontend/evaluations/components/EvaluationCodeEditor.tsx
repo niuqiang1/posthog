@@ -303,7 +303,7 @@ export function EvaluationCodeEditor(): JSX.Element {
                             <div>
                                 <div className="flex items-center justify-between mb-2">
                                     <h4 className="text-sm font-semibold m-0">Available globals</h4>
-                                    <Link to="https://posthog.com/docs/hog" target="_blank" className="text-sm">
+                                    <Link to="#" target="_blank" className="text-sm">
                                         Hog language reference <IconExternal className="inline text-xs" />
                                     </Link>
                                 </div>

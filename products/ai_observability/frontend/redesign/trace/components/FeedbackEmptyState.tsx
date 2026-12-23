@@ -2,7 +2,7 @@ import { Link } from '@posthog/lemon-ui'
 
 import { urls } from 'scenes/urls'
 
-const FEEDBACK_DOCS_URL = 'https://posthog.com/docs/ai-observability/collect-user-feedback'
+const FEEDBACK_DOCS_URL = ''
 
 export function FeedbackEmptyState(): JSX.Element {
     return (

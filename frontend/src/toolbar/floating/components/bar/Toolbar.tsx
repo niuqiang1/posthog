@@ -20,7 +20,6 @@ import {
     IconLock,
     IconNight,
     IconPieChart,
-    IconQuestion,
     IconSearch,
     IconStethoscope,
     IconToggle,
@@ -102,8 +101,6 @@ const WebVitalsToolbarMenu = lazy(() =>
         default: m.WebVitalsToolbarMenu,
     }))
 )
-
-const HELP_URL = 'https://posthog.com/docs/toolbar?utm_medium=in-product&utm_campaign=toolbar-help-button'
 
 const HEATMAP_GATE_TITLES: Record<ToolbarFeatureGateStatus, string | undefined> = {
     available: undefined,
@@ -342,13 +339,6 @@ function MoreMenu(): JSX.Element {
                             piiWarning
                         ),
                         postHogDebugInfoMenuItem(posthog, loadingSurveys, surveysCount),
-                        {
-                            icon: <IconQuestion />,
-                            label: 'Help',
-                            onClick: () => {
-                                window.open(HELP_URL, '_blank')?.focus()
-                            },
-                        },
                         isAuthenticated ? { icon: <IconLeave />, label: 'Sign out', onClick: logout } : undefined,
                         { icon: <IconX />, label: 'Close toolbar', onClick: startGracefulExit },
                     ].filter(Boolean) as LemonMenuItems

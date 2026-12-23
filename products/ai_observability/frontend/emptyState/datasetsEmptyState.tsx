@@ -46,7 +46,7 @@ export const datasetsEmptyState: SceneProductEmptyState = {
             },
             dataAttr: 'create-dataset-button',
         },
-        docsUrl: 'https://posthog.com/docs/ai-evals/datasets',
+        docsUrl: '',
         skippable: false,
         previewLabel: 'Example: how your datasets will look',
         Preview: DatasetsPreview,

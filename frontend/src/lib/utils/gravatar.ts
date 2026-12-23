@@ -1,6 +1,6 @@
 import { LOCAL_PLACEHOLDER_IMAGE } from 'lib/utils/externalAssetPlaceholder'
 
-export const GRAVATAR_MANAGE_URL = 'https://gravatar.com/profile/avatars'
+export const GRAVATAR_MANAGE_URL = ''
 
 // Gravatar is an external service; return a local avatar so no request leaves the instance.
 export function gravatarUrl(_identifier: string, _refreshKey?: number): string {

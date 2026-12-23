@@ -36,7 +36,7 @@ const SNIPPETS = {
 }
 
 export const SessionReplaySDKDocsLinkOverrides: SDKDocsLinkOverrides = {
-    [SDKKey.UNITY]: 'https://posthog.com/docs/session-replay/installation/unity',
+    [SDKKey.UNITY]: '',
 }
 
 // JS Web SDKs

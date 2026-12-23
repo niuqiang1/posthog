@@ -5,7 +5,7 @@ import { ExtensionDebugInfo } from './ExtensionDebugInfo'
 import { ExtensionPiiMasking } from './ExtensionPiiMasking'
 import { ExtensionScreenshotForEvent } from './ExtensionScreenshotForEvent'
 
-const TOOLBAR_DOCS_URL = 'https://posthog.com/docs/toolbar?utm_medium=in-product&utm_campaign=toolbar-extension-help'
+const TOOLBAR_DOCS_URL = ''
 
 export function ExtensionMoreMenu(): JSX.Element {
     return (

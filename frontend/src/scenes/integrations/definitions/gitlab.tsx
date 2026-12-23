@@ -16,7 +16,7 @@ export const GitLab = defineIntegration(
             'Link existing GitLab issues to PostHog',
             'Keep engineering work connected to product signals',
         ],
-        docsUrl: 'https://posthog.com/docs/error-tracking/integrations',
+        docsUrl: '',
     },
     GitLabIntegration
 )

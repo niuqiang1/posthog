@@ -18,7 +18,7 @@ import { SLACK_INTEGRATION_SCOPES } from '~/types'
 import { QuillSlackIntegration } from './QuillSlackIntegration'
 import { useSlackRequiredScopes } from './slackScopes'
 
-// Modified version of https://app.slack.com/app-settings/TSS5W8YQZ/A03KWE2FJJ2/app-manifest to match current instance.
+// Modified version of '' to match current instance.
 const getSlackAppManifest = (): any => ({
     display_information: {
         name: 'PostHog',
@@ -139,7 +139,7 @@ export function SlackIntegration({
                                         <li>Copy the below Slack App Template</li>
                                         <li>
                                             Go to{' '}
-                                            <Link to="https://api.slack.com/apps" target="_blank">
+                                            <Link to="#" target="_blank">
                                                 Slack Apps
                                             </Link>
                                         </li>

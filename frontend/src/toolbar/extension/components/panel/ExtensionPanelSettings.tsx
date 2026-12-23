@@ -13,18 +13,22 @@ import { canonicalizeUiHost } from '~/toolbar/shared/toolbarConfigLogic'
 
 import { extensionPanelLogic } from '../../logics/panel/extensionPanelLogic'
 
-const CLOUD_HOSTS = ['https://us.posthog.com', 'https://eu.posthog.com']
 const CUSTOM_HOST = 'custom'
 
 export function ExtensionPanelSettings(): JSX.Element {
     const { uiHost, user, projectSwitchFailed, settingsExpanded } = useValues(extensionPanelLogic)
     const { setUiHost, switchProject, setSettingsExpanded } = useActions(extensionPanelLogic)
     const settingsId = useId()
-    const isCloudHost = CLOUD_HOSTS.includes(uiHost)
     const [editingCustomHost, setEditingCustomHost] = useState(false)
-    const [customHost, setCustomHost] = useState(isCloudHost ? '' : uiHost)
+    const [customHost, setCustomHost] = useState(uiHost)
     const canonicalCustomHost = canonicalizeUiHost(customHost)
-    const host = new URL(uiHost).host
+    const host = (() => {
+        try {
+            return new URL(uiHost).host
+        } catch {
+            return uiHost
+        }
+    })()
 
     return (
         <div className="mt-auto flex flex-col gap-2 border-t pt-2">
@@ -69,7 +73,7 @@ export function ExtensionPanelSettings(): JSX.Element {
                     <LemonSelect
                         size="small"
                         fullWidth
-                        value={editingCustomHost || !isCloudHost ? CUSTOM_HOST : uiHost}
+                        value={CUSTOM_HOST}
                         onChange={(value) => {
                             setEditingCustomHost(value === CUSTOM_HOST)
                             if (value !== CUSTOM_HOST) {
@@ -77,9 +81,7 @@ export function ExtensionPanelSettings(): JSX.Element {
                             }
                         }}
                         options={[
-                            { value: 'https://us.posthog.com', label: 'PostHog Cloud US' },
-                            { value: 'https://eu.posthog.com', label: 'PostHog Cloud EU' },
-                            { value: CUSTOM_HOST, label: isCloudHost ? 'Self-hosted' : new URL(uiHost).host },
+                            { value: CUSTOM_HOST, label: host || 'Self-hosted' },
                         ]}
                         data-attr="toolbar-extension-host"
                     />

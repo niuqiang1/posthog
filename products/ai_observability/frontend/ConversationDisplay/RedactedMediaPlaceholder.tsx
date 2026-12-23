@@ -3,7 +3,7 @@ import { Link } from 'lib/lemon-ui/Link'
 
 import type { RedactedMediaKind } from '../mediaSource'
 
-const LARGE_EVENTS_DOCS_URL = 'https://posthog.com/docs/ai-observability/large-events'
+const LARGE_EVENTS_DOCS_URL = ''
 
 const KIND_LABELS: Record<RedactedMediaKind, string> = {
     image: 'Image',

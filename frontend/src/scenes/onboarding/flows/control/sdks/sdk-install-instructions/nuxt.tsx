@@ -66,7 +66,7 @@ export function SDKInstallNuxtJSInstructions(): JSX.Element {
         <>
             <p>
                 The below guide is for Nuxt v3.0 and above. For Nuxt v2.16 and below, see our{' '}
-                <Link to="https://posthog.com/docs/libraries/nuxt-js#nuxt-v216-and-below">Nuxt docs</Link>
+                <Link to="#">Nuxt docs</Link>
             </p>
             <h3>Install posthog-js using your package manager</h3>
             <JSInstallSnippet />
@@ -79,7 +79,7 @@ export function SDKInstallNuxtJSInstructions(): JSX.Element {
             <h3>Create a plugin</h3>
             <p>
                 Create a new plugin by creating a new file <code>posthog.client.js</code> in your{' '}
-                <Link to="https://nuxt.com/docs/guide/directory-structure/plugins" target="_blank">
+                <Link to="#" target="_blank">
                     plugins directory
                 </Link>
                 :

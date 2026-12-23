@@ -46,7 +46,7 @@ const scorersEmptyState: ProductEmptyStateConfig = {
                 <LemonButton
                     type="tertiary"
                     icon={<IconBook />}
-                    to="https://posthog.com/docs/ai-evals/offline-evals"
+                    to="#"
                     targetBlank
                     data-attr="llma-scorers-offline-docs"
                 >
@@ -55,7 +55,7 @@ const scorersEmptyState: ProductEmptyStateConfig = {
                 <LemonButton
                     type="tertiary"
                     icon={<IconBook />}
-                    to="https://posthog.com/docs/ai-observability/trace-reviews"
+                    to="#"
                     targetBlank
                     data-attr="llma-scorers-review-docs"
                 >

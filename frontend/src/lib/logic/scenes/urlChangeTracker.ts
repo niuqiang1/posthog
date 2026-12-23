@@ -9,7 +9,7 @@ import posthog from 'posthog-js'
  * suggesting serialization issues that create infinite loops in the URL sync cycle.
  *
  * Owner: team-analytics
- * Context: https://github.com/PostHog/posthog/pull/49891
+ * Context: ''
  *
  * Two detectors share this module:
  * - `trackUrlChange` sees writes that go through `trackedActionToUrl`, keyed per logic.

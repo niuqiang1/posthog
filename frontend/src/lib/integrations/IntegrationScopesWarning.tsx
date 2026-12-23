@@ -56,7 +56,7 @@ export function IntegrationScopesWarning({
                                         size="inline"
                                         nativeButton={false}
                                         render={
-                                            <LinkPrimitive to="https://developers.hubspot.com/beta-docs/guides/apps/authentication/scopes" />
+                                            <LinkPrimitive to="#" />
                                         }
                                     >
                                         this page
@@ -98,7 +98,7 @@ export function IntegrationScopesWarning({
                 {integration.kind === 'hubspot' ? (
                     <span>
                         Note that some features may not be available on your current HubSpot plan. Check out{' '}
-                        <Link to="https://developers.hubspot.com/beta-docs/guides/apps/authentication/scopes">
+                        <Link to="#">
                             this page
                         </Link>{' '}
                         for more details.

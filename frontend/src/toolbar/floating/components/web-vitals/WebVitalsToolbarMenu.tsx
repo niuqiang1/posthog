@@ -30,7 +30,7 @@ export const WebVitalsToolbarMenu = (): JSX.Element => {
                     <Link to={toolbarAppUrl(urls.webAnalyticsWebVitals())} target="_blank">
                         View all metrics
                     </Link>
-                    <Link to="https://posthog.com/docs/web-analytics/web-vitals" target="_blank">
+                    <Link to="#" target="_blank">
                         View web vitals docs
                     </Link>
                 </div>

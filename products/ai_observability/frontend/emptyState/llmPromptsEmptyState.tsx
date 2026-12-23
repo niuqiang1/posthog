@@ -38,7 +38,7 @@ export const llmPromptsEmptyState: SceneProductEmptyState = {
             dataAttr: 'new-prompt-button',
         },
         skippable: false,
-        docsUrl: 'https://posthog.com/docs/prompt-management',
+        docsUrl: '',
         previewLabel: 'Your prompts, once created',
         Preview: LLMPromptPreview,
     },

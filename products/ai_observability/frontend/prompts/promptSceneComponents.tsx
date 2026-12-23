@@ -664,7 +664,7 @@ export function PromptCodeSnippets({ prompt }: { prompt: LLMPrompt }): JSX.Eleme
                 <LemonButton
                     type="secondary"
                     size="small"
-                    to="https://posthog.com/docs/prompt-management"
+                    to="#"
                     targetBlank
                     data-attr="llma-prompt-snippet-docs-link"
                 >

@@ -290,7 +290,7 @@ export const toolbarConfigLogic = kea<toolbarConfigLogicType>([
         // Candidates are run through canonicalizeApiHost which rejects
         // non-http(s) schemes and userinfo URLs (blocks `javascript:` reaching
         // a <link href>), while preserving the URL path so reverse-proxy
-        // deployments like `https://proxy/ingest` keep working.
+        // deployments like `''` keep working.
         //
         // apiHostResolution carries the same value plus a `source` label so
         // telemetry can distinguish "fell back to origin because nothing was
@@ -589,7 +589,7 @@ export function isPostHogCloudHost(uiHost: string): boolean {
  *
  * Rejects:
  * - non-http(s) schemes (javascript:, data:, blob:, //protocol-relative, etc.)
- * - URLs with userinfo like `https://us.posthog.com@evil.com` — these display
+ * - URLs with userinfo like `''` — these display
  *   misleadingly in confirmation dialogs where a hurried user may skim for "us.posthog.com"
  *
  * Using `.origin` ensures stored-vs-current comparisons are normalization-insensitive
@@ -616,7 +616,7 @@ export function canonicalizeUiHost(candidate: string | undefined | null): string
 /**
  * Sanitize an apiHost candidate. Like canonicalizeUiHost, but preserves the URL
  * path so reverse-proxy deployments keep working, whether configured absolutely
- * (`https://proxy/ingest`) or as a relative path (`/ingest`, resolved against the
+ * (`''`) or as a relative path (`/ingest`, resolved against the
  * current origin). apiHost is concatenated with `/static/toolbar.css` and
  * `/i/v1/logs`, so the path prefix must survive. Query and fragment are dropped.
  */

@@ -53,8 +53,7 @@ export function UiHostConfigModal({ visible, onClose }: UiHostConfigModalProps):
 })`}
                 </pre>
                 <p className="UiHostConfigModal__hint">
-                    Replace <code>{'<ph_app_host>'}</code> with the PostHog app URL for your region:{' '}
-                    <code>https://us.posthog.com</code> (US) or <code>https://eu.posthog.com</code> (EU).
+                    Replace <code>{'<ph_app_host>'}</code> with your PostHog app URL.
                 </p>
             </div>
         </div>,

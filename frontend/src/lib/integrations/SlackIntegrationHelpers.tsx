@@ -403,7 +403,7 @@ function SlackChannelPickerNotices({
                                 ? 'The PostHog Slack app is not in every selected channel. '
                                 : 'The PostHog Slack app is not in this channel. '}
                             Invite it with <code>/invite @PostHog</code> in Slack, then check again.{' '}
-                            <Link to="https://posthog.com/docs/webhooks/slack" target="_blank">
+                            <Link to="#" target="_blank">
                                 See the docs for more information
                             </Link>
                         </span>
@@ -688,7 +688,7 @@ export function SlackChannelPicker(props: SlackChannelPickerProps): JSX.Element 
                     // and spill past the modal edge.
                     <p className="text-secondary italic p-1 max-w-sm">
                         No channels found. Make sure the PostHog Slack App is installed in the channel.{' '}
-                        <Link to="https://posthog.com/docs/cdp/destinations/slack" target="_blank">
+                        <Link to="#" target="_blank">
                             See the docs for more information.
                         </Link>
                     </p>

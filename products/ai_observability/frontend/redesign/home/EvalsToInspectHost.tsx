@@ -35,7 +35,7 @@ export function EvalsToInspectHost(): JSX.Element {
             onRetry={loadEvalsToInspect}
             viewAllHref={viewAllHref}
             createHref={urls.aiObservabilityEvaluationTemplates()}
-            docsUrl="https://posthog.com/docs/ai-evals/evaluations"
+            docsUrl=""
             rowHref={rowHref}
             {...EVALS_PAGE_PIECES}
         />

@@ -95,7 +95,7 @@ export function EmailSelectionToolbar({
                                 size="small"
                                 className="flex-1"
                                 autoFocus
-                                placeholder="https://example.com"
+                                placeholder=""
                                 value={href}
                                 onChange={setHref}
                                 status={invalidLink ? 'danger' : 'default'}

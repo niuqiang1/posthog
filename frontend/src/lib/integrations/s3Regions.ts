@@ -31,7 +31,7 @@ export const S3_REGION_OPTIONS: { value: string; label: string }[] = [
     { value: 'me-south-1', label: 'Middle East (Bahrain)' },
     { value: 'me-central-1', label: 'Middle East (Riyadh)' },
     { value: 'sa-east-1', label: 'South America (São Paulo)' },
-    // Google Cloud Storage (via the S3-compatible XML API). https://docs.cloud.google.com/storage/docs/locations
+    // Google Cloud Storage (via the S3-compatible XML API). ''
     { value: 'northamerica-northeast1', label: 'GCP — Montréal (northamerica-northeast1)' },
     { value: 'northamerica-northeast2', label: 'GCP — Toronto (northamerica-northeast2)' },
     { value: 'northamerica-south1', label: 'GCP — Querétaro (northamerica-south1)' },

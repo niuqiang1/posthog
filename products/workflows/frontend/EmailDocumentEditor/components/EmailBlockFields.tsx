@@ -80,7 +80,7 @@ export function EmailBlockFields({ editor }: { editor: Editor }): JSX.Element | 
                         <LemonInput
                             size="small"
                             fullWidth
-                            placeholder="https://example.com"
+                            placeholder=""
                             value={node.attrs.href}
                             onChange={(href) => setBlockAttribute(editor, pos, 'href', href)}
                             data-attr="email-editor-button-link"
@@ -257,7 +257,7 @@ export function EmailBlockFields({ editor }: { editor: Editor }): JSX.Element | 
                             size="small"
                             fullWidth
                             value={node.attrs.href}
-                            placeholder="https://example.com"
+                            placeholder=""
                             onChange={(href) => setBlockAttribute(editor, pos, 'href', href)}
                             data-attr="email-editor-image-link"
                             status={node.attrs.href && !safeEmailLink(node.attrs.href) ? 'danger' : 'default'}

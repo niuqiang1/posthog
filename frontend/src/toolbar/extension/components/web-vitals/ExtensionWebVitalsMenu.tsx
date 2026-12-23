@@ -12,7 +12,7 @@ import { extensionPageToolbarConnectionLogic } from '../../logics/panel/extensio
 import { extensionPanelLogic } from '../../logics/panel/extensionPanelLogic'
 import { ExtensionToolLoading } from '../panel/ExtensionToolLoading'
 
-const WEB_VITALS_DOCS_URL = 'https://posthog.com/docs/web-analytics/web-vitals'
+const WEB_VITALS_DOCS_URL = ''
 
 export function ExtensionWebVitalsMenu(): JSX.Element {
     const { webVitals } = useValues(extensionPageToolbarConnectionLogic)

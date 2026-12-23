@@ -28,7 +28,7 @@ const offlineExperimentsEmptyState: ProductEmptyStateConfig = {
     },
     primaryAction: {
         label: 'Run your first experiment',
-        to: 'https://posthog.com/docs/ai-evals/offline-evals',
+        to: '',
         dataAttr: 'offline-experiments-get-started',
     },
     SetupActions: function ScorerSetupAction(): JSX.Element {
@@ -43,7 +43,7 @@ const offlineExperimentsEmptyState: ProductEmptyStateConfig = {
             </LemonButton>
         )
     },
-    docsUrl: 'https://posthog.com/docs/ai-evals/offline-evals',
+    docsUrl: '',
     skippable: false,
     previewLabel: 'Example: compare prompts, models, and scores',
     Preview: OfflineExperimentsPreview,

@@ -130,7 +130,7 @@ export const gitlabSetupModalLogic = kea<gitlabSetupModalLogicType>([
     forms(({ props, actions, values }) => ({
         gitlabIntegration: {
             defaults: {
-                hostname: 'https://gitlab.com',
+                hostname: '',
                 projectId: '',
                 projectAccessToken: '',
             },

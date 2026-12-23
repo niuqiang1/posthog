@@ -93,7 +93,7 @@ export function EmailMenuFields({
                                 size="small"
                                 fullWidth
                                 value={item.url}
-                                placeholder="https://example.com"
+                                placeholder=""
                                 aria-label={`Link ${index + 1} address`}
                                 status={broken ? 'danger' : 'default'}
                                 onChange={(url) => update(index, { url })}

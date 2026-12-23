@@ -38,7 +38,7 @@ export function SystemOneConnectionFields(): JSX.Element {
                     value={systemOneBaseUrl}
                     onChange={setSystemOneBaseUrl}
                     disabled={providerKeysLoading}
-                    placeholder="https://decisions.example.com/v1"
+                    placeholder=""
                     data-attr="system-one-base-url"
                     fullWidth
                     status={baseUrlError ? 'danger' : undefined}

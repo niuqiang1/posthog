@@ -331,7 +331,7 @@ export function starterEmailDoc(): JSONContent {
             { type: 'paragraph', content: [{ type: 'text', text: 'Hello from PostHog!' }] },
             {
                 type: 'emailButton',
-                attrs: { href: 'https://posthog.com/' },
+                attrs: { href: '' },
                 content: [{ type: 'text', text: 'Learn more' }],
             },
         ],

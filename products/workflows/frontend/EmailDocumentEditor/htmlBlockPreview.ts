@@ -28,7 +28,7 @@ function previewSources(html: string, appOrigin: string): string {
         }
         // A trailing dot names the same host, so `us.posthog.com.` still reaches PostHog.
         const hostname = url.hostname.replace(/\.+$/, '')
-        // Only a plain host name, since a value like `https://%2a` could otherwise reach the policy as a wildcard.
+        // Only a plain host name, since a value like `''` could otherwise reach the policy as a wildcard.
         if (
             /^[a-z0-9-]+(?:\.[a-z0-9-]+)*$/.test(hostname) &&
             hostname !== appSite &&
