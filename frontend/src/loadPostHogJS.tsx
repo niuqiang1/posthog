@@ -123,15 +123,33 @@ function loadFeatureFlagsForPage(): void {
     posthog.reloadFeatureFlags()
 }
 
+function isExternalPostHogHost(host: string | undefined): boolean {
+    if (!host) {
+        return false
+    }
+    try {
+        return new URL(host, window.location.origin).origin !== window.location.origin
+    } catch {
+        return false
+    }
+}
+
+function usesInjectedCloudTelemetry(): boolean {
+    if (!window.JS_POSTHOG_API_KEY) {
+        return false
+    }
+    return !(isHobbyDeployment() && isExternalPostHogHost(window.JS_POSTHOG_HOST))
+}
+
 export function loadPostHogJS(): void {
     const incomingHandoff = consumeMobileHandoff()
     removeMobileHandoff?.()
     removeMobileHandoff = undefined
-    if (window.JS_POSTHOG_API_KEY) {
+    if (usesInjectedCloudTelemetry()) {
         posthog.init(window.JS_POSTHOG_API_KEY, {
             opt_out_useragent_filter: window.location.hostname === 'localhost', // we ARE a bot when running in localhost, so we need to enable this opt-out
             api_host: window.JS_POSTHOG_HOST,
-            ui_host: window.JS_POSTHOG_UI_HOST,
+            ui_host: isHobbyDeployment() ? undefined : window.JS_POSTHOG_UI_HOST,
             defaults: 'latest',
             disable_capture_url_hashes: false,
             // Cookie reconciliation breaks the anonymous flag handoff and group persistence in this startup flow.

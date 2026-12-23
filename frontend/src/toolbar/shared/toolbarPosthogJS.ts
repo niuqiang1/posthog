@@ -4,12 +4,24 @@ import { useEffect, useState } from 'react'
 import { FeatureFlagKey } from 'lib/constants'
 
 const runningOnPosthog = !!window.POSTHOG_APP_CONTEXT
+const isSelfHosted = window.POSTHOG_APP_CONTEXT?.run_mode === 'HOBBY'
+const isExternalHost = (host: string | undefined): boolean => {
+    if (!host) {
+        return false
+    }
+    try {
+        return new URL(host, window.location.origin).origin !== window.location.origin
+    } catch {
+        return false
+    }
+}
+const useInjectedConfig = !(isSelfHosted && isExternalHost(window.JS_POSTHOG_HOST))
 const pagePosthogConfig = (window as any).posthog?.config
 const apiKey = runningOnPosthog
-    ? window.JS_POSTHOG_API_KEY || 'phc_self_hosted_disabled'
+    ? (useInjectedConfig && window.JS_POSTHOG_API_KEY) || 'phc_self_hosted_disabled'
     : pagePosthogConfig?.token || 'phc_self_hosted_disabled'
 const apiHost = runningOnPosthog
-    ? window.JS_POSTHOG_HOST || window.location.origin
+    ? (useInjectedConfig && window.JS_POSTHOG_HOST) || window.location.origin
     : pagePosthogConfig?.api_host || window.location.origin
 // Manifest V3 forbids remote code in an extension, and the browser stores reject it.
 const runningInBrowserExtension = !!(globalThis as { chrome?: { runtime?: { id?: string } } }).chrome?.runtime?.id

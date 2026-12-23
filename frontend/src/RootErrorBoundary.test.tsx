@@ -36,6 +36,7 @@ describe('RootErrorBoundary', () => {
         consoleErrorSpy.mockRestore()
         delete window.JS_POSTHOG_API_KEY
         delete window.JS_POSTHOG_HOST
+        delete window.POSTHOG_APP_CONTEXT
         cleanup()
     })
 
@@ -93,6 +94,19 @@ describe('RootErrorBoundary', () => {
 
     it('does not report when capture is opted out', () => {
         delete window.JS_POSTHOG_API_KEY
+
+        render(
+            <RootErrorBoundary>
+                <ThrowRenderError />
+            </RootErrorBoundary>
+        )
+
+        expect(screen.getByRole('alert')).toBeInTheDocument()
+        expect(sendBeacon).not.toHaveBeenCalled()
+    })
+
+    it('ignores cloud capture config injected by an older self-hosted backend', () => {
+        window.POSTHOG_APP_CONTEXT = { run_mode: 'HOBBY' } as any
 
         render(
             <RootErrorBoundary>

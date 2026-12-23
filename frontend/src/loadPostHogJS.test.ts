@@ -190,6 +190,38 @@ describe('loadPostHogJS', () => {
         })
     })
 
+    describe('self-hosted telemetry', () => {
+        const original = {
+            key: window.JS_POSTHOG_API_KEY,
+            host: window.JS_POSTHOG_HOST,
+            context: window.POSTHOG_APP_CONTEXT,
+        }
+
+        afterEach(() => {
+            window.JS_POSTHOG_API_KEY = original.key
+            window.JS_POSTHOG_HOST = original.host
+            window.POSTHOG_APP_CONTEXT = original.context
+        })
+
+        it('ignores cloud bootstrap injected by an older self-hosted backend', () => {
+            window.JS_POSTHOG_API_KEY = 'phc_cloud'
+            window.JS_POSTHOG_HOST = 'https://internal-cf.posthog.com'
+            window.POSTHOG_APP_CONTEXT = { run_mode: 'HOBBY' } as AppContext
+            jest.mocked(posthog.init).mockClear()
+
+            loadPostHogJS()
+
+            expect(posthog.init).toHaveBeenCalledWith(
+                'fake_token',
+                expect.objectContaining({
+                    api_host: window.location.origin,
+                    advanced_disable_flags: true,
+                    opt_out_capturing_by_default: true,
+                })
+            )
+        })
+    })
+
     function initConfigFor(context: Partial<AppContext> | undefined, selfCapture: boolean): Partial<PostHogConfig> {
         const original = {
             key: window.JS_POSTHOG_API_KEY,

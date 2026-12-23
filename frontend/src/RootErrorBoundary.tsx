@@ -15,6 +15,13 @@ function reportBootFailure(error: unknown): void {
             return // capture is opted out for this instance
         }
         const host = window.JS_POSTHOG_HOST || window.location.origin
+        if (window.POSTHOG_APP_CONTEXT?.run_mode === 'HOBBY') {
+            try {
+                if (new URL(host, window.location.origin).origin !== window.location.origin) {
+                    return
+                }
+            } catch {}
+        }
         let distinctId: string | undefined
         try {
             // posthog-js persistence — absent on a first visit or under cookie-only persistence
