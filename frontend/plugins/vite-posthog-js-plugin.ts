@@ -22,7 +22,7 @@ function copyFile(from: string, to: string): void {
 }
 
 function copyPostHogJsFiles(): void {
-    const nodeModulesPostHogJs = resolve('.', 'node_modules/posthog-js/dist')
+    const localPostHogJs = resolve('.', 'vendor/posthog-js/dist')
     const distDir = resolve('.', 'dist')
 
     // Ensure dist directory exists
@@ -30,67 +30,21 @@ function copyPostHogJsFiles(): void {
         mkdirSync(distDir, { recursive: true })
     }
 
-    // Copy specific files (matching frontend/bin/copy-posthog-js)
-    const filesToCopy = [
-        'array.js',
-        'array.js.map',
-        'array.full.js',
-        'array.full.js.map',
-        'array.full.es5.js',
-        'array.full.es5.js.map',
-        'surveys.js',
-        'surveys.js.map',
-        'logs.js',
-        'logs.js.map',
-        'exception-autocapture.js',
-        'exception-autocapture.js.map',
-        'web-vitals.js',
-        'web-vitals.js.map',
-        'web-vitals-with-attribution.js',
-        'web-vitals-with-attribution.js.map',
-        'tracing-headers.js',
-        'tracing-headers.js.map',
-        'dead-clicks-autocapture.js',
-        'dead-clicks-autocapture.js.map',
-        'customizations.full.js',
-        'customizations.full.js.map',
-    ]
-
-    filesToCopy.forEach((file) => {
-        const from = join(nodeModulesPostHogJs, file)
-        const to = join(distDir, file)
-        copyFile(from, to)
-    })
-
-    // Copy integration files (e.g., *integration.js*)
+    // Copy the local SDK artifacts matching frontend/bin/copy-posthog-js
     try {
-        const files = readdirSync(nodeModulesPostHogJs)
+        const files = readdirSync(localPostHogJs)
         files.forEach((file: string) => {
-            if (file.includes('integration') && (file.endsWith('.js') || file.endsWith('.js.map'))) {
-                const from = join(nodeModulesPostHogJs, file)
+            if (file.endsWith('.js') || file.endsWith('.js.map')) {
+                const from = join(localPostHogJs, file)
                 const to = join(distDir, file)
                 copyFile(from, to)
             }
         })
     } catch (error) {
-        console.warn(`❌ Could not copy integration files:`, error)
+        console.warn(`❌ Could not copy local posthog-js files:`, error)
     }
 
-    // Copy recorder files (e.g., *recorder*.js*)
-    try {
-        const files = readdirSync(nodeModulesPostHogJs)
-        files.forEach((file: string) => {
-            if (file.includes('recorder') && (file.endsWith('.js') || file.endsWith('.js.map'))) {
-                const from = join(nodeModulesPostHogJs, file)
-                const to = join(distDir, file)
-                copyFile(from, to)
-            }
-        })
-    } catch (error) {
-        console.warn(`❌ Could not copy recorder files:`, error)
-    }
-
-    console.info('✅ Copied posthog-js files to dist/')
+    console.info('✅ Copied local posthog-js files to dist/')
 }
 
 export function posthogJsPlugin(): Plugin {
